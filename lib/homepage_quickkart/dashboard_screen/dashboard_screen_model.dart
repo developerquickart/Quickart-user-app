@@ -29,6 +29,8 @@ class DashboardScreenModel extends FlutterFlowModel<DashboardScreenWidget> {
 
   String bannerTypeRefer = 'refer';
 
+  bool isIntoPageShow = false;
+
   ///  State fields for stateful widgets in this page.
 
   Completer<ApiCallResponse>? apiRequestCompleter;

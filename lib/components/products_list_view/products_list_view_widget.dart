@@ -328,6 +328,10 @@ class _ProductsListViewWidgetState extends State<ProductsListViewWidget> {
                                                       platform: isiOS
                                                           ? 'ios'
                                                           : 'android',
+                                                      zoneID: getJsonField(
+                                                        FFAppState().zoneInfo,
+                                                        r'''$.zone_id''',
+                                                      ).toString(),
                                                     );
 
                                                     if ((_model.addtoCart
@@ -389,6 +393,14 @@ class _ProductsListViewWidgetState extends State<ProductsListViewWidget> {
                                                         FFAppState()
                                                                 .refreshTrigger =
                                                             true;
+                                                        FFAppState()
+                                                                .cartMessage =
+                                                            getJsonField(
+                                                          (_model.addtoCart
+                                                                  ?.jsonBody ??
+                                                              ''),
+                                                          r'''$.small_order_message''',
+                                                        ).toString();
                                                         FFAppState()
                                                             .update(() {});
                                                         logFirebaseEvent(
@@ -732,6 +744,12 @@ class _ProductsListViewWidgetState extends State<ProductsListViewWidget> {
                                                               platform: isiOS
                                                                   ? 'ios'
                                                                   : 'android',
+                                                              zoneID:
+                                                                  getJsonField(
+                                                                FFAppState()
+                                                                    .zoneInfo,
+                                                                r'''$.zone_id''',
+                                                              ).toString(),
                                                             );
 
                                                             if ((_model
@@ -784,6 +802,14 @@ class _ProductsListViewWidgetState extends State<ProductsListViewWidget> {
                                                               FFAppState()
                                                                       .refreshTrigger =
                                                                   true;
+                                                              FFAppState()
+                                                                      .cartMessage =
+                                                                  getJsonField(
+                                                                (_model.addtocart
+                                                                        ?.jsonBody ??
+                                                                    ''),
+                                                                r'''$.data.small_order_message''',
+                                                              ).toString();
                                                               FFAppState()
                                                                   .update(
                                                                       () {});
@@ -1162,6 +1188,12 @@ class _ProductsListViewWidgetState extends State<ProductsListViewWidget> {
                                                                   platform: isiOS
                                                                       ? 'ios'
                                                                       : 'android',
+                                                                  zoneID:
+                                                                      getJsonField(
+                                                                    FFAppState()
+                                                                        .zoneInfo,
+                                                                    r'''$.zone_id''',
+                                                                  ).toString(),
                                                                 );
 
                                                                 if ((_model
@@ -1218,6 +1250,14 @@ class _ProductsListViewWidgetState extends State<ProductsListViewWidget> {
                                                                     FFAppState()
                                                                             .refreshTrigger =
                                                                         true;
+                                                                    FFAppState()
+                                                                            .cartMessage =
+                                                                        getJsonField(
+                                                                      (_model.cartadd
+                                                                              ?.jsonBody ??
+                                                                          ''),
+                                                                      r'''$.data.small_order_message''',
+                                                                    ).toString();
                                                                     FFAppState()
                                                                         .update(
                                                                             () {});

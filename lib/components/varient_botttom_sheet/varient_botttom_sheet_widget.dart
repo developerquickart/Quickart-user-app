@@ -2243,9 +2243,19 @@ class _VarientBotttomSheetWidgetState extends State<VarientBotttomSheetWidget> {
                                                                                                   );
                                                                                                   logFirebaseEvent('Container_bottom_sheet');
                                                                                                   Navigator.pop(context);
-                                                                                                  logFirebaseEvent('Container_navigate_to');
+                                                                                                  if (getJsonField(
+                                                                                                        FFAppState().appInfo,
+                                                                                                        r'''$.user_type''',
+                                                                                                      ) ==
+                                                                                                      null) {
+                                                                                                    logFirebaseEvent('Container_navigate_to');
 
-                                                                                                  context.pushNamed(CartSubscriptionScreenWidget.routeName);
+                                                                                                    context.pushNamed(DailyCartScreenWidget.routeName);
+                                                                                                  } else {
+                                                                                                    logFirebaseEvent('Container_navigate_to');
+
+                                                                                                    context.pushNamed(CartSubscriptionScreenWidget.routeName);
+                                                                                                  }
                                                                                                 } else {
                                                                                                   logFirebaseEvent('Container_show_snack_bar');
                                                                                                   ScaffoldMessenger.of(context).showSnackBar(

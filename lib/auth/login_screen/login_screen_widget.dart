@@ -39,10 +39,12 @@ class _LoginScreenWidgetState extends State<LoginScreenWidget> {
       logFirebaseEvent('LOGIN_SCREEN_loginScreen_ON_INIT_STATE');
       logFirebaseEvent('loginScreen_custom_action');
       _model.deviceID = await actions.getDeviceID();
-      logFirebaseEvent('loginScreen_update_app_state');
-      FFAppState().deviceID = FFAppState().deviceID;
-      FFAppState().deletePhoneNo(resetState: true);
-      safeSetState(() {});
+      if (FFAppState().screenName != 'cart') {
+        logFirebaseEvent('loginScreen_update_app_state');
+        FFAppState().deviceID = FFAppState().deviceID;
+        FFAppState().deletePhoneNo(resetState: true);
+        safeSetState(() {});
+      }
     });
 
     WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));

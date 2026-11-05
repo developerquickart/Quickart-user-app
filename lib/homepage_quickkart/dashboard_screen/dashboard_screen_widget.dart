@@ -70,6 +70,9 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget> {
       logFirebaseEvent('DashboardScreen_refresh_database_request');
       safeSetState(() => _model.apiRequestCompleter = null);
       await _model.waitForApiRequestCompleted(maxWait: 5000);
+      logFirebaseEvent('DashboardScreen_update_page_state');
+      _model.isIntoPageShow = true;
+      safeSetState(() {});
       logFirebaseEvent('DashboardScreen_custom_action');
       await actions.facebookEventClass(
         FFAppState().userID,
@@ -115,6 +118,10 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget> {
           FFAppState().zoneInfo,
           r'''$.store_id''',
         ).toString(),
+        zoneID: getJsonField(
+          FFAppState().zoneInfo,
+          r'''$.zone_id''',
+        ).toString(),
       );
 
       if ((_model.apiResultCartCount?.succeeded ?? true)) {
@@ -151,6 +158,10 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget> {
         ).toString();
         FFAppState().isCartShow = false;
         FFAppState().nullValue = 'null';
+        FFAppState().cartMessage = getJsonField(
+          (_model.apiResultCartCount?.jsonBody ?? ''),
+          r'''$.data.small_order_message''',
+        ).toString();
         safeSetState(() {});
         if (widget.utmSource != null && widget.utmSource != '') {
           logFirebaseEvent('DashboardScreen_backend_call');
@@ -333,6 +344,15 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget> {
         logFirebaseEvent('DashboardScreen_custom_action');
         _model.selectedAddressNew = await actions.getAddressFormLatLng();
       }
+      logFirebaseEvent('DashboardScreen_wait__delay');
+      await Future.delayed(
+        Duration(
+          milliseconds: 3000,
+        ),
+      );
+      logFirebaseEvent('DashboardScreen_update_page_state');
+      _model.isIntoPageShow = false;
+      safeSetState(() {});
     });
 
     WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
@@ -359,10 +379,12 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget> {
               userID: FFAppState().userID,
               deviceID: FFAppState().deviceID,
               platform: isiOS ? 'ios' : 'android',
-              zoneID: getJsonField(
-                FFAppState().zoneInfo,
-                r'''$.zone_id''',
-              ).toString(),
+              zoneID: FFAppState().zoneInfo != null
+                  ? getJsonField(
+                      FFAppState().zoneInfo,
+                      r'''$.zone_id''',
+                    ).toString()
+                  : '0',
             )))
           .future,
       builder: (context, snapshot) {
@@ -1084,33 +1106,46 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget> {
                                                                             0.0,
                                                                             0.0),
                                                                 child: Text(
-                                                                  getJsonField(
-                                                                            FFAppState().zoneInfo,
-                                                                            r'''$.address''',
-                                                                          ) !=
-                                                                          null
-                                                                      ? getJsonField(
+                                                                  () {
+                                                                    if (getJsonField(
                                                                           FFAppState()
                                                                               .zoneInfo,
-                                                                          r'''$.address.house_no''',
-                                                                        ).toString()
-                                                                      : () {
-                                                                          if (FFAppState().selectedMapAddress !=
-                                                                                  '') {
-                                                                            return FFAppState().selectedMapAddress;
-                                                                          } else if (_model.selectedAddressNew != null &&
-                                                                              _model.selectedAddressNew != '') {
-                                                                            return _model.selectedAddressNew!;
-                                                                          } else {
-                                                                            return '';
-                                                                          }
-                                                                        }()
-                                                                          .maybeHandleOverflow(
-                                                                          maxChars:
-                                                                              25,
-                                                                          replacement:
-                                                                              '…',
-                                                                        ),
+                                                                          r'''$.address''',
+                                                                        ) !=
+                                                                        null) {
+                                                                      return getJsonField(
+                                                                        FFAppState()
+                                                                            .zoneInfo,
+                                                                        r'''$.address.house_no''',
+                                                                      ).toString();
+                                                                    } else if (FFAppState()
+                                                                            .zoneInfo ==
+                                                                        null) {
+                                                                      return 'Unserviceable';
+                                                                    } else {
+                                                                      return () {
+                                                                        if (FFAppState().selectedMapAddress !=
+                                                                                '') {
+                                                                          return FFAppState()
+                                                                              .selectedMapAddress;
+                                                                        } else if (_model.selectedAddressNew !=
+                                                                                null &&
+                                                                            _model.selectedAddressNew !=
+                                                                                '') {
+                                                                          return _model
+                                                                              .selectedAddressNew!;
+                                                                        } else {
+                                                                          return '';
+                                                                        }
+                                                                      }();
+                                                                    }
+                                                                  }()
+                                                                      .maybeHandleOverflow(
+                                                                    maxChars:
+                                                                        25,
+                                                                    replacement:
+                                                                        '…',
+                                                                  ),
                                                                   style: FlutterFlowTheme.of(
                                                                           context)
                                                                       .bodyMedium
@@ -4809,37 +4844,12 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget> {
                                               text: TextSpan(
                                                 children: [
                                                   TextSpan(
-                                                    text:
-                                                        'Congratulations !  You\'ve got ',
-                                                    style: FlutterFlowTheme.of(
-                                                            context)
-                                                        .bodyMedium
-                                                        .override(
-                                                          font: GoogleFonts
-                                                              .montserrat(
-                                                            fontWeight:
-                                                                FontWeight.w600,
-                                                            fontStyle:
-                                                                FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyMedium
-                                                                    .fontStyle,
-                                                          ),
-                                                          color: FFAppConstants
-                                                              .neutralWhiteF5F5F5,
-                                                          fontSize: 12.0,
-                                                          letterSpacing: 0.0,
-                                                          fontWeight:
-                                                              FontWeight.w600,
-                                                          fontStyle:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodyMedium
-                                                                  .fontStyle,
-                                                        ),
-                                                  ),
-                                                  TextSpan(
-                                                    text: 'FREE DELIVERY.',
+                                                    text: FFAppState()
+                                                                    .cartMessage !=
+                                                                ''
+                                                        ? FFAppState()
+                                                            .cartMessage
+                                                        : '',
                                                     style: FlutterFlowTheme.of(
                                                             context)
                                                         .bodyMedium
@@ -6297,7 +6307,8 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget> {
                           getJsonField(
                             dashboardScreenOneAPIResponse.jsonBody,
                             r'''$.user_active_status''',
-                          ).toString()))
+                          ).toString()) &&
+                      (FFAppState().nullValue == 'ji'))
                     Container(
                       width: MediaQuery.sizeOf(context).width * 1.0,
                       height: MediaQuery.sizeOf(context).height * 1.0,
@@ -6623,6 +6634,33 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget> {
                               ),
                             ],
                           ),
+                        ),
+                      ),
+                    ),
+                  if ((getJsonField(
+                            dashboardScreenOneAPIResponse.jsonBody,
+                            r'''$.intro_image''',
+                          ) !=
+                          null) &&
+                      (_model.isIntoPageShow == true) &&
+                      (FFAppState().nullValue == 'ji'))
+                    Container(
+                      width: MediaQuery.sizeOf(context).width * 1.0,
+                      height: MediaQuery.sizeOf(context).height * 1.0,
+                      decoration: BoxDecoration(
+                        color: FlutterFlowTheme.of(context).secondaryBackground,
+                      ),
+                      child: Container(
+                        width: MediaQuery.sizeOf(context).width * 1.0,
+                        height: MediaQuery.sizeOf(context).height * 1.0,
+                        child: custom_widgets.SplashGifWidget(
+                          width: MediaQuery.sizeOf(context).width * 1.0,
+                          height: MediaQuery.sizeOf(context).height * 1.0,
+                          imageUrl: getJsonField(
+                            dashboardScreenOneAPIResponse.jsonBody,
+                            r'''$.intro_image''',
+                          ).toString(),
+                          version: dateTimeFormat("dm", getCurrentTimestamp),
                         ),
                       ),
                     ),

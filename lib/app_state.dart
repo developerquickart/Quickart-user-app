@@ -1819,6 +1819,12 @@ class FFAppState extends ChangeNotifier {
   set mapAddress(String value) {
     _mapAddress = value;
   }
+
+  String _cartMessage = '';
+  String get cartMessage => _cartMessage;
+  set cartMessage(String value) {
+    _cartMessage = value;
+  }
 }
 
 void _safeInit(Function() initializeField) {

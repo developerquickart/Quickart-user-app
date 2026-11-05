@@ -1437,6 +1437,7 @@ class AddToCartCall {
     String? itemName = '',
     String? platform = '',
     String? featuresID = '',
+    String? zoneID = '',
   }) async {
     final baseUrl = QuickartGroup.getBaseUrl();
 
@@ -1448,7 +1449,8 @@ class AddToCartCall {
   "varient_id": ${varientid == null ? 'null' : '"${varientid}"'},
   "device_id": ${deviceid == null ? 'null' : '"${deviceid}"'},
   "platform": ${platform == null ? 'null' : '"${platform}"'},
-  "product_feature_id": ${featuresID == null ? 'null' : '"${featuresID}"'}
+  "product_feature_id": ${featuresID == null ? 'null' : '"${featuresID}"'},
+  "zone_id": ${zoneID == null ? 'null' : '"${zoneID}"'}
 }''';
     return ApiManager.instance.makeApiCall(
       callName: 'Add to Cart',
@@ -3627,6 +3629,7 @@ class UpdateproductdetailsCall {
     String? userid = '',
     String? platform = '',
     String? storeId = '',
+    String? zoneID = '',
   }) async {
     final baseUrl = QuickartGroup.getBaseUrl();
 
@@ -3634,7 +3637,8 @@ class UpdateproductdetailsCall {
 {
   "user_id": ${userid == null ? 'null' : '"${userid}"'},
   "platform": ${platform == null ? 'null' : '"${platform}"'},
-  "store_id": ${storeId == null ? 'null' : '"${storeId}"'}
+  "store_id": ${storeId == null ? 'null' : '"${storeId}"'},
+  "zone_id" :${zoneID == null ? 'null' : '"${zoneID}"'}
 }''';
     return ApiManager.instance.makeApiCall(
       callName: 'updateproductdetails',
@@ -3686,6 +3690,10 @@ class UpdateproductdetailsCall {
         response,
         r'''$.data.userwallet''',
       ));
+  dynamic data(dynamic response) => getJsonField(
+        response,
+        r'''$.data''',
+      );
 }
 
 class FaqslistCall {
@@ -5547,6 +5555,7 @@ class GuestotpsendCall {
     String? phoneNo = '',
     String? dialCode = '',
     String? countryCode = '',
+    int? userID,
   }) async {
     final baseUrl = QuickartGroup.getBaseUrl();
 
@@ -5554,7 +5563,9 @@ class GuestotpsendCall {
 {
   "user_phone": ${phoneNo == null ? 'null' : '"${escapeStringForJson(phoneNo)}"'},
   "dial_code": ${dialCode == null ? 'null' : '"${escapeStringForJson(dialCode)}"'},
-  "country_code": ${countryCode == null ? 'null' : '"${escapeStringForJson(countryCode)}"'}
+  "country_code": ${countryCode == null ? 'null' : '"${escapeStringForJson(countryCode)}"'},
+  "user_id":${userID}
+
 }''';
     return ApiManager.instance.makeApiCall(
       callName: 'guestotpsend',

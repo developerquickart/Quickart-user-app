@@ -762,6 +762,251 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                                     ),
                                                   ),
                                                 ),
+                                              if (FFAppState().userName ==
+                                                  'Guest')
+                                                Padding(
+                                                  padding: EdgeInsetsDirectional
+                                                      .fromSTEB(
+                                                          0.0, 0.0, 20.0, 0.0),
+                                                  child: Container(
+                                                    height: 30.0,
+                                                    decoration: BoxDecoration(),
+                                                    child: InkWell(
+                                                      splashColor:
+                                                          Colors.transparent,
+                                                      focusColor:
+                                                          Colors.transparent,
+                                                      hoverColor:
+                                                          Colors.transparent,
+                                                      highlightColor:
+                                                          Colors.transparent,
+                                                      onTap: () async {
+                                                        logFirebaseEvent(
+                                                            'PROFILE_PAGE_PAGE_Row_4hlzyy6r_ON_TAP');
+                                                        logFirebaseEvent(
+                                                            'Row_navigate_to');
+
+                                                        context.goNamed(
+                                                            LoginOnBoardScreenWidget
+                                                                .routeName);
+
+                                                        logFirebaseEvent(
+                                                            'Row_custom_action');
+                                                        await actions
+                                                            .facebookEventClass(
+                                                          FFAppState().userID,
+                                                          '0',
+                                                          '0',
+                                                          0.0,
+                                                          0,
+                                                          0.0,
+                                                          'guestToRegister',
+                                                          FFAppState()
+                                                              .emptyJson,
+                                                          '0',
+                                                          '0',
+                                                          '0',
+                                                          '0',
+                                                          '0',
+                                                        );
+                                                        logFirebaseEvent(
+                                                            'Row_wait__delay');
+                                                        await Future.delayed(
+                                                          Duration(
+                                                            milliseconds: 300,
+                                                          ),
+                                                        );
+                                                        logFirebaseEvent(
+                                                            'Row_update_app_state');
+                                                        FFAppState()
+                                                                .isUserLogin =
+                                                            false;
+                                                        FFAppState()
+                                                            .deletePhoneNo(
+                                                                resetState:
+                                                                    true);
+                                                        FFAppState()
+                                                            .deleteUserID(
+                                                                resetState:
+                                                                    true);
+                                                        FFAppState()
+                                                            .deleteUserEmail(
+                                                                resetState:
+                                                                    true);
+                                                        FFAppState()
+                                                            .deleteUserName(
+                                                                resetState:
+                                                                    true);
+                                                        FFAppState()
+                                                            .deleteIsverified(
+                                                                resetState:
+                                                                    true);
+                                                        FFAppState()
+                                                                .countryCode =
+                                                            '971';
+                                                        FFAppState()
+                                                            .categoryName = '';
+                                                        FFAppState()
+                                                            .deleteProfileImage(
+                                                                resetState:
+                                                                    true);
+                                                        FFAppState()
+                                                            .deleteProfileImageBytes(
+                                                                resetState:
+                                                                    true);
+                                                        FFAppState()
+                                                            .deleteUserPhoneNo(
+                                                                resetState:
+                                                                    true);
+                                                        FFAppState()
+                                                            .deleteUserCountryCode(
+                                                                resetState:
+                                                                    true);
+                                                        FFAppState()
+                                                            .deleteUserPhoneEP(
+                                                                resetState:
+                                                                    true);
+                                                        FFAppState()
+                                                            .deleteUserPhoneProfile(
+                                                                resetState:
+                                                                    true);
+                                                        FFAppState()
+                                                            .deleteUserCountryCodeEP(
+                                                                resetState:
+                                                                    true);
+                                                        FFAppState()
+                                                            .deleteUsserType(
+                                                                resetState:
+                                                                    true);
+                                                        FFAppState()
+                                                                .subCartSavingAmount =
+                                                            0.0;
+                                                        FFAppState()
+                                                                .subCartTotalPrice =
+                                                            0.0;
+                                                        FFAppState()
+                                                            .subCartTotalItem = 0;
+                                                        FFAppState()
+                                                            .cartTotalCount = 0;
+                                                        FFAppState()
+                                                                .cartTotalPrice =
+                                                            0.0;
+                                                        FFAppState()
+                                                            .cartAmount = '';
+                                                        FFAppState().cartTotal =
+                                                            '';
+                                                        FFAppState()
+                                                            .userWallet = 0.0;
+                                                        FFAppState()
+                                                            .userWalletstr = '';
+                                                        FFAppState()
+                                                                .cartSavingPrice =
+                                                            0.0;
+                                                        FFAppState()
+                                                            .selectedCardNumber = '';
+                                                        FFAppState()
+                                                            .selectedCardID = '';
+                                                        FFAppState()
+                                                            .deleteSelectedAddresID(
+                                                                resetState:
+                                                                    true);
+                                                        FFAppState()
+                                                            .selectedAddress1 = '';
+                                                        FFAppState()
+                                                                .selectedAddress =
+                                                            'Dubai';
+                                                        FFAppState()
+                                                            .selectedAddressType = '';
+                                                        FFAppState()
+                                                            .selectedCartAddress = '';
+                                                        FFAppState()
+                                                            .deleteDialCode(
+                                                                resetState:
+                                                                    true);
+                                                        safeSetState(() {});
+                                                        logFirebaseEvent(
+                                                            'Row_google_analytics_event');
+                                                        logFirebaseEvent(
+                                                          'Navigation',
+                                                          parameters: {
+                                                            'Screen Name':
+                                                                'Profile',
+                                                            'Navigate To':
+                                                                'Login Onboard Screen',
+                                                          },
+                                                        );
+                                                        logFirebaseEvent(
+                                                            'Row_custom_action');
+                                                        await actions
+                                                            .clearSharePrefeData();
+                                                      },
+                                                      child: Row(
+                                                        mainAxisSize:
+                                                            MainAxisSize.max,
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .start,
+                                                        children: [
+                                                          Padding(
+                                                            padding:
+                                                                EdgeInsetsDirectional
+                                                                    .fromSTEB(
+                                                                        20.0,
+                                                                        0.0,
+                                                                        0.0,
+                                                                        0.0),
+                                                            child: Icon(
+                                                              Icons.login,
+                                                              color: FFAppConstants
+                                                                  .indigoColor,
+                                                              size: 24.0,
+                                                            ),
+                                                          ),
+                                                          Padding(
+                                                            padding:
+                                                                EdgeInsetsDirectional
+                                                                    .fromSTEB(
+                                                                        5.0,
+                                                                        0.0,
+                                                                        0.0,
+                                                                        0.0),
+                                                            child: Text(
+                                                              'Login',
+                                                              style: FlutterFlowTheme
+                                                                      .of(context)
+                                                                  .bodyMedium
+                                                                  .override(
+                                                                    font: GoogleFonts
+                                                                        .montserrat(
+                                                                      fontWeight:
+                                                                          FontWeight
+                                                                              .w600,
+                                                                      fontStyle: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .bodyMedium
+                                                                          .fontStyle,
+                                                                    ),
+                                                                    color: Color(
+                                                                        0xFF3B2868),
+                                                                    fontSize:
+                                                                        16.0,
+                                                                    letterSpacing:
+                                                                        0.0,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w600,
+                                                                    fontStyle: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .bodyMedium
+                                                                        .fontStyle,
+                                                                  ),
+                                                            ),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ),
                                             ],
                                           ),
                                         ),

@@ -1,6 +1,7 @@
 import '/backend/api_requests/api_calls.dart';
 import '/backend/backend.dart';
 import '/components/custom_alert_dailog/custom_alert_dailog_widget.dart';
+import '/components/custom_alert_signup_dailog/custom_alert_signup_dailog_widget.dart';
 import '/components/date_time_slot_bottom_sheet/date_time_slot_bottom_sheet_widget.dart';
 import '/components/empty_data_two_line_component/empty_data_two_line_component_widget.dart';
 import '/components/products_list_view/products_list_view_widget.dart';
@@ -200,10 +201,12 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
               userid: FFAppState().userID,
               deviceid: FFAppState().deviceID,
               platform: isiOS ? 'ios' : 'android',
-              zoneID: getJsonField(
-                FFAppState().zoneInfo,
-                r'''$.zone_id''',
-              ).toString(),
+              zoneID: FFAppState().zoneInfo != null
+                  ? getJsonField(
+                      FFAppState().zoneInfo,
+                      r'''$.zone_id''',
+                    ).toString()
+                  : '0',
               storeId: getJsonField(
                 FFAppState().zoneInfo,
                 r'''$.store_id''',
@@ -63266,34 +63269,24 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                 platform: isiOS
                                                                     ? 'ios'
                                                                     : 'android',
-                                                                zoneID:
-                                                                    getJsonField(
-                                                                  FFAppState()
-                                                                      .zoneInfo,
-                                                                  r'''$.zone_id''',
-                                                                ).toString(),
+                                                                zoneID: FFAppState()
+                                                                            .zoneInfo !=
+                                                                        null
+                                                                    ? getJsonField(
+                                                                        FFAppState()
+                                                                            .zoneInfo,
+                                                                        r'''$.zone_id''',
+                                                                      ).toString()
+                                                                    : '0',
                                                               ),
                                                               builder: (context,
                                                                   snapshot) {
                                                                 // Customize what your widget looks like when it's loading.
                                                                 if (!snapshot
                                                                     .hasData) {
-                                                                  return Center(
-                                                                    child:
-                                                                        SizedBox(
-                                                                      width:
-                                                                          60.0,
-                                                                      height:
-                                                                          60.0,
-                                                                      child:
-                                                                          CircularProgressIndicator(
-                                                                        valueColor:
-                                                                            AlwaysStoppedAnimation<Color>(
-                                                                          Color(
-                                                                              0xFF2E317E),
-                                                                        ),
-                                                                      ),
-                                                                    ),
+                                                                  return Image
+                                                                      .asset(
+                                                                    'projects/quickart-hl3rj4/assets/v03srgcawly7/new_loader.gif',
                                                                   );
                                                                 }
                                                                 final listViewMightHaveMissedResponse =
@@ -64999,6 +64992,11 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                     if (FFAppState().phoneNo !=
                                                             '') {
                                                       logFirebaseEvent(
+                                                          'Button_update_page_state');
+                                                      _model.isLoadingIndicator =
+                                                          true;
+                                                      safeSetState(() {});
+                                                      logFirebaseEvent(
                                                           'Button_backend_call');
                                                       _model.apiGuestOTP =
                                                           await QuickartGroup
@@ -65011,6 +65009,11 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                         countryCode:
                                                             FFAppState()
                                                                 .countryCode,
+                                                        userID: (String var1) {
+                                                          return int.tryParse(
+                                                                  var1 ?? '') ??
+                                                              0;
+                                                        }(FFAppState().userID),
                                                       );
 
                                                       if ((_model.apiGuestOTP
@@ -65028,6 +65031,8 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                               'Button_update_page_state');
                                                           _model.isOTPSend =
                                                               true;
+                                                          _model.isLoadingIndicator =
+                                                              false;
                                                           safeSetState(() {});
                                                           logFirebaseEvent(
                                                               'Button_google_analytics_event');
@@ -65046,12 +65051,7 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                               .facebookEventClass(
                                                             FFAppState()
                                                                 .phoneNo,
-                                                            getJsonField(
-                                                              (_model.apiGuestOTP
-                                                                      ?.jsonBody ??
-                                                                  ''),
-                                                              r'''$.data.user_id''',
-                                                            ).toString(),
+                                                            FFAppState().userID,
                                                             'user',
                                                             0.0,
                                                             0,
@@ -65076,54 +65076,130 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                           _model.timerController
                                                               .onStartTimer();
                                                         } else {
-                                                          logFirebaseEvent(
-                                                              'Button_alert_dialog');
-                                                          await showDialog(
-                                                            context: context,
-                                                            builder:
-                                                                (dialogContext) {
-                                                              return Dialog(
-                                                                elevation: 0,
-                                                                insetPadding:
-                                                                    EdgeInsets
-                                                                        .zero,
-                                                                backgroundColor:
-                                                                    Colors
-                                                                        .transparent,
-                                                                alignment: AlignmentDirectional(
-                                                                        0.0,
-                                                                        0.0)
-                                                                    .resolve(
-                                                                        Directionality.of(
-                                                                            context)),
-                                                                child:
-                                                                    GestureDetector(
-                                                                  onTap: () {
-                                                                    FocusScope.of(
-                                                                            dialogContext)
-                                                                        .unfocus();
-                                                                    FocusManager
-                                                                        .instance
-                                                                        .primaryFocus
-                                                                        ?.unfocus();
-                                                                  },
+                                                          if (FFAppConstants
+                                                                  .apiStatus ==
+                                                              getJsonField(
+                                                                (_model.apiGuestOTP
+                                                                        ?.jsonBody ??
+                                                                    ''),
+                                                                r'''$.status''',
+                                                              ).toString()) {
+                                                            logFirebaseEvent(
+                                                                'Button_alert_dialog');
+                                                            await showDialog(
+                                                              context: context,
+                                                              builder:
+                                                                  (dialogContext) {
+                                                                return Dialog(
+                                                                  elevation: 0,
+                                                                  insetPadding:
+                                                                      EdgeInsets
+                                                                          .zero,
+                                                                  backgroundColor:
+                                                                      Colors
+                                                                          .transparent,
+                                                                  alignment: AlignmentDirectional(
+                                                                          0.0,
+                                                                          0.0)
+                                                                      .resolve(
+                                                                          Directionality.of(
+                                                                              context)),
                                                                   child:
-                                                                      CustomAlertDailogWidget(
-                                                                    des: QuickartGroup
-                                                                        .guestotpsendCall
-                                                                        .message(
-                                                                      (_model.apiGuestOTP
-                                                                              ?.jsonBody ??
-                                                                          ''),
-                                                                    )!,
-                                                                    height:
-                                                                        150.0,
-                                                                    title: ' ',
+                                                                      GestureDetector(
+                                                                    onTap: () {
+                                                                      FocusScope.of(
+                                                                              dialogContext)
+                                                                          .unfocus();
+                                                                      FocusManager
+                                                                          .instance
+                                                                          .primaryFocus
+                                                                          ?.unfocus();
+                                                                    },
+                                                                    child:
+                                                                        CustomAlertSignupDailogWidget(
+                                                                      des: QuickartGroup
+                                                                          .guestotpsendCall
+                                                                          .message(
+                                                                        (_model.apiGuestOTP?.jsonBody ??
+                                                                            ''),
+                                                                      )!,
+                                                                      height:
+                                                                          210.0,
+                                                                      title:
+                                                                          ' ',
+                                                                    ),
                                                                   ),
-                                                                ),
-                                                              );
-                                                            },
-                                                          );
+                                                                );
+                                                              },
+                                                            );
+
+                                                            logFirebaseEvent(
+                                                                'Button_update_app_state');
+                                                            FFAppState()
+                                                                    .screenName =
+                                                                'cart';
+                                                            safeSetState(() {});
+                                                            logFirebaseEvent(
+                                                                'Button_update_page_state');
+                                                            _model.isLoadingIndicator =
+                                                                false;
+                                                            safeSetState(() {});
+                                                          } else {
+                                                            logFirebaseEvent(
+                                                                'Button_alert_dialog');
+                                                            await showDialog(
+                                                              context: context,
+                                                              builder:
+                                                                  (dialogContext) {
+                                                                return Dialog(
+                                                                  elevation: 0,
+                                                                  insetPadding:
+                                                                      EdgeInsets
+                                                                          .zero,
+                                                                  backgroundColor:
+                                                                      Colors
+                                                                          .transparent,
+                                                                  alignment: AlignmentDirectional(
+                                                                          0.0,
+                                                                          0.0)
+                                                                      .resolve(
+                                                                          Directionality.of(
+                                                                              context)),
+                                                                  child:
+                                                                      GestureDetector(
+                                                                    onTap: () {
+                                                                      FocusScope.of(
+                                                                              dialogContext)
+                                                                          .unfocus();
+                                                                      FocusManager
+                                                                          .instance
+                                                                          .primaryFocus
+                                                                          ?.unfocus();
+                                                                    },
+                                                                    child:
+                                                                        CustomAlertDailogWidget(
+                                                                      des: QuickartGroup
+                                                                          .guestotpsendCall
+                                                                          .message(
+                                                                        (_model.apiGuestOTP?.jsonBody ??
+                                                                            ''),
+                                                                      )!,
+                                                                      height:
+                                                                          150.0,
+                                                                      title:
+                                                                          ' ',
+                                                                    ),
+                                                                  ),
+                                                                );
+                                                              },
+                                                            );
+
+                                                            logFirebaseEvent(
+                                                                'Button_update_page_state');
+                                                            _model.isLoadingIndicator =
+                                                                false;
+                                                            safeSetState(() {});
+                                                          }
                                                         }
                                                       } else {
                                                         logFirebaseEvent(
@@ -65172,6 +65248,12 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                             );
                                                           },
                                                         );
+
+                                                        logFirebaseEvent(
+                                                            'Button_update_page_state');
+                                                        _model.isLoadingIndicator =
+                                                            false;
+                                                        safeSetState(() {});
                                                       }
                                                     } else {
                                                       logFirebaseEvent(
@@ -65647,20 +65729,19 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                               logFirebaseEvent(
                                                                   'PinCode_google_analytics_event');
                                                               logFirebaseEvent(
-                                                                  'DashboardFromVerifyOtpAnalytics');
+                                                                  'GuestFromVerifyOtpAnalytics');
+                                                              logFirebaseEvent(
+                                                                  'PinCode_update_page_state');
+                                                              _model.isOTPVerified =
+                                                                  true;
+                                                              safeSetState(
+                                                                  () {});
                                                               logFirebaseEvent(
                                                                   'PinCode_update_app_state');
                                                               FFAppState()
                                                                       .userID =
-                                                                  getJsonField(
-                                                                (_model.apiResultVerifyOTPGuest
-                                                                        ?.jsonBody ??
-                                                                    ''),
-                                                                r'''$.data.id''',
-                                                              ).toString();
-                                                              FFAppState()
-                                                                      .isUserLogin =
-                                                                  true;
+                                                                  FFAppState()
+                                                                      .userID;
                                                               FFAppState()
                                                                       .isOTPResend =
                                                                   false;
@@ -65692,10 +65773,6 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                       .userCountryCodeEP =
                                                                   FFAppState()
                                                                       .countryCode;
-                                                              FFAppState()
-                                                                  .deleteUsserType(
-                                                                      resetState:
-                                                                          true);
                                                               FFAppState()
                                                                       .userDialCode =
                                                                   FFAppState()
@@ -65771,12 +65848,8 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                     'PinCode_custom_action');
                                                                 await actions
                                                                     .saveLoginData(
-                                                                  getJsonField(
-                                                                    (_model.apiResultVerifyOTPGuest
-                                                                            ?.jsonBody ??
-                                                                        ''),
-                                                                    r'''$.data.id''',
-                                                                  ).toString(),
+                                                                  FFAppState()
+                                                                      .userID,
                                                                   true,
                                                                   'yes',
                                                                   getJsonField(
@@ -66392,6 +66465,11 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                   ?.succeeded ??
                                                               true)) {
                                                             logFirebaseEvent(
+                                                                'Button_update_page_state');
+                                                            _model.isOTPVerified =
+                                                                true;
+                                                            safeSetState(() {});
+                                                            logFirebaseEvent(
                                                                 'Button_google_analytics_event');
                                                             logFirebaseEvent(
                                                                 'DashboardFromVerifyOtpAnalytics');
@@ -66399,15 +66477,8 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                 'Button_update_app_state');
                                                             FFAppState()
                                                                     .userID =
-                                                                getJsonField(
-                                                              (_model.apiResultVerifyOTPbutton
-                                                                      ?.jsonBody ??
-                                                                  ''),
-                                                              r'''$.data.id''',
-                                                            ).toString();
-                                                            FFAppState()
-                                                                    .isUserLogin =
-                                                                true;
+                                                                FFAppState()
+                                                                    .userID;
                                                             FFAppState()
                                                                     .isOTPResend =
                                                                 false;
@@ -66468,10 +66539,6 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                               r'''$.data.country_code''',
                                                             ).toString();
                                                             FFAppState()
-                                                                .deleteUsserType(
-                                                                    resetState:
-                                                                        true);
-                                                            FFAppState()
                                                                     .userDialCode =
                                                                 getJsonField(
                                                               (_model.apiResultVerifyOTPbutton
@@ -66491,11 +66558,6 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                     .fcmToken =
                                                                 FFAppState()
                                                                     .fcmToken;
-                                                            safeSetState(() {});
-                                                            logFirebaseEvent(
-                                                                'Button_update_page_state');
-                                                            _model.isOTPVerified =
-                                                                true;
                                                             safeSetState(() {});
                                                             logFirebaseEvent(
                                                                 'Button_backend_call');
@@ -66557,15 +66619,15 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                   'Button_custom_action');
                                                               await actions
                                                                   .saveLoginData(
-                                                                getJsonField(
-                                                                  (_model.apiResultVerifyOTPbutton
-                                                                          ?.jsonBody ??
-                                                                      ''),
-                                                                  r'''$.data.id''',
-                                                                ).toString(),
+                                                                FFAppState()
+                                                                    .userID,
                                                                 true,
                                                                 'yes',
-                                                                '7',
+                                                                getJsonField(
+                                                                  FFAppState()
+                                                                      .zoneInfo,
+                                                                  r'''$.zone_id''',
+                                                                ).toString(),
                                                                 getJsonField(
                                                                   (_model.apiResultzwxIOS1button
                                                                           ?.jsonBody ??
@@ -66887,7 +66949,7 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                           .textController2,
                                                       focusNode: _model
                                                           .textFieldFocusNode2,
-                                                      autofocus: false,
+                                                      autofocus: true,
                                                       obscureText: false,
                                                       decoration:
                                                           InputDecoration(
@@ -67132,7 +67194,7 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                           },
                                                                         ),
                                                                         autofocus:
-                                                                            true,
+                                                                            false,
                                                                         obscureText:
                                                                             false,
                                                                         decoration:
@@ -67151,6 +67213,17 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                               ),
                                                                           hintText:
                                                                               'Enter  Email',
+                                                                          hintStyle: FlutterFlowTheme.of(context)
+                                                                              .labelMedium
+                                                                              .override(
+                                                                                font: GoogleFonts.montserrat(
+                                                                                  fontWeight: FlutterFlowTheme.of(context).labelMedium.fontWeight,
+                                                                                  fontStyle: FlutterFlowTheme.of(context).labelMedium.fontStyle,
+                                                                                ),
+                                                                                letterSpacing: 0.0,
+                                                                                fontWeight: FlutterFlowTheme.of(context).labelMedium.fontWeight,
+                                                                                fontStyle: FlutterFlowTheme.of(context).labelMedium.fontStyle,
+                                                                              ),
                                                                           enabledBorder:
                                                                               OutlineInputBorder(
                                                                             borderSide:
@@ -67273,9 +67346,9 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                         name: _model
                                                                             .textController2
                                                                             .text,
-                                                                        email: (_model.txtEmailFocusNode?.hasFocus ??
-                                                                                false)
-                                                                            .toString(),
+                                                                        email: _model
+                                                                            .txtEmailTextController
+                                                                            .text,
                                                                       );
 
                                                                       if ((_model
@@ -67294,6 +67367,24 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                               .text;
                                                                           FFAppState().userEmail =
                                                                               (_model.textFieldFocusNode2?.hasFocus ?? false).toString();
+                                                                          safeSetState(
+                                                                              () {});
+                                                                          logFirebaseEvent(
+                                                                              'Button_update_app_state');
+                                                                          FFAppState().userID =
+                                                                              FFAppState().userID;
+                                                                          FFAppState().isUserLogin =
+                                                                              true;
+                                                                          FFAppState()
+                                                                              .deleteUsserType(resetState: true);
+                                                                          FFAppState().fcmToken =
+                                                                              FFAppState().fcmToken;
+                                                                          FFAppState().userName = _model
+                                                                              .textController2
+                                                                              .text;
+                                                                          FFAppState().userEmail = _model
+                                                                              .txtEmailTextController
+                                                                              .text;
                                                                           safeSetState(
                                                                               () {});
                                                                           logFirebaseEvent(
