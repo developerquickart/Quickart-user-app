@@ -342,14 +342,8 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget> {
           ) ==
           null) {
         logFirebaseEvent('DashboardScreen_custom_action');
-        _model.selectedAddressNew = await actions.getAddressFormLatLng();
+        await actions.startAddressFetch();
       }
-      logFirebaseEvent('DashboardScreen_wait__delay');
-      await Future.delayed(
-        Duration(
-          milliseconds: 3000,
-        ),
-      );
       logFirebaseEvent('DashboardScreen_update_page_state');
       _model.isIntoPageShow = false;
       safeSetState(() {});
@@ -418,11 +412,12 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget> {
                 children: [
                   Builder(
                     builder: (context) {
-                      if (FFAppConstants.userStatus !=
-                          getJsonField(
-                            dashboardScreenOneAPIResponse.jsonBody,
-                            r'''$.user_active_status''',
-                          ).toString()) {
+                      if ((dashboardScreenOneAPIResponse != null) &&
+                          (FFAppConstants.userStatus !=
+                              getJsonField(
+                                dashboardScreenOneAPIResponse.jsonBody,
+                                r'''$.user_active_status''',
+                              ).toString())) {
                         return Align(
                           alignment: AlignmentDirectional(0.0, -1.0),
                           child: Container(
@@ -1107,7 +1102,11 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget> {
                                                                             0.0),
                                                                 child: Text(
                                                                   () {
-                                                                    if (getJsonField(
+                                                                    if (FFAppState()
+                                                                            .zoneInfo ==
+                                                                        null) {
+                                                                      return 'Unserviceable ';
+                                                                    } else if (getJsonField(
                                                                           FFAppState()
                                                                               .zoneInfo,
                                                                           r'''$.address''',
@@ -1118,26 +1117,21 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget> {
                                                                             .zoneInfo,
                                                                         r'''$.address.house_no''',
                                                                       ).toString();
-                                                                    } else if (FFAppState()
-                                                                            .zoneInfo ==
-                                                                        null) {
-                                                                      return 'Unserviceable';
+                                                                    } else if ((FFAppState().zoneInfo !=
+                                                                            null) &&
+                                                                        (getJsonField(
+                                                                              FFAppState().zoneInfo,
+                                                                              r'''$.address''',
+                                                                            ) ==
+                                                                            null)) {
+                                                                      return FFAppState()
+                                                                          .selectedAddressNew;
                                                                     } else {
-                                                                      return () {
-                                                                        if (FFAppState().selectedMapAddress !=
-                                                                                '') {
-                                                                          return FFAppState()
-                                                                              .selectedMapAddress;
-                                                                        } else if (_model.selectedAddressNew !=
-                                                                                null &&
-                                                                            _model.selectedAddressNew !=
-                                                                                '') {
-                                                                          return _model
-                                                                              .selectedAddressNew!;
-                                                                        } else {
-                                                                          return '';
-                                                                        }
-                                                                      }();
+                                                                      return (FFAppState().selectedMapAddress !=
+                                                                                  ''
+                                                                          ? FFAppState()
+                                                                              .selectedMapAddress
+                                                                          : 'Unserviceable ');
                                                                     }
                                                                   }()
                                                                       .maybeHandleOverflow(
@@ -1483,68 +1477,94 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget> {
                                                                   );
                                                                 }
                                                               } else {
-                                                                logFirebaseEvent(
-                                                                    'Image_update_app_state');
-                                                                FFAppState()
-                                                                        .keyword =
-                                                                    getJsonField(
-                                                                  imageSliderItem,
-                                                                  r'''$.banner_name''',
-                                                                ).toString();
-                                                                FFAppState()
-                                                                        .categoryName =
-                                                                    getJsonField(
-                                                                  imageSliderItem,
-                                                                  r'''$.banner_name''',
-                                                                ).toString();
-                                                                FFAppState()
-                                                                        .catID =
-                                                                    getJsonField(
-                                                                  imageSliderItem,
-                                                                  r'''$.banner_id''',
-                                                                ).toString();
-                                                                FFAppState()
-                                                                        .brandID =
-                                                                    ' ';
-                                                                FFAppState()
-                                                                        .orderType =
-                                                                    'store';
-                                                                safeSetState(
-                                                                    () {});
-                                                                logFirebaseEvent(
-                                                                    'Image_navigate_to');
+                                                                if (_model
+                                                                        .bannerTypeTrial ==
+                                                                    (getJsonField(
+                                                                      imageSliderItem,
+                                                                      r'''$.banner_name''',
+                                                                    )
+                                                                        .toString()
+                                                                        .toLowerCase())) {
+                                                                  logFirebaseEvent(
+                                                                      'Image_navigate_to');
 
-                                                                context.pushNamed(
-                                                                    SearchbyBannerWidget
-                                                                        .routeName);
+                                                                  context.pushNamed(
+                                                                      TrialPackcategoriesWidget
+                                                                          .routeName);
 
-                                                                logFirebaseEvent(
-                                                                    'Image_custom_action');
-                                                                await actions
-                                                                    .facebookEventClass(
-                                                                  getJsonField(
+                                                                  logFirebaseEvent(
+                                                                      'Image_google_analytics_event');
+                                                                  logFirebaseEvent(
+                                                                    'TrialPackScreen',
+                                                                    parameters: {
+                                                                      'Screen':
+                                                                          'Trial packScreen',
+                                                                    },
+                                                                  );
+                                                                } else {
+                                                                  logFirebaseEvent(
+                                                                      'Image_update_app_state');
+                                                                  FFAppState()
+                                                                          .keyword =
+                                                                      getJsonField(
+                                                                    imageSliderItem,
+                                                                    r'''$.banner_name''',
+                                                                  ).toString();
+                                                                  FFAppState()
+                                                                          .categoryName =
+                                                                      getJsonField(
+                                                                    imageSliderItem,
+                                                                    r'''$.banner_name''',
+                                                                  ).toString();
+                                                                  FFAppState()
+                                                                          .catID =
+                                                                      getJsonField(
                                                                     imageSliderItem,
                                                                     r'''$.banner_id''',
-                                                                  ).toString(),
+                                                                  ).toString();
                                                                   FFAppState()
-                                                                      .userID,
-                                                                  'store',
-                                                                  0.0,
-                                                                  0,
-                                                                  0.0,
-                                                                  'bannerClick',
+                                                                          .brandID =
+                                                                      ' ';
                                                                   FFAppState()
-                                                                      .emptyJson,
-                                                                  'Category banner',
-                                                                  '0',
-                                                                  '0',
-                                                                  '0',
-                                                                  '0',
-                                                                );
-                                                                logFirebaseEvent(
-                                                                    'Image_google_analytics_event');
-                                                                logFirebaseEvent(
-                                                                    'SearchByBannerAnalytics');
+                                                                          .orderType =
+                                                                      'store';
+                                                                  safeSetState(
+                                                                      () {});
+                                                                  logFirebaseEvent(
+                                                                      'Image_navigate_to');
+
+                                                                  context.pushNamed(
+                                                                      SearchbyBannerWidget
+                                                                          .routeName);
+
+                                                                  logFirebaseEvent(
+                                                                      'Image_custom_action');
+                                                                  await actions
+                                                                      .facebookEventClass(
+                                                                    getJsonField(
+                                                                      imageSliderItem,
+                                                                      r'''$.banner_id''',
+                                                                    ).toString(),
+                                                                    FFAppState()
+                                                                        .userID,
+                                                                    'store',
+                                                                    0.0,
+                                                                    0,
+                                                                    0.0,
+                                                                    'bannerClick',
+                                                                    FFAppState()
+                                                                        .emptyJson,
+                                                                    'Category banner',
+                                                                    '0',
+                                                                    '0',
+                                                                    '0',
+                                                                    '0',
+                                                                  );
+                                                                  logFirebaseEvent(
+                                                                      'Image_google_analytics_event');
+                                                                  logFirebaseEvent(
+                                                                      'SearchByBannerAnalytics');
+                                                                }
                                                               }
                                                             },
                                                             child: ClipRRect(
@@ -4720,7 +4740,7 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget> {
                       alignment: AlignmentDirectional(0.0, 1.0),
                       child: Padding(
                         padding: EdgeInsetsDirectional.fromSTEB(
-                            30.0, 0.0, 30.0, 30.0),
+                            20.0, 0.0, 20.0, 30.0),
                         child: SafeArea(
                           child: Container(
                             width: MediaQuery.sizeOf(context).width * 1.0,
@@ -4833,80 +4853,56 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget> {
                                       crossAxisAlignment:
                                           CrossAxisAlignment.center,
                                       children: [
-                                        Row(
-                                          mainAxisSize: MainAxisSize.min,
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.start,
-                                          children: [
-                                            RichText(
-                                              textScaler: MediaQuery.of(context)
-                                                  .textScaler,
-                                              text: TextSpan(
-                                                children: [
-                                                  TextSpan(
-                                                    text: FFAppState()
-                                                                    .cartMessage !=
-                                                                ''
-                                                        ? FFAppState()
-                                                            .cartMessage
-                                                        : '',
-                                                    style: FlutterFlowTheme.of(
-                                                            context)
-                                                        .bodyMedium
-                                                        .override(
-                                                          font: GoogleFonts
-                                                              .montserrat(
-                                                            fontWeight:
-                                                                FontWeight.w600,
-                                                            fontStyle:
-                                                                FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyMedium
-                                                                    .fontStyle,
-                                                          ),
-                                                          color: FFAppConstants
-                                                              .neutralWhiteF5F5F5,
-                                                          fontSize: 12.0,
-                                                          letterSpacing: 0.0,
-                                                          fontWeight:
-                                                              FontWeight.w600,
-                                                          fontStyle:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodyMedium
-                                                                  .fontStyle,
-                                                        ),
-                                                  )
-                                                ],
-                                                style:
-                                                    FlutterFlowTheme.of(context)
-                                                        .bodyMedium
-                                                        .override(
-                                                          font: GoogleFonts
-                                                              .montserrat(
-                                                            fontWeight:
-                                                                FontWeight.bold,
-                                                            fontStyle:
-                                                                FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyMedium
-                                                                    .fontStyle,
-                                                          ),
-                                                          color: FFAppConstants
-                                                              .neutralWhiteF5F5F5,
-                                                          fontSize: 8.0,
-                                                          letterSpacing: 0.0,
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                          fontStyle:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodyMedium
-                                                                  .fontStyle,
-                                                        ),
-                                              ),
+                                        Align(
+                                          alignment:
+                                              AlignmentDirectional(0.0, 0.0),
+                                          child: Container(
+                                            width: MediaQuery.sizeOf(context)
+                                                    .width -
+                                                60,
+                                            decoration: BoxDecoration(),
+                                            child: Text(
+                                              () {
+                                                if (FFAppState().nullValue ==
+                                                    FFAppState().cartMessage) {
+                                                  return '';
+                                                } else if (FFAppState().cartMessage !=
+                                                        '') {
+                                                  return FFAppState()
+                                                      .cartMessage;
+                                                } else {
+                                                  return '';
+                                                }
+                                              }(),
+                                              textAlign: TextAlign.center,
+                                              maxLines: 2,
+                                              style: FlutterFlowTheme.of(
+                                                      context)
+                                                  .bodyMedium
+                                                  .override(
+                                                    font:
+                                                        GoogleFonts.montserrat(
+                                                      fontWeight:
+                                                          FontWeight.w600,
+                                                      fontStyle:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .bodyMedium
+                                                              .fontStyle,
+                                                    ),
+                                                    color: FFAppConstants
+                                                        .whiteColor,
+                                                    fontSize: 12.0,
+                                                    letterSpacing: 0.0,
+                                                    fontWeight: FontWeight.w600,
+                                                    fontStyle:
+                                                        FlutterFlowTheme.of(
+                                                                context)
+                                                            .bodyMedium
+                                                            .fontStyle,
+                                                  ),
                                             ),
-                                          ],
+                                          ),
                                         ),
                                         Padding(
                                           padding:
@@ -5643,661 +5639,338 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget> {
                       ),
                     ),
                   if (FFAppState().updateContainer)
-                    SafeArea(
+                    Container(
+                      width: MediaQuery.sizeOf(context).width * 1.0,
+                      height: MediaQuery.sizeOf(context).height * 1.0,
+                      decoration: BoxDecoration(
+                        color: Color(0x5114181B),
+                      ),
+                      alignment: AlignmentDirectional(0.0, 1.0),
                       child: Container(
                         width: MediaQuery.sizeOf(context).width * 1.0,
-                        height: MediaQuery.sizeOf(context).height * 1.0,
+                        height: 270.0,
                         decoration: BoxDecoration(
-                          color: Color(0x5114181B),
+                          color: FFAppConstants.whiteColor,
+                          borderRadius: BorderRadius.only(
+                            topLeft: Radius.circular(15.0),
+                            topRight: Radius.circular(15.0),
+                          ),
                         ),
-                        alignment: AlignmentDirectional(0.0, 1.0),
-                        child: Align(
-                          alignment: AlignmentDirectional(0.0, 1.0),
-                          child: Container(
-                            width: MediaQuery.sizeOf(context).width * 1.0,
-                            height: 440.0,
-                            decoration: BoxDecoration(
-                              color: FFAppConstants.whiteColor,
-                              borderRadius: BorderRadius.only(
-                                topLeft: Radius.circular(15.0),
-                                topRight: Radius.circular(15.0),
-                              ),
-                            ),
-                            alignment: AlignmentDirectional(0.0, 1.0),
-                            child: Padding(
-                              padding: EdgeInsetsDirectional.fromSTEB(
-                                  20.0, 0.0, 20.0, 0.0),
-                              child: Column(
+                        child: Padding(
+                          padding: EdgeInsetsDirectional.fromSTEB(
+                              20.0, 0.0, 20.0, 15.0),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.max,
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
                                 mainAxisSize: MainAxisSize.max,
-                                mainAxisAlignment: MainAxisAlignment.end,
-                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   Row(
                                     mainAxisSize: MainAxisSize.max,
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
                                     children: [
-                                      Row(
-                                        mainAxisSize: MainAxisSize.max,
-                                        children: [
-                                          Builder(
-                                            builder: (context) {
-                                              if (FFAppState().platform ==
-                                                  'ios') {
-                                                return ClipRRect(
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          8.0),
-                                                  child: Image.asset(
-                                                    'assets/images/app-store_5977575.png',
-                                                    width: 35.0,
-                                                    height: 35.0,
-                                                    fit: BoxFit.cover,
-                                                  ),
-                                                );
-                                              } else {
-                                                return ClipRRect(
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          8.0),
-                                                  child: Image.asset(
-                                                    'assets/images/game_14857377.png',
-                                                    width: 35.0,
-                                                    height: 35.0,
-                                                    fit: BoxFit.cover,
-                                                  ),
-                                                );
-                                              }
-                                            },
-                                          ),
-                                          Builder(
-                                            builder: (context) {
-                                              if (FFAppState().platform ==
-                                                  'ios') {
-                                                return Padding(
-                                                  padding: EdgeInsetsDirectional
-                                                      .fromSTEB(
-                                                          5.0, 0.0, 0.0, 0.0),
-                                                  child: Text(
-                                                    'App Store',
-                                                    style: FlutterFlowTheme.of(
-                                                            context)
-                                                        .bodyMedium
-                                                        .override(
-                                                          font: GoogleFonts
-                                                              .montserrat(
-                                                            fontWeight:
-                                                                FontWeight.w600,
-                                                            fontStyle:
-                                                                FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyMedium
-                                                                    .fontStyle,
-                                                          ),
-                                                          color: FFAppConstants
-                                                              .blackColor0A0A0A,
-                                                          fontSize: 18.0,
-                                                          letterSpacing: 0.0,
-                                                          fontWeight:
-                                                              FontWeight.w600,
-                                                          fontStyle:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodyMedium
-                                                                  .fontStyle,
-                                                        ),
-                                                  ),
-                                                );
-                                              } else {
-                                                return Padding(
-                                                  padding: EdgeInsetsDirectional
-                                                      .fromSTEB(
-                                                          5.0, 0.0, 0.0, 0.0),
-                                                  child: Text(
-                                                    'Play Store',
-                                                    style: FlutterFlowTheme.of(
-                                                            context)
-                                                        .bodyMedium
-                                                        .override(
-                                                          font: GoogleFonts
-                                                              .montserrat(
-                                                            fontWeight:
-                                                                FontWeight.w600,
-                                                            fontStyle:
-                                                                FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyMedium
-                                                                    .fontStyle,
-                                                          ),
-                                                          color: FFAppConstants
-                                                              .blackColor0A0A0A,
-                                                          fontSize: 18.0,
-                                                          letterSpacing: 0.0,
-                                                          fontWeight:
-                                                              FontWeight.w600,
-                                                          fontStyle:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodyMedium
-                                                                  .fontStyle,
-                                                        ),
-                                                  ),
-                                                );
-                                              }
-                                            },
-                                          ),
-                                        ],
+                                      Builder(
+                                        builder: (context) {
+                                          if (FFAppState().platform == 'ios') {
+                                            return ClipRRect(
+                                              borderRadius:
+                                                  BorderRadius.circular(8.0),
+                                              child: Image.asset(
+                                                'assets/images/app-store_5977575.png',
+                                                width: 35.0,
+                                                height: 35.0,
+                                                fit: BoxFit.cover,
+                                              ),
+                                            );
+                                          } else {
+                                            return ClipRRect(
+                                              borderRadius:
+                                                  BorderRadius.circular(8.0),
+                                              child: Image.asset(
+                                                'assets/images/game_14857377.png',
+                                                width: 35.0,
+                                                height: 35.0,
+                                                fit: BoxFit.cover,
+                                              ),
+                                            );
+                                          }
+                                        },
                                       ),
-                                      if (FFAppConstants.forcefullyUpdate ==
-                                          getJsonField(
-                                            FFAppState().appInfo,
-                                            r'''$.forcefully_update''',
-                                          ).toString())
-                                        InkWell(
-                                          splashColor: Colors.transparent,
-                                          focusColor: Colors.transparent,
-                                          hoverColor: Colors.transparent,
-                                          highlightColor: Colors.transparent,
-                                          onTap: () async {
-                                            logFirebaseEvent(
-                                                'DASHBOARD_SCREEN_Icon_50d3jib2_ON_TAP');
-                                            logFirebaseEvent(
-                                                'Icon_update_app_state');
-                                            FFAppState().updateContainer =
-                                                false;
-                                            safeSetState(() {});
-                                          },
-                                          child: Icon(
-                                            Icons.close,
-                                            color: FlutterFlowTheme.of(context)
-                                                .primaryText,
-                                            size: 30.0,
-                                          ),
-                                        ),
+                                      Builder(
+                                        builder: (context) {
+                                          if (FFAppState().platform == 'ios') {
+                                            return Padding(
+                                              padding: EdgeInsetsDirectional
+                                                  .fromSTEB(5.0, 0.0, 0.0, 0.0),
+                                              child: Text(
+                                                'App Store',
+                                                style:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .override(
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FontWeight.w600,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
+                                                          color: FFAppConstants
+                                                              .blackColor0A0A0A,
+                                                          fontSize: 18.0,
+                                                          letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FontWeight.w600,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
+                                                        ),
+                                              ),
+                                            );
+                                          } else {
+                                            return Padding(
+                                              padding: EdgeInsetsDirectional
+                                                  .fromSTEB(5.0, 0.0, 0.0, 0.0),
+                                              child: Text(
+                                                'Play Store',
+                                                style:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .override(
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FontWeight.w600,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
+                                                          color: FFAppConstants
+                                                              .blackColor0A0A0A,
+                                                          fontSize: 18.0,
+                                                          letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FontWeight.w600,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
+                                                        ),
+                                              ),
+                                            );
+                                          }
+                                        },
+                                      ),
                                     ],
                                   ),
-                                  Padding(
-                                    padding: EdgeInsetsDirectional.fromSTEB(
-                                        0.0, 20.0, 0.0, 0.0),
-                                    child: Row(
-                                      mainAxisSize: MainAxisSize.max,
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        InkWell(
-                                          splashColor: Colors.transparent,
-                                          focusColor: Colors.transparent,
-                                          hoverColor: Colors.transparent,
-                                          highlightColor: Colors.transparent,
-                                          onTap: () async {
-                                            logFirebaseEvent(
-                                                'DASHBOARD_SCREEN_Text_vdypy756_ON_TAP');
-                                            logFirebaseEvent(
-                                                'Text_update_app_state');
-                                            FFAppState().updateContainer =
-                                                false;
-                                            safeSetState(() {});
-                                          },
-                                          child: Text(
-                                            'Update available',
-                                            style: FlutterFlowTheme.of(context)
-                                                .bodyMedium
-                                                .override(
-                                                  font: GoogleFonts.montserrat(
-                                                    fontWeight: FontWeight.w600,
-                                                    fontStyle:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .bodyMedium
-                                                            .fontStyle,
-                                                  ),
-                                                  fontSize: 20.0,
-                                                  letterSpacing: 0.0,
-                                                  fontWeight: FontWeight.w600,
-                                                  fontStyle:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .bodyMedium
-                                                          .fontStyle,
-                                                ),
-                                          ),
-                                        ),
-                                        Align(
-                                          alignment:
-                                              AlignmentDirectional(0.0, 0.0),
-                                          child: Text(
-                                            'App version: ${isiOS ? FFAppConstants.appVersioniOS : FFAppConstants.appVersionAndroid}',
-                                            textAlign: TextAlign.start,
-                                            style: FlutterFlowTheme.of(context)
-                                                .bodyMedium
-                                                .override(
-                                                  font: GoogleFonts.montserrat(
-                                                    fontWeight: FontWeight.w500,
-                                                    fontStyle:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .bodyMedium
-                                                            .fontStyle,
-                                                  ),
-                                                  color: FFAppConstants
-                                                      .blackColor0A0A0A,
-                                                  fontSize: 14.0,
-                                                  letterSpacing: 0.0,
-                                                  fontWeight: FontWeight.w500,
-                                                  fontStyle:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .bodyMedium
-                                                          .fontStyle,
-                                                ),
-                                          ),
-                                        ),
-                                      ],
+                                  if (FFAppConstants.forcefullyUpdate ==
+                                      getJsonField(
+                                        FFAppState().appInfo,
+                                        r'''$.forcefully_update''',
+                                      ).toString())
+                                    InkWell(
+                                      splashColor: Colors.transparent,
+                                      focusColor: Colors.transparent,
+                                      hoverColor: Colors.transparent,
+                                      highlightColor: Colors.transparent,
+                                      onTap: () async {
+                                        logFirebaseEvent(
+                                            'DASHBOARD_SCREEN_Icon_50d3jib2_ON_TAP');
+                                        logFirebaseEvent(
+                                            'Icon_update_app_state');
+                                        FFAppState().updateContainer = false;
+                                        safeSetState(() {});
+                                      },
+                                      child: Icon(
+                                        Icons.close,
+                                        color: FlutterFlowTheme.of(context)
+                                            .primaryText,
+                                        size: 30.0,
+                                      ),
                                     ),
-                                  ),
-                                  Padding(
-                                    padding: EdgeInsetsDirectional.fromSTEB(
-                                        0.0, 10.0, 0.0, 0.0),
-                                    child: Text(
-                                      'To use this app, download the latest version. You can keep using this app while downloading the update .',
-                                      style: FlutterFlowTheme.of(context)
-                                          .bodyMedium
-                                          .override(
-                                            font: GoogleFonts.montserrat(
-                                              fontWeight:
-                                                  FlutterFlowTheme.of(context)
-                                                      .bodyMedium
-                                                      .fontWeight,
-                                              fontStyle:
-                                                  FlutterFlowTheme.of(context)
-                                                      .bodyMedium
-                                                      .fontStyle,
-                                            ),
-                                            letterSpacing: 0.0,
-                                            fontWeight:
-                                                FlutterFlowTheme.of(context)
-                                                    .bodyMedium
-                                                    .fontWeight,
-                                            fontStyle:
-                                                FlutterFlowTheme.of(context)
-                                                    .bodyMedium
-                                                    .fontStyle,
-                                          ),
-                                    ),
-                                  ),
-                                  Padding(
-                                    padding: EdgeInsetsDirectional.fromSTEB(
-                                        0.0, 20.0, 0.0, 0.0),
-                                    child: Row(
-                                      mainAxisSize: MainAxisSize.max,
-                                      children: [
-                                        ClipRRect(
-                                          borderRadius:
-                                              BorderRadius.circular(8.0),
-                                          child: Image.asset(
-                                            'assets/images/Quickart_Icon.png',
-                                            width: 60.0,
-                                            height: 60.0,
-                                            fit: BoxFit.cover,
-                                          ),
-                                        ),
-                                        Padding(
-                                          padding:
-                                              EdgeInsetsDirectional.fromSTEB(
-                                                  3.0, 0.0, 0.0, 0.0),
-                                          child: Column(
-                                            mainAxisSize: MainAxisSize.max,
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              RichText(
-                                                textScaler:
-                                                    MediaQuery.of(context)
-                                                        .textScaler,
-                                                text: TextSpan(
-                                                  children: [
-                                                    TextSpan(
-                                                      text: 'Quickart: ',
-                                                      style:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .bodyMedium
-                                                              .override(
-                                                                font: GoogleFonts
-                                                                    .montserrat(
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .w600,
-                                                                  fontStyle: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodyMedium
-                                                                      .fontStyle,
-                                                                ),
-                                                                color: FFAppConstants
-                                                                    .blackColor0A0A0A,
-                                                                fontSize:
-                                                                    MediaQuery.sizeOf(context).width <
-                                                                            370.0
-                                                                        ? 14.0
-                                                                        : 16.0,
-                                                                letterSpacing:
-                                                                    0.0,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w600,
-                                                                fontStyle: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyMedium
-                                                                    .fontStyle,
-                                                              ),
-                                                    ),
-                                                    TextSpan(
-                                                      text:
-                                                          'Freshness Delivered Daily',
-                                                      style: TextStyle(
-                                                        color: FFAppConstants
-                                                            .blackColor0A0A0A,
-                                                        fontWeight:
-                                                            FontWeight.w600,
-                                                        fontSize: MediaQuery.sizeOf(
-                                                                        context)
-                                                                    .width <
-                                                                370.0
-                                                            ? 10.0
-                                                            : 12.0,
-                                                      ),
-                                                    )
-                                                  ],
-                                                  style: FlutterFlowTheme.of(
-                                                          context)
-                                                      .bodyMedium
-                                                      .override(
-                                                        font: GoogleFonts
-                                                            .montserrat(
-                                                          fontWeight:
-                                                              FontWeight.w600,
-                                                          fontStyle:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodyMedium
-                                                                  .fontStyle,
-                                                        ),
-                                                        fontSize: 14.0,
-                                                        letterSpacing: 0.0,
-                                                        fontWeight:
-                                                            FontWeight.w600,
-                                                        fontStyle:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .bodyMedium
-                                                                .fontStyle,
-                                                      ),
-                                                ),
-                                              ),
-                                              Row(
-                                                mainAxisSize: MainAxisSize.max,
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment.start,
-                                                children: [
-                                                  Padding(
-                                                    padding:
-                                                        EdgeInsetsDirectional
-                                                            .fromSTEB(0.0, 0.0,
-                                                                2.0, 0.0),
-                                                    child: Text(
-                                                      '5.0',
-                                                      style:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .bodyMedium
-                                                              .override(
-                                                                font: GoogleFonts
-                                                                    .readexPro(
-                                                                  fontWeight: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodyMedium
-                                                                      .fontWeight,
-                                                                  fontStyle: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodyMedium
-                                                                      .fontStyle,
-                                                                ),
-                                                                letterSpacing:
-                                                                    0.0,
-                                                                fontWeight: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyMedium
-                                                                    .fontWeight,
-                                                                fontStyle: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyMedium
-                                                                    .fontStyle,
-                                                              ),
-                                                    ),
-                                                  ),
-                                                  Padding(
-                                                    padding:
-                                                        EdgeInsetsDirectional
-                                                            .fromSTEB(0.0, 0.0,
-                                                                10.0, 0.0),
-                                                    child: Icon(
-                                                      Icons.star_sharp,
-                                                      color: FFAppConstants
-                                                          .blackColor666666,
-                                                      size: 16.0,
-                                                    ),
-                                                  ),
-                                                  Padding(
-                                                    padding:
-                                                        EdgeInsetsDirectional
-                                                            .fromSTEB(0.0, 0.0,
-                                                                10.0, 0.0),
-                                                    child: Text(
-                                                      '',
-                                                      style:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .bodyMedium
-                                                              .override(
-                                                                font: GoogleFonts
-                                                                    .montserrat(
-                                                                  fontWeight: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodyMedium
-                                                                      .fontWeight,
-                                                                  fontStyle: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodyMedium
-                                                                      .fontStyle,
-                                                                ),
-                                                                letterSpacing:
-                                                                    0.0,
-                                                                fontWeight: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyMedium
-                                                                    .fontWeight,
-                                                                fontStyle: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyMedium
-                                                                    .fontStyle,
-                                                              ),
-                                                    ),
-                                                  ),
-                                                  Text(
-                                                    'Rated for 3+',
-                                                    style: FlutterFlowTheme.of(
-                                                            context)
+                                ],
+                              ),
+                              Padding(
+                                padding: EdgeInsetsDirectional.fromSTEB(
+                                    0.0, 20.0, 0.0, 0.0),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.max,
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    InkWell(
+                                      splashColor: Colors.transparent,
+                                      focusColor: Colors.transparent,
+                                      hoverColor: Colors.transparent,
+                                      highlightColor: Colors.transparent,
+                                      onTap: () async {
+                                        logFirebaseEvent(
+                                            'DASHBOARD_SCREEN_Text_vdypy756_ON_TAP');
+                                        logFirebaseEvent(
+                                            'Text_update_app_state');
+                                        FFAppState().updateContainer = false;
+                                        safeSetState(() {});
+                                      },
+                                      child: Text(
+                                        'Update available',
+                                        style: FlutterFlowTheme.of(context)
+                                            .bodyMedium
+                                            .override(
+                                              font: GoogleFonts.montserrat(
+                                                fontWeight: FontWeight.w600,
+                                                fontStyle:
+                                                    FlutterFlowTheme.of(context)
                                                         .bodyMedium
-                                                        .override(
-                                                          font: GoogleFonts
-                                                              .montserrat(
-                                                            fontWeight:
-                                                                FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyMedium
-                                                                    .fontWeight,
-                                                            fontStyle:
-                                                                FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyMedium
-                                                                    .fontStyle,
-                                                          ),
-                                                          letterSpacing: 0.0,
-                                                          fontWeight:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodyMedium
-                                                                  .fontWeight,
-                                                          fontStyle:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodyMedium
-                                                                  .fontStyle,
-                                                        ),
-                                                  ),
-                                                ],
+                                                        .fontStyle,
                                               ),
-                                            ],
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  Padding(
-                                    padding: EdgeInsetsDirectional.fromSTEB(
-                                        0.0, 10.0, 0.0, 0.0),
-                                    child: Text(
-                                      'What\'s New',
-                                      style: FlutterFlowTheme.of(context)
-                                          .bodyMedium
-                                          .override(
-                                            font: GoogleFonts.montserrat(
+                                              fontSize: 20.0,
+                                              letterSpacing: 0.0,
                                               fontWeight: FontWeight.w600,
                                               fontStyle:
                                                   FlutterFlowTheme.of(context)
                                                       .bodyMedium
                                                       .fontStyle,
                                             ),
-                                            fontSize: 18.0,
-                                            letterSpacing: 0.0,
-                                            fontWeight: FontWeight.w600,
-                                            fontStyle:
-                                                FlutterFlowTheme.of(context)
-                                                    .bodyMedium
-                                                    .fontStyle,
-                                          ),
+                                      ),
                                     ),
-                                  ),
-                                  Padding(
-                                    padding: EdgeInsetsDirectional.fromSTEB(
-                                        0.0, 3.0, 0.0, 0.0),
-                                    child: Text(
-                                      FFAppConstants.updateWhatsNewText,
-                                      style: FlutterFlowTheme.of(context)
-                                          .bodyMedium
-                                          .override(
-                                            font: GoogleFonts.montserrat(
-                                              fontWeight:
-                                                  FlutterFlowTheme.of(context)
-                                                      .bodyMedium
-                                                      .fontWeight,
+                                    Align(
+                                      alignment: AlignmentDirectional(0.0, 0.0),
+                                      child: Text(
+                                        'App version: ${isiOS ? FFAppConstants.appVersioniOS : FFAppConstants.appVersionAndroid}',
+                                        textAlign: TextAlign.start,
+                                        style: FlutterFlowTheme.of(context)
+                                            .bodyMedium
+                                            .override(
+                                              font: GoogleFonts.montserrat(
+                                                fontWeight: FontWeight.w500,
+                                                fontStyle:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .fontStyle,
+                                              ),
+                                              color: FFAppConstants
+                                                  .blackColor0A0A0A,
+                                              fontSize: 14.0,
+                                              letterSpacing: 0.0,
+                                              fontWeight: FontWeight.w500,
                                               fontStyle:
                                                   FlutterFlowTheme.of(context)
                                                       .bodyMedium
                                                       .fontStyle,
                                             ),
-                                            color:
-                                                FFAppConstants.blackColor666666,
-                                            letterSpacing: 0.0,
-                                            fontWeight:
-                                                FlutterFlowTheme.of(context)
-                                                    .bodyMedium
-                                                    .fontWeight,
-                                            fontStyle:
-                                                FlutterFlowTheme.of(context)
-                                                    .bodyMedium
-                                                    .fontStyle,
-                                          ),
+                                      ),
                                     ),
-                                  ),
-                                  Padding(
-                                    padding: EdgeInsetsDirectional.fromSTEB(
-                                        0.0, 20.0, 0.0, 30.0),
-                                    child: Row(
-                                      mainAxisSize: MainAxisSize.max,
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      children: [
-                                        FFButtonWidget(
-                                          onPressed: () async {
-                                            logFirebaseEvent(
-                                                'DASHBOARD_SCREEN_UPDATE_NOW_BTN_ON_TAP');
-                                            if (isiOS == true) {
-                                              logFirebaseEvent(
-                                                  'Button_launch_u_r_l');
-                                              await launchURL(
-                                                  'https://apps.apple.com/in/app/quickart/id1624846848');
-                                            } else {
-                                              logFirebaseEvent(
-                                                  'Button_launch_u_r_l');
-                                              await launchURL(
-                                                  'https://play.google.com/store/apps/details?id=com.quickart.customer');
-                                            }
-                                          },
-                                          text: 'Update Now',
-                                          options: FFButtonOptions(
-                                            width: MediaQuery.sizeOf(context)
-                                                    .width *
-                                                0.6,
-                                            height: 40.0,
-                                            padding:
-                                                EdgeInsetsDirectional.fromSTEB(
-                                                    16.0, 0.0, 16.0, 0.0),
-                                            iconPadding:
-                                                EdgeInsetsDirectional.fromSTEB(
-                                                    0.0, 0.0, 0.0, 0.0),
-                                            color: FFAppConstants.indigoColor,
-                                            textStyle: FlutterFlowTheme.of(
-                                                    context)
-                                                .titleSmall
-                                                .override(
-                                                  font: GoogleFonts.montserrat(
-                                                    fontWeight:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .titleSmall
-                                                            .fontWeight,
-                                                    fontStyle:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .titleSmall
-                                                            .fontStyle,
-                                                  ),
-                                                  color: Colors.white,
-                                                  letterSpacing: 0.0,
-                                                  fontWeight:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .titleSmall
-                                                          .fontWeight,
-                                                  fontStyle:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .titleSmall
-                                                          .fontStyle,
-                                                ),
-                                            elevation: 0.0,
-                                            borderRadius:
-                                                BorderRadius.circular(8.0),
-                                          ),
-                                          showLoadingIndicator: false,
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ],
+                                  ],
+                                ),
                               ),
-                            ),
+                              Padding(
+                                padding: EdgeInsetsDirectional.fromSTEB(
+                                    0.0, 10.0, 0.0, 0.0),
+                                child: Text(
+                                  'To use this app, download the latest version. You can keep using this app while downloading the update .',
+                                  style: FlutterFlowTheme.of(context)
+                                      .bodyMedium
+                                      .override(
+                                        font: GoogleFonts.montserrat(
+                                          fontWeight:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodyMedium
+                                                  .fontWeight,
+                                          fontStyle:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodyMedium
+                                                  .fontStyle,
+                                        ),
+                                        letterSpacing: 0.0,
+                                        fontWeight: FlutterFlowTheme.of(context)
+                                            .bodyMedium
+                                            .fontWeight,
+                                        fontStyle: FlutterFlowTheme.of(context)
+                                            .bodyMedium
+                                            .fontStyle,
+                                      ),
+                                ),
+                              ),
+                              Padding(
+                                padding: EdgeInsetsDirectional.fromSTEB(
+                                    0.0, 20.0, 0.0, 35.0),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.max,
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    FFButtonWidget(
+                                      onPressed: () async {
+                                        logFirebaseEvent(
+                                            'DASHBOARD_SCREEN_UPDATE_NOW_BTN_ON_TAP');
+                                        if (isiOS == true) {
+                                          logFirebaseEvent(
+                                              'Button_launch_u_r_l');
+                                          await launchURL(
+                                              'https://apps.apple.com/in/app/quickart/id1624846848');
+                                        } else {
+                                          logFirebaseEvent(
+                                              'Button_launch_u_r_l');
+                                          await launchURL(
+                                              'https://play.google.com/store/apps/details?id=com.quickart.customer');
+                                        }
+                                      },
+                                      text: 'Update Now',
+                                      options: FFButtonOptions(
+                                        width:
+                                            MediaQuery.sizeOf(context).width *
+                                                0.6,
+                                        height: 40.0,
+                                        padding: EdgeInsetsDirectional.fromSTEB(
+                                            16.0, 0.0, 16.0, 0.0),
+                                        iconPadding:
+                                            EdgeInsetsDirectional.fromSTEB(
+                                                0.0, 0.0, 0.0, 0.0),
+                                        color: FFAppConstants.indigoColor,
+                                        textStyle: FlutterFlowTheme.of(context)
+                                            .titleSmall
+                                            .override(
+                                              font: GoogleFonts.montserrat(
+                                                fontWeight:
+                                                    FlutterFlowTheme.of(context)
+                                                        .titleSmall
+                                                        .fontWeight,
+                                                fontStyle:
+                                                    FlutterFlowTheme.of(context)
+                                                        .titleSmall
+                                                        .fontStyle,
+                                              ),
+                                              color: Colors.white,
+                                              letterSpacing: 0.0,
+                                              fontWeight:
+                                                  FlutterFlowTheme.of(context)
+                                                      .titleSmall
+                                                      .fontWeight,
+                                              fontStyle:
+                                                  FlutterFlowTheme.of(context)
+                                                      .titleSmall
+                                                      .fontStyle,
+                                            ),
+                                        elevation: 0.0,
+                                        borderRadius:
+                                            BorderRadius.circular(8.0),
+                                      ),
+                                      showLoadingIndicator: false,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ),

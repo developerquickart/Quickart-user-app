@@ -327,6 +327,10 @@ class _ProductGVWidgetState extends State<ProductGVWidget> {
                                                         platform: isiOS
                                                             ? 'ios'
                                                             : 'android',
+                                                        zoneID: getJsonField(
+                                                          FFAppState().zoneInfo,
+                                                          r'''$.zone_id''',
+                                                        ).toString(),
                                                       );
 
                                                       if ((_model.cartAdd
@@ -377,6 +381,14 @@ class _ProductGVWidgetState extends State<ProductGVWidget> {
                                                           FFAppState()
                                                                   .refreshTrigger =
                                                               true;
+                                                          FFAppState()
+                                                                  .cartMessage =
+                                                              getJsonField(
+                                                            (_model.cartAdd
+                                                                    ?.jsonBody ??
+                                                                ''),
+                                                            r'''$.data.small_order_message''',
+                                                          ).toString();
                                                           _model.updatePage(
                                                               () {});
                                                           logFirebaseEvent(
@@ -733,6 +745,12 @@ class _ProductGVWidgetState extends State<ProductGVWidget> {
                                                               platform: isiOS
                                                                   ? 'ios'
                                                                   : 'android',
+                                                              zoneID:
+                                                                  getJsonField(
+                                                                FFAppState()
+                                                                    .zoneInfo,
+                                                                r'''$.zone_id''',
+                                                              ).toString(),
                                                             );
 
                                                             if ((_model
@@ -774,6 +792,14 @@ class _ProductGVWidgetState extends State<ProductGVWidget> {
                                                               FFAppState()
                                                                       .refreshTrigger =
                                                                   true;
+                                                              FFAppState()
+                                                                      .cartMessage =
+                                                                  getJsonField(
+                                                                (_model.addtocart
+                                                                        ?.jsonBody ??
+                                                                    ''),
+                                                                r'''$.data.small_order_message''',
+                                                              ).toString();
                                                               FFAppState()
                                                                   .update(
                                                                       () {});
@@ -1180,6 +1206,12 @@ class _ProductGVWidgetState extends State<ProductGVWidget> {
                                                                   platform: isiOS
                                                                       ? 'ios'
                                                                       : 'android',
+                                                                  zoneID:
+                                                                      getJsonField(
+                                                                    FFAppState()
+                                                                        .zoneInfo,
+                                                                    r'''$.zone_id''',
+                                                                  ).toString(),
                                                                 );
 
                                                                 if ((_model
@@ -1226,6 +1258,14 @@ class _ProductGVWidgetState extends State<ProductGVWidget> {
                                                                     FFAppState()
                                                                             .refreshTrigger =
                                                                         true;
+                                                                    FFAppState()
+                                                                            .cartMessage =
+                                                                        getJsonField(
+                                                                      (_model.cartadd
+                                                                              ?.jsonBody ??
+                                                                          ''),
+                                                                      r'''$.data.small_order_message''',
+                                                                    ).toString();
                                                                     FFAppState()
                                                                         .update(
                                                                             () {});

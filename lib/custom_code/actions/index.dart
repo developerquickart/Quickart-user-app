@@ -49,3 +49,4 @@ export '/custom_code/actions/navigate_to_back_btn_screen.dart'
     show navigateToBackBtnScreen;
 export '/custom_code/actions/initialize_amplitude.dart'
     show initializeAmplitude;
+export '/custom_code/actions/start_address_fetch.dart' show startAddressFetch;

@@ -5904,6 +5904,25 @@ class ProductsearchCall {
   }
 }
 
+class SdUIApiCall {
+  static Future<ApiCallResponse> call() async {
+    return ApiManager.instance.makeApiCall(
+      callName: 'sdUIApi',
+      apiUrl:
+          'https://web-production-31cac.up.railway.app/testnodejsapp/api/v2/layout/home?store_id=7&is_subscription=0&user_id=2&zone_id=3',
+      callType: ApiCallType.GET,
+      headers: {},
+      params: {},
+      returnBody: true,
+      encodeBodyUtf8: false,
+      decodeUtf8: false,
+      cache: false,
+      isStreamingApi: false,
+      alwaysAllowBody: false,
+    );
+  }
+}
+
 class ApiPagingParams {
   int nextPageNumber = 0;
   int numItems = 0;

@@ -274,7 +274,7 @@ class _OtpScreenWidgetState extends State<OtpScreenWidget> {
                             enableActiveFill: true,
                             autoFocus: false,
                             focusNode: _model.pinCodeFocusNode,
-                            enablePinAutofill: false,
+                            enablePinAutofill: true,
                             errorTextSpace: 16.0,
                             showCursor: true,
                             cursorColor: Color(0xFF2E317E),

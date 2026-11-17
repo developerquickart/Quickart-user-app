@@ -893,9 +893,19 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                                             highlightColor: Colors.transparent,
                                                                                             onTap: () async {
                                                                                               logFirebaseEvent('REPEAT_ORDERS_Container_8pmvu7xh_ON_TAP');
-                                                                                              logFirebaseEvent('Container_navigate_to');
+                                                                                              if (getJsonField(
+                                                                                                    FFAppState().appInfo,
+                                                                                                    r'''$.user_type''',
+                                                                                                  ) ==
+                                                                                                  null) {
+                                                                                                logFirebaseEvent('Container_navigate_to');
 
-                                                                                              context.pushNamed(CartSubscriptionScreenWidget.routeName);
+                                                                                                context.pushNamed(DailyCartScreenWidget.routeName);
+                                                                                              } else {
+                                                                                                logFirebaseEvent('Container_navigate_to');
+
+                                                                                                context.pushNamed(CartSubscriptionScreenWidget.routeName);
+                                                                                              }
                                                                                             },
                                                                                             child: Material(
                                                                                               color: Colors.transparent,
@@ -1189,6 +1199,10 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                                                   r'''$.product_name''',
                                                                                                 ).toString(),
                                                                                                 platform: isiOS ? 'ios' : 'android',
+                                                                                                zoneID: getJsonField(
+                                                                                                  FFAppState().zoneInfo,
+                                                                                                  r'''$.zone_id''',
+                                                                                                ).toString(),
                                                                                               );
 
                                                                                               if ((_model.apiResultAddToCart?.succeeded ?? true)) {
@@ -1215,6 +1229,10 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                                                         (_model.apiResultAddToCart?.jsonBody ?? ''),
                                                                                                       )!
                                                                                                       .toString());
+                                                                                                  FFAppState().cartMessage = getJsonField(
+                                                                                                    (_model.apiResultAddToCart?.jsonBody ?? ''),
+                                                                                                    r'''$.data.small_order_message''',
+                                                                                                  ).toString();
                                                                                                   FFAppState().update(() {});
                                                                                                   logFirebaseEvent('Button_custom_action');
                                                                                                   await actions.facebookEventClass(
@@ -1417,6 +1435,10 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                                                               r'''$.varient_id''',
                                                                                                             ).toString(),
                                                                                                             platform: isiOS ? 'ios' : 'android',
+                                                                                                            zoneID: getJsonField(
+                                                                                                              FFAppState().zoneInfo,
+                                                                                                              r'''$.zone_id''',
+                                                                                                            ).toString(),
                                                                                                           );
 
                                                                                                           if ((_model.addtoCartAPI1?.succeeded ?? true)) {
@@ -1439,6 +1461,10 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                                                                 )!
                                                                                                                 .toString());
                                                                                                             FFAppState().refreshTrigger = true;
+                                                                                                            FFAppState().cartMessage = getJsonField(
+                                                                                                              (_model.addtoCartAPI1?.jsonBody ?? ''),
+                                                                                                              r'''$.data.small_order_message''',
+                                                                                                            ).toString();
                                                                                                             FFAppState().update(() {});
                                                                                                             logFirebaseEvent('Button_google_analytics_event');
                                                                                                             logFirebaseEvent(
@@ -1671,6 +1697,10 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                                                               ).toString(),
                                                                                                               deviceid: FFAppState().deviceID,
                                                                                                               platform: isiOS ? 'ios' : 'android',
+                                                                                                              zoneID: getJsonField(
+                                                                                                                FFAppState().zoneInfo,
+                                                                                                                r'''$.zone_id''',
+                                                                                                              ).toString(),
                                                                                                             );
 
                                                                                                             if ((_model.apiResultAddCart123?.succeeded ?? true)) {
@@ -1694,6 +1724,10 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                                                                     )!
                                                                                                                     .toString());
                                                                                                                 FFAppState().refreshTrigger = true;
+                                                                                                                FFAppState().cartMessage = getJsonField(
+                                                                                                                  (_model.apiResultAddCart123?.jsonBody ?? ''),
+                                                                                                                  r'''$.data.small_order_message''',
+                                                                                                                ).toString();
                                                                                                                 FFAppState().update(() {});
                                                                                                                 logFirebaseEvent('Button_refresh_database_request');
                                                                                                                 safeSetState(() => _model.apiRequestCompleter = null);
@@ -2350,7 +2384,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                   alignment: AlignmentDirectional(0.0, 1.0),
                   child: Padding(
                     padding:
-                        EdgeInsetsDirectional.fromSTEB(30.0, 0.0, 30.0, 20.0),
+                        EdgeInsetsDirectional.fromSTEB(20.0, 0.0, 20.0, 20.0),
                     child: Container(
                       width: double.infinity,
                       decoration: BoxDecoration(
@@ -2457,97 +2491,44 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                 mainAxisSize: MainAxisSize.min,
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
-                                  Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    children: [
-                                      RichText(
-                                        textScaler:
-                                            MediaQuery.of(context).textScaler,
-                                        text: TextSpan(
-                                          children: [
-                                            TextSpan(
-                                              text:
-                                                  'Congratulations !  You\'ve got ',
-                                              style: FlutterFlowTheme.of(
-                                                      context)
-                                                  .bodyMedium
-                                                  .override(
-                                                    font:
-                                                        GoogleFonts.montserrat(
-                                                      fontWeight:
-                                                          FontWeight.w600,
-                                                      fontStyle:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .bodyMedium
-                                                              .fontStyle,
-                                                    ),
-                                                    color: FFAppConstants
-                                                        .neutralWhiteF5F5F5,
-                                                    fontSize: 12.0,
-                                                    letterSpacing: 0.0,
-                                                    fontWeight: FontWeight.w600,
-                                                    fontStyle:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .bodyMedium
-                                                            .fontStyle,
-                                                  ),
+                                  Container(
+                                    width:
+                                        MediaQuery.sizeOf(context).width - 60,
+                                    decoration: BoxDecoration(),
+                                    alignment: AlignmentDirectional(0.0, 0.0),
+                                    child: Text(
+                                      () {
+                                        if (FFAppState().nullValue ==
+                                            FFAppState().cartMessage) {
+                                          return '';
+                                        } else if (FFAppState().cartMessage != '') {
+                                          return FFAppState().cartMessage;
+                                        } else {
+                                          return '';
+                                        }
+                                      }(),
+                                      textAlign: TextAlign.center,
+                                      maxLines: 2,
+                                      style: FlutterFlowTheme.of(context)
+                                          .bodyMedium
+                                          .override(
+                                            font: GoogleFonts.montserrat(
+                                              fontWeight: FontWeight.w600,
+                                              fontStyle:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMedium
+                                                      .fontStyle,
                                             ),
-                                            TextSpan(
-                                              text: 'FREE DELIVERY.',
-                                              style: FlutterFlowTheme.of(
-                                                      context)
-                                                  .bodyMedium
-                                                  .override(
-                                                    font:
-                                                        GoogleFonts.montserrat(
-                                                      fontWeight:
-                                                          FontWeight.w600,
-                                                      fontStyle:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .bodyMedium
-                                                              .fontStyle,
-                                                    ),
-                                                    color: FFAppConstants
-                                                        .neutralWhiteF5F5F5,
-                                                    fontSize: 12.0,
-                                                    letterSpacing: 0.0,
-                                                    fontWeight: FontWeight.w600,
-                                                    fontStyle:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .bodyMedium
-                                                            .fontStyle,
-                                                  ),
-                                            )
-                                          ],
-                                          style: FlutterFlowTheme.of(context)
-                                              .bodyMedium
-                                              .override(
-                                                font: GoogleFonts.montserrat(
-                                                  fontWeight: FontWeight.bold,
-                                                  fontStyle:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .bodyMedium
-                                                          .fontStyle,
-                                                ),
-                                                color: FFAppConstants
-                                                    .neutralWhiteF5F5F5,
-                                                fontSize: 8.0,
-                                                letterSpacing: 0.0,
-                                                fontWeight: FontWeight.bold,
-                                                fontStyle:
-                                                    FlutterFlowTheme.of(context)
-                                                        .bodyMedium
-                                                        .fontStyle,
-                                              ),
-                                        ),
-                                      ),
-                                    ],
+                                            color: FFAppConstants.whiteColor,
+                                            fontSize: 12.0,
+                                            letterSpacing: 0.0,
+                                            fontWeight: FontWeight.w600,
+                                            fontStyle:
+                                                FlutterFlowTheme.of(context)
+                                                    .bodyMedium
+                                                    .fontStyle,
+                                          ),
+                                    ),
                                   ),
                                   Padding(
                                     padding: EdgeInsetsDirectional.fromSTEB(
@@ -3574,7 +3555,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                         logFirebaseEvent(
                                             'REPEAT_ORDERS_Container_0vy86vd4_ON_TAP');
                                         if (functions.checkAvailableDays(
-                                                'fir', _model.availableDays) ==
+                                                'fri', _model.availableDays) ==
                                             true) {
                                           if (FFAppState().isFriSelected ==
                                               true) {

@@ -41,9 +41,11 @@ class _CountryCodeWidgetState extends State<CountryCodeWidget> {
         FFAppState().phoneNo == "null" ||
         FFAppState().phoneNo == " ") {
       txtNumberC.text = "";
+      print("G1----phone 1 >${FFAppState().phoneNo}");
     } else {
       txtNumberC.text = FFAppState().phoneNo;
       dailCode1 = FFAppState().dialCode;
+      print("G1----phone 2 >${FFAppState().phoneNo}");
     }
 
     return Container(

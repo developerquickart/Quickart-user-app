@@ -399,7 +399,7 @@ class _ProductsListViewWidgetState extends State<ProductsListViewWidget> {
                                                           (_model.addtoCart
                                                                   ?.jsonBody ??
                                                               ''),
-                                                          r'''$.small_order_message''',
+                                                          r'''$.data.small_order_message''',
                                                         ).toString();
                                                         FFAppState()
                                                             .update(() {});

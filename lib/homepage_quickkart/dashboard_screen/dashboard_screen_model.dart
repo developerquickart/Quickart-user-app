@@ -31,6 +31,8 @@ class DashboardScreenModel extends FlutterFlowModel<DashboardScreenWidget> {
 
   bool isIntoPageShow = false;
 
+  String bannerTypeTrial = 'trial';
+
   ///  State fields for stateful widgets in this page.
 
   Completer<ApiCallResponse>? apiRequestCompleter;
@@ -44,8 +46,6 @@ class DashboardScreenModel extends FlutterFlowModel<DashboardScreenWidget> {
   ApiCallResponse? apiResultso;
   // Stores action output result for [Custom Action - generateReferralLink] action in DashboardScreen widget.
   String? refCodew;
-  // Stores action output result for [Custom Action - getAddressFormLatLng] action in DashboardScreen widget.
-  String? selectedAddressNew;
   // State field(s) for Carousel widget.
   CarouselSliderController? carouselController;
   int carouselCurrentIndex = 0;

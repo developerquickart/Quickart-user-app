@@ -1825,6 +1825,12 @@ class FFAppState extends ChangeNotifier {
   set cartMessage(String value) {
     _cartMessage = value;
   }
+
+  String _selectedAddressNew = '';
+  String get selectedAddressNew => _selectedAddressNew;
+  set selectedAddressNew(String value) {
+    _selectedAddressNew = value;
+  }
 }
 
 void _safeInit(Function() initializeField) {

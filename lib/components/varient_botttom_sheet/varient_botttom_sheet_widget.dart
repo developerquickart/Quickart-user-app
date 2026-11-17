@@ -702,6 +702,10 @@ class _VarientBotttomSheetWidgetState extends State<VarientBotttomSheetWidget> {
                                                                                                 r'''$.product_name''',
                                                                                               ).toString(),
                                                                                               platform: isiOS ? 'ios' : 'android',
+                                                                                              zoneID: getJsonField(
+                                                                                                FFAppState().zoneInfo,
+                                                                                                r'''$.zone_id''',
+                                                                                              ).toString(),
                                                                                             );
 
                                                                                             if ((_model.addtoCart?.succeeded ?? true)) {
@@ -1142,6 +1146,10 @@ class _VarientBotttomSheetWidgetState extends State<VarientBotttomSheetWidget> {
                                                                                                         r'''$.product_name''',
                                                                                                       ).toString(),
                                                                                                       platform: isiOS ? 'ios' : 'android',
+                                                                                                      zoneID: getJsonField(
+                                                                                                        FFAppState().zoneInfo,
+                                                                                                        r'''$.zone_id''',
+                                                                                                      ).toString(),
                                                                                                     );
 
                                                                                                     if ((_model.addtocart?.succeeded ?? true)) {
@@ -1517,6 +1525,10 @@ class _VarientBotttomSheetWidgetState extends State<VarientBotttomSheetWidget> {
                                                                                                             r'''$.product_name''',
                                                                                                           ).toString(),
                                                                                                           platform: isiOS ? 'ios' : 'android',
+                                                                                                          zoneID: getJsonField(
+                                                                                                            FFAppState().zoneInfo,
+                                                                                                            r'''$.zone_id''',
+                                                                                                          ).toString(),
                                                                                                         );
 
                                                                                                         if ((_model.cartadd?.succeeded ?? true)) {
@@ -2025,10 +2037,6 @@ class _VarientBotttomSheetWidgetState extends State<VarientBotttomSheetWidget> {
                                                                                           logFirebaseEvent('Container_update_component_state');
 
                                                                                           _model.updatePage(() {});
-                                                                                          logFirebaseEvent('Container_navigate_to');
-
-                                                                                          context.pushNamed(CartSubscriptionScreenWidget.routeName);
-
                                                                                           logFirebaseEvent('Container_update_app_state');
                                                                                           FFAppState().categoryName = 'sub';
                                                                                           safeSetState(() {});
@@ -2056,6 +2064,19 @@ class _VarientBotttomSheetWidgetState extends State<VarientBotttomSheetWidget> {
                                                                                               'Navigate To': 'Subscription Cart Screen',
                                                                                             },
                                                                                           );
+                                                                                          if (getJsonField(
+                                                                                                FFAppState().appInfo,
+                                                                                                r'''$.user_type''',
+                                                                                              ) !=
+                                                                                              null) {
+                                                                                            logFirebaseEvent('Container_navigate_to');
+
+                                                                                            context.pushNamed(DailyCartScreenWidget.routeName);
+                                                                                          } else {
+                                                                                            logFirebaseEvent('Container_navigate_to');
+
+                                                                                            context.pushNamed(CartSubscriptionScreenWidget.routeName);
+                                                                                          }
                                                                                         },
                                                                                         child: Container(
                                                                                           width: 110.0,
@@ -2246,7 +2267,7 @@ class _VarientBotttomSheetWidgetState extends State<VarientBotttomSheetWidget> {
                                                                                                   if (getJsonField(
                                                                                                         FFAppState().appInfo,
                                                                                                         r'''$.user_type''',
-                                                                                                      ) ==
+                                                                                                      ) !=
                                                                                                       null) {
                                                                                                     logFirebaseEvent('Container_navigate_to');
 

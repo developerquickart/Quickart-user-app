@@ -2744,6 +2744,12 @@ class _ProductDetailsScreenWidgetState
                                                                     platform: isiOS
                                                                         ? 'ios'
                                                                         : 'android',
+                                                                    zoneID:
+                                                                        getJsonField(
+                                                                      FFAppState()
+                                                                          .zoneInfo,
+                                                                      r'''$.zone_id''',
+                                                                    ).toString(),
                                                                   );
 
                                                                   if ((_model
@@ -2783,6 +2789,14 @@ class _ProductDetailsScreenWidgetState
                                                                     FFAppState()
                                                                             .refreshTrigger =
                                                                         true;
+                                                                    FFAppState()
+                                                                            .cartMessage =
+                                                                        getJsonField(
+                                                                      (_model.apiResultAddCart
+                                                                              ?.jsonBody ??
+                                                                          ''),
+                                                                      r'''$.data.small_order_message''',
+                                                                    ).toString();
                                                                     safeSetState(
                                                                         () {});
                                                                     logFirebaseEvent(
@@ -4915,7 +4929,7 @@ class _ProductDetailsScreenWidgetState
                                             decoration: BoxDecoration(
                                               color: functions.setDaysbgColor(
                                                   functions.checkAvailableDays(
-                                                      'fir',
+                                                      'fri',
                                                       getJsonField(
                                                         productDetailsScreenProductDetailResponse
                                                             .jsonBody,

@@ -15,8 +15,8 @@ import 'dart:io';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 
-// Set your widget name, define your parameter, and then add the
-// boilerplate code using the `</>` button on the right!
+/// Set your widget name, define your parameter, and then add the boilerplate
+/// code using the `</>` button on the right!
 class SplashGifWidget extends StatefulWidget {
   const SplashGifWidget({
     super.key,
@@ -95,14 +95,14 @@ class _SplashGifWidgetState extends State<SplashGifWidget> {
       width: widget.width ?? double.infinity,
       height: widget.height ?? double.infinity,
       fit: BoxFit.fill,
-      placeholder: (_, __) => Image.asset(
-        "assets/images/splash_logon.png",
-        fit: BoxFit.fill,
-      ),
-      errorWidget: (_, __, ___) => Image.asset(
-        "assets/images/QuicKart_New_Final.png",
-        fit: BoxFit.fill,
-      ),
+      // placeholder: (_, __) => Image.asset(
+      //   "assets/images/splash_logon.png",
+      //   fit: BoxFit.fill,
+      // ),
+      // errorWidget: (_, __, ___) => Image.asset(
+      //   "assets/images/QuicKart_New_Final.png",
+      //   fit: BoxFit.fill,
+      // ),
     );
   }
 }
