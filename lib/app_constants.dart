@@ -150,4 +150,6 @@ abstract class FFAppConstants {
       'Are you sure you want to go back? Your payment process will be cancelled.';
   static const String userStatus = 'deactivate';
   static const String apiStatus = '2';
+  static const int apiStatusInt = 1;
+  static const String locationmessage = 'Please select a serviceable location';
 }

@@ -207,7 +207,7 @@ class DailyCartScreenModel extends FlutterFlowModel<DailyCartScreenWidget> {
   ApiCallResponse? apiResultzwxIOS1buttonCopy1;
   // Stores action output result for [Custom Action - checkInternetConnection] action in Text widget.
   bool? connectivityResultResendOTPWA;
-  // Stores action output result for [Backend Call - API (resendOTP)] action in Text widget.
+  // Stores action output result for [Backend Call - API (gustResentOTP)] action in Text widget.
   ApiCallResponse? resendOTPResponse1;
   // State field(s) for Timer widget.
   final timerInitialTimeMs = 60000;

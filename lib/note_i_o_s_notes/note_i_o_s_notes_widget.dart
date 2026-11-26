@@ -124,6 +124,50 @@ class _NoteIOSNotesWidgetState extends State<NoteIOSNotesWidget> {
                             ),
                       ),
                     ),
+                    Padding(
+                      padding:
+                          EdgeInsetsDirectional.fromSTEB(0.0, 10.0, 0.0, 0.0),
+                      child: Text(
+                        'add in main.dart file\n\n@pragma(\'vm:entry-point\')\nFuture<void> firebaseMessagingBackgroundHandler(\n    RemoteMessage message) async {\n        await Firebase.initializeApp();\n  print(\"🔔 Background notification received\");\n  print(\"Message ID: \${message.messageId}\");\n  print(\"Notification: \${message.notification?.title}\");\n  print(\"Data: \${message.data}\");\n}\n\nand above of runapp\n\n  await actions.initializePushNotification();\n    FirebaseMessaging.onBackgroundMessage(\n    firebaseMessagingBackgroundHandler,\n  );',
+                        style: FlutterFlowTheme.of(context).bodyMedium.override(
+                              font: GoogleFonts.readexPro(
+                                fontWeight: FontWeight.w800,
+                                fontStyle: FlutterFlowTheme.of(context)
+                                    .bodyMedium
+                                    .fontStyle,
+                              ),
+                              color: Color(0xFFF0330C),
+                              fontSize: 18.0,
+                              letterSpacing: 0.0,
+                              fontWeight: FontWeight.w800,
+                              fontStyle: FlutterFlowTheme.of(context)
+                                  .bodyMedium
+                                  .fontStyle,
+                            ),
+                      ),
+                    ),
+                    Padding(
+                      padding:
+                          EdgeInsetsDirectional.fromSTEB(0.0, 10.0, 0.0, 0.0),
+                      child: Text(
+                        'add in dashabord screen file\n\n    FFAppState().addListener(_onAppStateChanged);\n \nand bellow off  initstate\n\n void _onAppStateChanged() {\n    final currentKey = FFAppState().dashboardRefreshKey;\n\n    if (currentKey == _model.lastDashboardRefreshKey) {\n      return;\n    }\n\n    _model.lastDashboardRefreshKey = currentKey;\n\n    print(\'Dashboard refresh detected: \$currentKey\');\n\n    WidgetsBinding.instance.addPostFrameCallback((_) {\n      if (!mounted || _model.isDashboardRefreshing) return;\n\n      print(\'Refreshing Dashboard after OTP verification\');\n\n      _reloadPage();\n    });\n  }\nand dispose file \n    FFAppState().removeListener(_onAppStateChanged);\n',
+                        style: FlutterFlowTheme.of(context).bodyMedium.override(
+                              font: GoogleFonts.readexPro(
+                                fontWeight: FontWeight.w800,
+                                fontStyle: FlutterFlowTheme.of(context)
+                                    .bodyMedium
+                                    .fontStyle,
+                              ),
+                              color: Color(0xFF057A2B),
+                              fontSize: 18.0,
+                              letterSpacing: 0.0,
+                              fontWeight: FontWeight.w800,
+                              fontStyle: FlutterFlowTheme.of(context)
+                                  .bodyMedium
+                                  .fontStyle,
+                            ),
+                      ),
+                    ),
                   ],
                 ),
               ],

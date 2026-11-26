@@ -10,6 +10,8 @@ import 'package:quic_kart/flutter_flow/flutter_flow_util.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:quic_kart/backend/api_requests/api_calls.dart';
+import 'package:quic_kart/flutter_flow/custom_functions.dart' as functions;
 
 class AppsflyerService {
   static final AppsflyerService _instance = AppsflyerService._internal();
@@ -22,7 +24,10 @@ class AppsflyerService {
   bool _installDataReceived = false;
   Timer? _deferredFallbackTimer;
   bool _isFirstInstallSession = true;
-
+  // Zone information
+  bool _zoneInfoLoaded = false;
+  Future<void>? _zoneFetchFuture;
+  LatLng? currentUserLocationValue;
   // ================= INITIALIZE =================
 
   Future<void> initialize() async {
@@ -96,7 +101,7 @@ class AppsflyerService {
   }
 
   /// 🔗 Normal / Deferred Deep Link
-  void _onDeepLinking(DeepLinkResult dp) {
+  Future<void> _onDeepLinking(DeepLinkResult dp) async {
     if (dp.status != Status.FOUND) return;
 
     final linkData = dp.deepLink;
@@ -134,7 +139,10 @@ class AppsflyerService {
     // ✅ Normal deep link
     if (_deepLinkHandled) return;
     _deepLinkHandled = true;
-
+    if (dp.status == Status.FOUND) {
+      // Fetch zone information before opening deep-linked screen
+      await _ensureZoneInfo();
+    }
     _navigate(deepLinkValue, params);
   }
 
@@ -225,7 +233,12 @@ class AppsflyerService {
       targetRoute =
           "/featured-categories-product-list?id=$productId&title=$productName&$utm";
     } else if (deepLinkValue == "dashboardScreen") {
-      targetRoute = "/dashboardScreen?$utm";
+      targetRoute = "/TrialPackcategories?$utm";
+    } else if (deepLinkValue == "TrialPackcategories") {
+      targetRoute = "/TrialPackcategories?$utm";
+    } else if (deepLinkValue == "trialProductListing") {
+      final String? productId = params["id"]?.toString();
+      targetRoute = "/trialProductListing?id=$productId&$utm";
     } else {
       // if (FFAppState().isUserLogin == true) {
 
@@ -285,6 +298,8 @@ class AppsflyerService {
     String deepLink,
     Map<String, dynamic> params,
   ) async {
+    await _ensureZoneInfo();
+
     await actions.facebookEventClass(
       deepLink,
       params['user_id']?.toString() ?? '',
@@ -301,5 +316,113 @@ class AppsflyerService {
       '',
     );
     _navigate(deepLink, params);
+  }
+
+  Future<void> _ensureZoneInfo() async {
+    if (_zoneInfoLoaded) {
+      debugPrint("📍 Zone information already loaded");
+      return;
+    }
+
+    // Prevent multiple simultaneous zone API requests.
+
+    if (_zoneFetchFuture != null) {
+      await _zoneFetchFuture;
+      return;
+    }
+
+    _zoneFetchFuture = _fetchZoneInfo();
+
+    try {
+      await _zoneFetchFuture;
+    } catch (e) {
+      debugPrint("❌ Zone fetch error: $e");
+    } finally {
+      _zoneFetchFuture = null;
+    }
+  }
+
+  Future<void> _fetchZoneInfo() async {
+    try {
+      // Default Dubai location
+      const String defaultLatitude = '25.2048';
+      const String defaultLongitude = '55.2708';
+
+      String latitude = defaultLatitude;
+      String longitude = defaultLongitude;
+      currentUserLocationValue =
+          await getCurrentUserLocation(defaultLocation: LatLng(0.0, 0.0));
+      // Get current user location
+      final location = currentUserLocationValue;
+
+      if (location != null) {
+        try {
+          final currentLatitude =
+              functions.getCurrentLatitudeLogitude(location, 'lat');
+
+          final currentLongitude =
+              functions.getCurrentLatitudeLogitude(location, 'lng');
+
+          if (currentLatitude != null &&
+              currentLongitude != null &&
+              currentLatitude.toString().isNotEmpty &&
+              currentLongitude.toString().isNotEmpty) {
+            latitude = currentLatitude.toString();
+            longitude = currentLongitude.toString();
+
+            debugPrint("📍 Using Current User Location");
+          } else {
+            debugPrint("⚠️ Invalid location. Using Dubai default.");
+          }
+        } catch (e) {
+          debugPrint("⚠️ Location error: $e");
+          debugPrint("📍 Using Dubai default location");
+        }
+      } else {
+        debugPrint("⚠️ Current location unavailable");
+        debugPrint("📍 Using Dubai default location");
+      }
+
+      debugPrint("📍 Fetching Zone Information");
+      debugPrint("Latitude: $latitude");
+      debugPrint("Longitude: $longitude");
+      debugPrint("User ID: ${FFAppState().userID}");
+
+      // Call Zone API
+      final response = await QuickartZoneGroup.getZoneIDCall.call(
+        lat: latitude,
+        lng: longitude,
+        userid: FFAppState().userID,
+        addressID: '',
+      );
+
+      if (response.succeeded) {
+        debugPrint("✅ Zone API Success");
+        debugPrint("📍 Zone API Response: ${response.jsonBody}");
+
+        final zoneData = getJsonField(
+          response.jsonBody ?? '',
+          r'''$.data''',
+        );
+
+        if (zoneData != null) {
+          FFAppState().zoneInfo = zoneData;
+
+          _zoneInfoLoaded = true;
+
+          debugPrint(
+            "✅ Zone Info Stored: ${FFAppState().zoneInfo}",
+          );
+        } else {
+          debugPrint("⚠️ Zone API data is empty");
+        }
+      } else {
+        debugPrint("❌ Zone API Failed");
+        debugPrint("Response: ${response.jsonBody}");
+      }
+    } catch (e, stackTrace) {
+      debugPrint("❌ Zone API Exception: $e");
+      debugPrint("$stackTrace");
+    }
   }
 }

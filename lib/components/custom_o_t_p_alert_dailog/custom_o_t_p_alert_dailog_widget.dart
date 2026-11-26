@@ -206,6 +206,8 @@ class _CustomOTPAlertDailogWidgetState
                                     ''),
                                 r'''$.oneapi_bg_first_image''',
                               ).toString();
+                              FFAppState().dashboardRefreshKey =
+                                  FFAppState().dashboardRefreshKey + 1;
                               FFAppState().update(() {});
                               logFirebaseEvent('Button_navigate_to');
 
@@ -323,6 +325,8 @@ class _CustomOTPAlertDailogWidgetState
                                   r'''$.oneapi_bg_first_image''',
                                 ).toString();
                                 FFAppState().deleteUserGUUID(resetState: true);
+                                FFAppState().dashboardRefreshKey =
+                                    FFAppState().dashboardRefreshKey + 1;
                                 FFAppState().update(() {});
                                 logFirebaseEvent('Button_navigate_to');
 

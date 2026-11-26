@@ -729,7 +729,36 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
         FFRoute(
           name: TrialProductListingWidget.routeName,
           path: TrialProductListingWidget.routePath,
-          builder: (context, params) => TrialProductListingWidget(),
+          builder: (context, params) => TrialProductListingWidget(
+            id: params.getParam(
+              'id',
+              ParamType.String,
+            ),
+            utmSource: params.getParam(
+              'utmSource',
+              ParamType.String,
+            ),
+            utmCampaign: params.getParam(
+              'utmCampaign',
+              ParamType.String,
+            ),
+            utmNetwork: params.getParam(
+              'utmNetwork',
+              ParamType.String,
+            ),
+            utmMedium: params.getParam(
+              'utmMedium',
+              ParamType.String,
+            ),
+            utmKeyword: params.getParam(
+              'utmKeyword',
+              ParamType.String,
+            ),
+            utmPlacement: params.getParam(
+              'utmPlacement',
+              ParamType.String,
+            ),
+          ),
         ),
         FFRoute(
           name: ProductRatingReveiwScreenWidget.routeName,

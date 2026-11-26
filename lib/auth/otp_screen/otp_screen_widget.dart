@@ -825,6 +825,8 @@ class _OtpScreenWidgetState extends State<OtpScreenWidget> {
                                             ''),
                                         r'''$.data.user_phone''',
                                       ).toString();
+                                      FFAppState().dashboardRefreshKey =
+                                          FFAppState().dashboardRefreshKey + 1;
                                       safeSetState(() {});
                                       if (isiOS) {
                                         logFirebaseEvent(
@@ -905,16 +907,15 @@ class _OtpScreenWidgetState extends State<OtpScreenWidget> {
                                               '0',
                                               ' ',
                                             );
+                                            logFirebaseEvent('Button_timer');
+                                            _model.timerController
+                                                .onStopTimer();
                                             logFirebaseEvent(
                                                 'Button_navigate_to');
 
                                             context.goNamed(
                                                 DashboardScreenWidget
                                                     .routeName);
-
-                                            logFirebaseEvent('Button_timer');
-                                            _model.timerController
-                                                .onStopTimer();
                                           } else {
                                             logFirebaseEvent(
                                                 'Button_show_snack_bar');
@@ -1021,16 +1022,15 @@ class _OtpScreenWidgetState extends State<OtpScreenWidget> {
                                               '0',
                                               ' ',
                                             );
+                                            logFirebaseEvent('Button_timer');
+                                            _model.timerController
+                                                .onStopTimer();
                                             logFirebaseEvent(
                                                 'Button_navigate_to');
 
                                             context.goNamed(
                                                 DashboardScreenWidget
                                                     .routeName);
-
-                                            logFirebaseEvent('Button_timer');
-                                            _model.timerController
-                                                .onStopTimer();
                                           } else {
                                             logFirebaseEvent(
                                                 'Button_show_snack_bar');
@@ -1148,6 +1148,8 @@ class _OtpScreenWidgetState extends State<OtpScreenWidget> {
                                             ''),
                                         r'''$.data.user_phone''',
                                       ).toString();
+                                      FFAppState().dashboardRefreshKey =
+                                          FFAppState().dashboardRefreshKey + 1;
                                       safeSetState(() {});
                                       if (getJsonField(
                                             (_model.apiResultVerifyOTPbutton
@@ -1284,14 +1286,13 @@ class _OtpScreenWidgetState extends State<OtpScreenWidget> {
                                             '0',
                                             ' ',
                                           );
+                                          logFirebaseEvent('Button_timer');
+                                          _model.timerController.onStopTimer();
                                           logFirebaseEvent(
                                               'Button_navigate_to');
 
                                           context.goNamed(
                                               DashboardScreenWidget.routeName);
-
-                                          logFirebaseEvent('Button_timer');
-                                          _model.timerController.onStopTimer();
                                         } else {
                                           logFirebaseEvent(
                                               'Button_show_snack_bar');

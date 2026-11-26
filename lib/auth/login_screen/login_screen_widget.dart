@@ -97,8 +97,25 @@ class _LoginScreenWidgetState extends State<LoginScreenWidget> {
                           onPressed: () async {
                             logFirebaseEvent(
                                 'LOGIN_SCREEN_PAGE_btnbackIcon_ON_TAP');
-                            logFirebaseEvent('btnbackIcon_navigate_back');
-                            context.safePop();
+                            if ((FFAppState().screenName == 'dailyCart') &&
+                                (_model.isloginBtnClicked == true)) {
+                              logFirebaseEvent('btnbackIcon_navigate_to');
+
+                              context
+                                  .goNamed(LoginOnBoardScreenWidget.routeName);
+                            } else {
+                              logFirebaseEvent(
+                                  'btnbackIcon_google_analytics_event');
+                              logFirebaseEvent(
+                                'Navigation',
+                                parameters: {
+                                  'Screen Name': 'Profile',
+                                  'Navigate To': 'Login Onboard Screen',
+                                },
+                              );
+                              logFirebaseEvent('btnbackIcon_navigate_back');
+                              context.safePop();
+                            }
                           },
                         ),
                       ),
@@ -263,6 +280,9 @@ class _LoginScreenWidgetState extends State<LoginScreenWidget> {
                               dialCode: FFAppState().dialCode,
                             );
 
+                            logFirebaseEvent('Button_update_page_state');
+                            _model.isloginBtnClicked = true;
+                            safeSetState(() {});
                             if ((_model.apiResultqrg?.succeeded ?? true)) {
                               if (FFAppConstants.statusAPI1 ==
                                   getJsonField(

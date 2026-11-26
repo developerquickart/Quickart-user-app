@@ -18,7 +18,24 @@ import 'trial_product_listing_model.dart';
 export 'trial_product_listing_model.dart';
 
 class TrialProductListingWidget extends StatefulWidget {
-  const TrialProductListingWidget({super.key});
+  const TrialProductListingWidget({
+    super.key,
+    this.id,
+    this.utmSource,
+    this.utmCampaign,
+    this.utmNetwork,
+    this.utmMedium,
+    this.utmKeyword,
+    this.utmPlacement,
+  });
+
+  final String? id;
+  final String? utmSource;
+  final String? utmCampaign;
+  final String? utmNetwork;
+  final String? utmMedium;
+  final String? utmKeyword;
+  final String? utmPlacement;
 
   static String routeName = 'TrialProductListing';
   static String routePath = '/trialProductListing';
@@ -46,20 +63,36 @@ class _TrialProductListingWidgetState extends State<TrialProductListingWidget>
     // On page load action.
     SchedulerBinding.instance.addPostFrameCallback((_) async {
       logFirebaseEvent('TRIAL_PRODUCT_LISTING_TrialProductListin');
-      logFirebaseEvent('TrialProductListing_backend_call');
-      _model.apiResult80q = await QuickartGroup.trialPackDetailsCall.call(
-        trialId: FFAppState().trialId,
-        platform: isiOS ? 'ios' : 'android',
-        userId: FFAppState().userID,
-      );
+      if (widget.utmSource != null && widget.utmSource != '') {
+        logFirebaseEvent('TrialProductListing_backend_call');
+        _model.apiResultSeoSource = await QuickartGroup.seosourceCall.call(
+          utmSource: widget.utmSource,
+          utmcampaign: widget.utmCampaign,
+          utmnetwork: widget.utmNetwork,
+          utmmedium: widget.utmMedium,
+          utmkeyword: widget.utmNetwork,
+          placement: widget.utmPlacement,
+          userid: FFAppState().userID,
+          deviceid: FFAppState().deviceID,
+          fcmtoken: FFAppState().fcmToken,
+          platform: FFAppState().platform,
+        );
 
-      if ((_model.apiResult80q?.succeeded ?? true)) {
-        logFirebaseEvent('TrialProductListing_update_app_state');
-        FFAppState().trialPackBannerImage = getJsonField(
-          (_model.apiResult80q?.jsonBody ?? ''),
-          r'''$.data.image''',
-        ).toString();
-        safeSetState(() {});
+        if (!(_model.apiResultSeoSource?.succeeded ?? true)) {
+          logFirebaseEvent('TrialProductListing_show_snack_bar');
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                'seo api failed',
+                style: GoogleFonts.montserrat(
+                  color: FlutterFlowTheme.of(context).primaryText,
+                ),
+              ),
+              duration: Duration(milliseconds: 4000),
+              backgroundColor: FFAppConstants.NeutralBlack50Color,
+            ),
+          );
+        }
       }
     });
 
@@ -95,7 +128,9 @@ class _TrialProductListingWidgetState extends State<TrialProductListingWidget>
     return FutureBuilder<ApiCallResponse>(
       future: (_model.apiRequestCompleter ??= Completer<ApiCallResponse>()
             ..complete(QuickartGroup.trialPackDetailsCall.call(
-              trialId: FFAppState().trialId,
+              trialId: widget.id != null && widget.id != ''
+                  ? widget.id
+                  : FFAppState().trialId,
               userId: FFAppState().userID,
               platform: isiOS ? 'ios' : 'android',
               zoneID: getJsonField(
@@ -203,7 +238,11 @@ class _TrialProductListingWidgetState extends State<TrialProductListingWidget>
                             child: Align(
                               alignment: AlignmentDirectional(0.0, 0.0),
                               child: Text(
-                                FFAppState().trialPackCategoryName,
+                                getJsonField(
+                                  trialProductListingTrialPackDetailsResponse
+                                      .jsonBody,
+                                  r'''$.data.title''',
+                                ).toString(),
                                 textAlign: TextAlign.center,
                                 maxLines: 2,
                                 style: FlutterFlowTheme.of(context)
@@ -232,7 +271,10 @@ class _TrialProductListingWidgetState extends State<TrialProductListingWidget>
                     background: ClipRRect(
                       borderRadius: BorderRadius.circular(0.0),
                       child: Image.network(
-                        FFAppState().trialPackBannerImage,
+                        getJsonField(
+                          trialProductListingTrialPackDetailsResponse.jsonBody,
+                          r'''$.data.image''',
+                        ).toString(),
                         width: MediaQuery.sizeOf(context).width * 1.0,
                         height: MediaQuery.sizeOf(context).width,
                         fit: BoxFit.fill,
@@ -907,52 +949,105 @@ class _TrialProductListingWidgetState extends State<TrialProductListingWidget>
                                               if ((_model.apiResultcAddCart31
                                                       ?.succeeded ??
                                                   true)) {
-                                                logFirebaseEvent(
-                                                    'Button_refresh_database_request');
-                                                safeSetState(() =>
-                                                    _model.apiRequestCompleter =
-                                                        null);
-                                                await _model
-                                                    .waitForApiRequestCompleted();
-                                                logFirebaseEvent(
-                                                    'Button_update_app_state');
-                                                FFAppState().isCartShow = false;
-                                                FFAppState().cartTotalCount =
+                                                if (FFAppConstants
+                                                        .apiStatusInt ==
                                                     getJsonField(
-                                                  (_model.apiResultcAddCart31
-                                                          ?.jsonBody ??
-                                                      ''),
-                                                  r'''$.data.total_items''',
-                                                );
-                                                FFAppState().cartSavingPrice =
-                                                    functions.stringToDouble(
-                                                        getJsonField(
-                                                  (_model.apiResultcAddCart31
-                                                          ?.jsonBody ??
-                                                      ''),
-                                                  r'''$.data.saving_price''',
-                                                ).toString());
-                                                FFAppState().cartTotalPrice =
-                                                    functions.stringToDouble(
-                                                        getJsonField(
-                                                  (_model.apiResultcAddCart31
-                                                          ?.jsonBody ??
-                                                      ''),
-                                                  r'''$.data.total_price''',
-                                                ).toString());
-                                                FFAppState().refreshTrigger =
-                                                    true;
-                                                FFAppState().update(() {});
-                                                logFirebaseEvent(
-                                                    'Button_google_analytics_event');
-                                                logFirebaseEvent(
-                                                  'Remove From Cart',
-                                                  parameters: {
-                                                    'API Name': 'Add To Cart',
-                                                    'Screen Name':
-                                                        'Fresh Food Screen',
-                                                  },
-                                                );
+                                                      (_model.apiResultcAddCart31
+                                                              ?.jsonBody ??
+                                                          ''),
+                                                      r'''$.status''',
+                                                    )) {
+                                                  logFirebaseEvent(
+                                                      'Button_refresh_database_request');
+                                                  safeSetState(() => _model
+                                                          .apiRequestCompleter =
+                                                      null);
+                                                  await _model
+                                                      .waitForApiRequestCompleted();
+                                                  logFirebaseEvent(
+                                                      'Button_update_app_state');
+                                                  FFAppState().isCartShow =
+                                                      false;
+                                                  FFAppState().cartTotalCount =
+                                                      getJsonField(
+                                                    (_model.apiResultcAddCart31
+                                                            ?.jsonBody ??
+                                                        ''),
+                                                    r'''$.data.total_items''',
+                                                  );
+                                                  FFAppState().cartSavingPrice =
+                                                      functions.stringToDouble(
+                                                          getJsonField(
+                                                    (_model.apiResultcAddCart31
+                                                            ?.jsonBody ??
+                                                        ''),
+                                                    r'''$.data.saving_price''',
+                                                  ).toString());
+                                                  FFAppState().cartTotalPrice =
+                                                      functions.stringToDouble(
+                                                          getJsonField(
+                                                    (_model.apiResultcAddCart31
+                                                            ?.jsonBody ??
+                                                        ''),
+                                                    r'''$.data.total_price''',
+                                                  ).toString());
+                                                  FFAppState().refreshTrigger =
+                                                      true;
+                                                  FFAppState().update(() {});
+                                                  logFirebaseEvent(
+                                                      'Button_google_analytics_event');
+                                                  logFirebaseEvent(
+                                                    'Remove From Cart',
+                                                    parameters: {
+                                                      'API Name': 'Add To Cart',
+                                                      'Screen Name':
+                                                          'Fresh Food Screen',
+                                                    },
+                                                  );
+                                                } else {
+                                                  logFirebaseEvent(
+                                                      'Button_alert_dialog');
+                                                  await showDialog(
+                                                    context: context,
+                                                    builder: (dialogContext) {
+                                                      return Dialog(
+                                                        elevation: 0,
+                                                        insetPadding:
+                                                            EdgeInsets.zero,
+                                                        backgroundColor:
+                                                            Colors.transparent,
+                                                        alignment:
+                                                            AlignmentDirectional(
+                                                                    0.0, 0.0)
+                                                                .resolve(
+                                                                    Directionality.of(
+                                                                        context)),
+                                                        child: GestureDetector(
+                                                          onTap: () {
+                                                            FocusScope.of(
+                                                                    dialogContext)
+                                                                .unfocus();
+                                                            FocusManager
+                                                                .instance
+                                                                .primaryFocus
+                                                                ?.unfocus();
+                                                          },
+                                                          child:
+                                                              CustomAlertDailogWidget(
+                                                            des: getJsonField(
+                                                              (_model.apiResultcAddCart31
+                                                                      ?.jsonBody ??
+                                                                  ''),
+                                                              r'''$.message''',
+                                                            ).toString(),
+                                                            height: 150.0,
+                                                            title: ' ',
+                                                          ),
+                                                        ),
+                                                      );
+                                                    },
+                                                  );
+                                                }
                                               } else {
                                                 logFirebaseEvent(
                                                     'Button_alert_dialog');
@@ -988,7 +1083,8 @@ class _TrialProductListingWidgetState extends State<TrialProductListingWidget>
                                                                 ''),
                                                             r'''$.message''',
                                                           ).toString(),
-                                                          height: 200.0,
+                                                          height: 150.0,
+                                                          title: ' ',
                                                         ),
                                                       ),
                                                     );

@@ -1831,6 +1831,12 @@ class FFAppState extends ChangeNotifier {
   set selectedAddressNew(String value) {
     _selectedAddressNew = value;
   }
+
+  int _dashboardRefreshKey = 0;
+  int get dashboardRefreshKey => _dashboardRefreshKey;
+  set dashboardRefreshKey(int value) {
+    _dashboardRefreshKey = value;
+  }
 }
 
 void _safeInit(Function() initializeField) {

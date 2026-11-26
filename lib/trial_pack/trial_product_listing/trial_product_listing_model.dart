@@ -9,8 +9,8 @@ class TrialProductListingModel
     extends FlutterFlowModel<TrialProductListingWidget> {
   ///  State fields for stateful widgets in this page.
 
-  // Stores action output result for [Backend Call - API (trialPackDetails)] action in TrialProductListing widget.
-  ApiCallResponse? apiResult80q;
+  // Stores action output result for [Backend Call - API (seosource)] action in TrialProductListing widget.
+  ApiCallResponse? apiResultSeoSource;
   Completer<ApiCallResponse>? apiRequestCompleter;
   // Stores action output result for [Backend Call - API (addtrailpack)] action in Button widget.
   ApiCallResponse? apiResultcAddCart31;

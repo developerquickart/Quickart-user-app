@@ -1411,6 +1411,10 @@ class _CartSubscriptionScreenWidgetState
                                                                                                                         r'''$.sub_delivery_date''',
                                                                                                                       ).toString(),
                                                                                                                       platform: isiOS ? 'ios' : 'android',
+                                                                                                                      autoRenew: getJsonField(
+                                                                                                                        productSubModelItem,
+                                                                                                                        r'''$.isautorenew''',
+                                                                                                                      ).toString(),
                                                                                                                     );
 
                                                                                                                     if ((_model.addtosubCart?.succeeded ?? true)) {
@@ -1648,6 +1652,10 @@ class _CartSubscriptionScreenWidgetState
                                                                                                                                   productSubModelItem,
                                                                                                                                   r'''$.product_feature_id''',
                                                                                                                                 ).toString(),
+                                                                                                                          autoRenew: getJsonField(
+                                                                                                                            productSubModelItem,
+                                                                                                                            r'''$.isautorenew''',
+                                                                                                                          ).toString(),
                                                                                                                         );
 
                                                                                                                         if ((_model.apiResultAddsubCart12?.succeeded ?? true)) {
@@ -6686,7 +6694,7 @@ class _CartSubscriptionScreenWidgetState
                                                     child: Builder(
                                                       builder: (context) {
                                                         if (FFAppState()
-                                                                .zeroString ==
+                                                                .zeroString !=
                                                             getJsonField(
                                                               FFAppState()
                                                                   .zoneInfo,
@@ -20118,6 +20126,37 @@ class _CartSubscriptionScreenWidgetState
                                     ],
                                   ),
                                 ),
+                                if (FFAppState().zeroString ==
+                                    getJsonField(
+                                      FFAppState().zoneInfo,
+                                      r'''$.zone_id''',
+                                    ).toString())
+                                  Padding(
+                                    padding: EdgeInsetsDirectional.fromSTEB(
+                                        0.0, 5.0, 0.0, 0.0),
+                                    child: Text(
+                                      FFAppConstants.locationmessage,
+                                      style: FlutterFlowTheme.of(context)
+                                          .bodyMedium
+                                          .override(
+                                            font: GoogleFonts.montserrat(
+                                              fontWeight: FontWeight.w500,
+                                              fontStyle:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMedium
+                                                      .fontStyle,
+                                            ),
+                                            color: FFAppConstants.redDF3F56,
+                                            fontSize: 12.0,
+                                            letterSpacing: 0.0,
+                                            fontWeight: FontWeight.w500,
+                                            fontStyle:
+                                                FlutterFlowTheme.of(context)
+                                                    .bodyMedium
+                                                    .fontStyle,
+                                          ),
+                                    ),
+                                  ),
                                 Row(
                                   mainAxisSize: MainAxisSize.max,
                                   mainAxisAlignment:

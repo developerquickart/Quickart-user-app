@@ -319,7 +319,17 @@ final parametersBuilderMap =
         },
       ),
   'TrialProductCartScreen': ParameterData.none(),
-  'TrialProductListing': ParameterData.none(),
+  'TrialProductListing': (data) async => ParameterData(
+        allParams: {
+          'id': getParameter<String>(data, 'id'),
+          'utmSource': getParameter<String>(data, 'utmSource'),
+          'utmCampaign': getParameter<String>(data, 'utmCampaign'),
+          'utmNetwork': getParameter<String>(data, 'utmNetwork'),
+          'utmMedium': getParameter<String>(data, 'utmMedium'),
+          'utmKeyword': getParameter<String>(data, 'utmKeyword'),
+          'utmPlacement': getParameter<String>(data, 'utmPlacement'),
+        },
+      ),
   'ProductRatingReveiwScreen': (data) async => ParameterData(
         allParams: {
           'varientID': getParameter<String>(data, 'varientID'),

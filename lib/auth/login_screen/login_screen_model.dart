@@ -5,6 +5,10 @@ import 'login_screen_widget.dart' show LoginScreenWidget;
 import 'package:flutter/material.dart';
 
 class LoginScreenModel extends FlutterFlowModel<LoginScreenWidget> {
+  ///  Local state fields for this page.
+
+  bool isloginBtnClicked = false;
+
   ///  State fields for stateful widgets in this page.
 
   // Stores action output result for [Custom Action - getDeviceID] action in loginScreen widget.

@@ -1134,7 +1134,13 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                                             FocusManager.instance.primaryFocus?.unfocus();
                                                                                                           },
                                                                                                           child: CustomAlertDailogWidget(
-                                                                                                            des: 'This product is not available for selected date and timeslot',
+                                                                                                            des: FFAppState().zeroString ==
+                                                                                                                    getJsonField(
+                                                                                                                      FFAppState().zoneInfo,
+                                                                                                                      r'''$.zone_id''',
+                                                                                                                    ).toString()
+                                                                                                                ? FFAppConstants.locationmessage
+                                                                                                                : 'This product is not available for selected date and timeslot',
                                                                                                             height: 160.0,
                                                                                                             title: ' ',
                                                                                                           ),
@@ -66275,17 +66281,16 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                     'Text_backend_call');
                                                                 _model.resendOTPResponse1 =
                                                                     await QuickartGroup
-                                                                        .resendOTPCall
+                                                                        .gustResentOTPCall
                                                                         .call(
-                                                                  countryCode:
-                                                                      FFAppState()
-                                                                          .countryCode,
-                                                                  phonoNo:
-                                                                      FFAppState()
-                                                                          .phoneNo,
-                                                                  platform:
-                                                                      FFAppState()
-                                                                          .platform,
+                                                                  userID: ((String
+                                                                          var1) {
+                                                                    return int.tryParse(var1 ??
+                                                                            '') ??
+                                                                        0;
+                                                                  }(FFAppState()
+                                                                          .userID))
+                                                                      .toString(),
                                                                 );
 
                                                                 if ((_model
