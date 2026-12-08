@@ -137,92 +137,171 @@ class _GoogleMapsRedirectWidgetState extends State<GoogleMapsRedirectWidget> {
                           width: double.infinity,
                           height: 70.0,
                           decoration: BoxDecoration(),
-                          child: Row(
+                          child: Column(
                             mainAxisSize: MainAxisSize.max,
                             children: [
-                              Align(
-                                alignment: AlignmentDirectional(0.0, 0.0),
-                                child: Padding(
-                                  padding: EdgeInsetsDirectional.fromSTEB(
-                                      15.0, 13.0, 0.0, 0.0),
-                                  child: FlutterFlowIconButton(
-                                    borderColor: FFAppConstants.indigoColor,
-                                    borderRadius: 8.0,
-                                    buttonSize: 40.0,
-                                    fillColor: FFAppConstants.indigoColor,
-                                    icon: Icon(
-                                      Icons.chevron_left,
-                                      color: FFAppConstants.whiteColor,
-                                      size: 25.0,
-                                    ),
-                                    onPressed: () async {
-                                      logFirebaseEvent(
-                                          'GOOGLE_MAPS_REDIRECT_chevron_left_ICN_ON');
-                                      logFirebaseEvent(
-                                          'IconButton_navigate_back');
-                                      context.safePop();
-                                    },
-                                  ),
-                                ),
-                              ),
-                              Align(
-                                alignment: AlignmentDirectional(-1.0, 0.0),
-                                child: Padding(
-                                  padding: EdgeInsetsDirectional.fromSTEB(
-                                      10.0, 10.0, 0.0, 0.0),
-                                  child: FutureBuilder<ApiCallResponse>(
-                                    future: AutocompleteCall.call(
-                                      input: FFAppState().inputAddress,
-                                    ),
-                                    builder: (context, snapshot) {
-                                      // Customize what your widget looks like when it's loading.
-                                      if (!snapshot.hasData) {
-                                        return Center(
-                                          child: SizedBox(
-                                            width: 60.0,
-                                            height: 60.0,
-                                            child: CircularProgressIndicator(
-                                              valueColor:
-                                                  AlwaysStoppedAnimation<Color>(
-                                                Color(0xFF2E317E),
-                                              ),
-                                            ),
-                                          ),
-                                        );
-                                      }
-                                      final placePickerAutocompleteResponse =
-                                          snapshot.data!;
-
-                                      return FlutterFlowPlacePicker(
-                                        iOSGoogleMapsApiKey:
-                                            'AIzaSyDjGU6WbSwLK9d7_CAVYQ1Br0DpFhx3Rt0',
-                                        androidGoogleMapsApiKey:
-                                            'AIzaSyDjGU6WbSwLK9d7_CAVYQ1Br0DpFhx3Rt0',
-                                        webGoogleMapsApiKey:
-                                            'AIzaSyDjGU6WbSwLK9d7_CAVYQ1Br0DpFhx3Rt0',
-                                        onSelect: (place) async {
-                                          safeSetState(() =>
-                                              _model.placePickerValue = place);
-                                          (await _model
-                                                  .googleMapsController.future)
-                                              .animateCamera(
-                                                  CameraUpdate.newLatLng(place
-                                                      .latLng
-                                                      .toGoogleMaps()));
-                                        },
-                                        defaultText: 'Search Location',
+                              Row(
+                                mainAxisSize: MainAxisSize.max,
+                                children: [
+                                  Align(
+                                    alignment: AlignmentDirectional(0.0, 0.0),
+                                    child: Padding(
+                                      padding: EdgeInsetsDirectional.fromSTEB(
+                                          15.0, 13.0, 0.0, 0.0),
+                                      child: FlutterFlowIconButton(
+                                        borderColor: FFAppConstants.indigoColor,
+                                        borderRadius: 8.0,
+                                        buttonSize: 40.0,
+                                        fillColor: FFAppConstants.indigoColor,
                                         icon: Icon(
-                                          Icons.place,
-                                          color: FFAppConstants.indigoColor,
-                                          size: 16.0,
-                                        ),
-                                        buttonOptions: FFButtonOptions(
-                                          width:
-                                              MediaQuery.sizeOf(context).width *
-                                                  0.8,
-                                          height: 40.0,
+                                          Icons.chevron_left,
                                           color: FFAppConstants.whiteColor,
-                                          textAlign: TextAlign.start,
+                                          size: 25.0,
+                                        ),
+                                        onPressed: () async {
+                                          logFirebaseEvent(
+                                              'GOOGLE_MAPS_REDIRECT_chevron_left_ICN_ON');
+                                          logFirebaseEvent(
+                                              'IconButton_navigate_back');
+                                          context.safePop();
+                                        },
+                                      ),
+                                    ),
+                                  ),
+                                  Align(
+                                    alignment: AlignmentDirectional(-1.0, 0.0),
+                                    child: Padding(
+                                      padding: EdgeInsetsDirectional.fromSTEB(
+                                          10.0, 10.0, 0.0, 0.0),
+                                      child: FutureBuilder<ApiCallResponse>(
+                                        future: AutocompleteCall.call(
+                                          input: FFAppState().inputAddress,
+                                        ),
+                                        builder: (context, snapshot) {
+                                          // Customize what your widget looks like when it's loading.
+                                          if (!snapshot.hasData) {
+                                            return Center(
+                                              child: SizedBox(
+                                                width: 60.0,
+                                                height: 60.0,
+                                                child:
+                                                    CircularProgressIndicator(
+                                                  valueColor:
+                                                      AlwaysStoppedAnimation<
+                                                          Color>(
+                                                    Color(0xFF2E317E),
+                                                  ),
+                                                ),
+                                              ),
+                                            );
+                                          }
+                                          final placePickerAutocompleteResponse =
+                                              snapshot.data!;
+
+                                          return FlutterFlowPlacePicker(
+                                            iOSGoogleMapsApiKey:
+                                                'AIzaSyBLqdRamuWAiUFSoI0mf4ETgZWVjgtUqHE',
+                                            androidGoogleMapsApiKey:
+                                                'AIzaSyBLqdRamuWAiUFSoI0mf4ETgZWVjgtUqHE',
+                                            webGoogleMapsApiKey:
+                                                'AIzaSyBLqdRamuWAiUFSoI0mf4ETgZWVjgtUqHE',
+                                            onSelect: (place) async {
+                                              safeSetState(() => _model
+                                                  .placePickerValue = place);
+                                              (await _model.googleMapsController
+                                                      .future)
+                                                  .animateCamera(
+                                                      CameraUpdate.newLatLng(
+                                                          place.latLng
+                                                              .toGoogleMaps()));
+                                            },
+                                            defaultText: 'Search Location',
+                                            icon: Icon(
+                                              Icons.place,
+                                              color: FFAppConstants.indigoColor,
+                                              size: 16.0,
+                                            ),
+                                            buttonOptions: FFButtonOptions(
+                                              width: MediaQuery.sizeOf(context)
+                                                      .width *
+                                                  0.8,
+                                              height: 40.0,
+                                              color: FFAppConstants.whiteColor,
+                                              textAlign: TextAlign.start,
+                                              textStyle: FlutterFlowTheme.of(
+                                                      context)
+                                                  .titleSmall
+                                                  .override(
+                                                    font:
+                                                        GoogleFonts.montserrat(
+                                                      fontWeight:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .titleSmall
+                                                              .fontWeight,
+                                                      fontStyle:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .titleSmall
+                                                              .fontStyle,
+                                                    ),
+                                                    color: FFAppConstants
+                                                        .indigoColor,
+                                                    fontSize: 13.0,
+                                                    letterSpacing: 0.0,
+                                                    fontWeight:
+                                                        FlutterFlowTheme.of(
+                                                                context)
+                                                            .titleSmall
+                                                            .fontWeight,
+                                                    fontStyle:
+                                                        FlutterFlowTheme.of(
+                                                                context)
+                                                            .titleSmall
+                                                            .fontStyle,
+                                                  ),
+                                              elevation: 2.0,
+                                              borderSide: BorderSide(
+                                                color: Colors.transparent,
+                                                width: 1.0,
+                                              ),
+                                              borderRadius:
+                                                  BorderRadius.circular(8.0),
+                                            ),
+                                          );
+                                        },
+                                      ),
+                                    ),
+                                  ),
+                                  if (FFAppState().nullValue == 'hjghugu')
+                                    Padding(
+                                      padding: EdgeInsetsDirectional.fromSTEB(
+                                          5.0, 10.0, 0.0, 0.0),
+                                      child: FFButtonWidget(
+                                        onPressed: () async {
+                                          logFirebaseEvent(
+                                              'GOOGLE_MAPS_REDIRECT_SHOW_ON_MAP_BTN_ON_');
+                                          logFirebaseEvent('Button_google_map');
+                                          await _model
+                                              .googleMapsController.future
+                                              .then(
+                                            (c) => c.animateCamera(
+                                              CameraUpdate.newLatLng(_model
+                                                  .placePickerValue.latLng
+                                                  .toGoogleMaps()),
+                                            ),
+                                          );
+                                        },
+                                        text: 'Show on Map',
+                                        options: FFButtonOptions(
+                                          height: 40.0,
+                                          padding:
+                                              EdgeInsetsDirectional.fromSTEB(
+                                                  8.0, 0.0, 8.0, 0.0),
+                                          iconPadding:
+                                              EdgeInsetsDirectional.fromSTEB(
+                                                  0.0, 0.0, 0.0, 0.0),
+                                          color: FFAppConstants.indigoColor,
                                           textStyle: FlutterFlowTheme.of(
                                                   context)
                                               .titleSmall
@@ -239,9 +318,8 @@ class _GoogleMapsRedirectWidgetState extends State<GoogleMapsRedirectWidget> {
                                                           .titleSmall
                                                           .fontStyle,
                                                 ),
-                                                color:
-                                                    FFAppConstants.indigoColor,
-                                                fontSize: 13.0,
+                                                color: Colors.white,
+                                                fontSize: 12.0,
                                                 letterSpacing: 0.0,
                                                 fontWeight:
                                                     FlutterFlowTheme.of(context)
@@ -252,7 +330,7 @@ class _GoogleMapsRedirectWidgetState extends State<GoogleMapsRedirectWidget> {
                                                         .titleSmall
                                                         .fontStyle,
                                               ),
-                                          elevation: 2.0,
+                                          elevation: 3.0,
                                           borderSide: BorderSide(
                                             color: Colors.transparent,
                                             width: 1.0,
@@ -260,72 +338,10 @@ class _GoogleMapsRedirectWidgetState extends State<GoogleMapsRedirectWidget> {
                                           borderRadius:
                                               BorderRadius.circular(8.0),
                                         ),
-                                      );
-                                    },
-                                  ),
-                                ),
-                              ),
-                              if (FFAppState().nullValue == 'hjghugu')
-                                Padding(
-                                  padding: EdgeInsetsDirectional.fromSTEB(
-                                      5.0, 10.0, 0.0, 0.0),
-                                  child: FFButtonWidget(
-                                    onPressed: () async {
-                                      logFirebaseEvent(
-                                          'GOOGLE_MAPS_REDIRECT_SHOW_ON_MAP_BTN_ON_');
-                                      logFirebaseEvent('Button_google_map');
-                                      await _model.googleMapsController.future
-                                          .then(
-                                        (c) => c.animateCamera(
-                                          CameraUpdate.newLatLng(_model
-                                              .placePickerValue.latLng
-                                              .toGoogleMaps()),
-                                        ),
-                                      );
-                                    },
-                                    text: 'Show on Map',
-                                    options: FFButtonOptions(
-                                      height: 40.0,
-                                      padding: EdgeInsetsDirectional.fromSTEB(
-                                          8.0, 0.0, 8.0, 0.0),
-                                      iconPadding:
-                                          EdgeInsetsDirectional.fromSTEB(
-                                              0.0, 0.0, 0.0, 0.0),
-                                      color: FFAppConstants.indigoColor,
-                                      textStyle: FlutterFlowTheme.of(context)
-                                          .titleSmall
-                                          .override(
-                                            font: GoogleFonts.montserrat(
-                                              fontWeight:
-                                                  FlutterFlowTheme.of(context)
-                                                      .titleSmall
-                                                      .fontWeight,
-                                              fontStyle:
-                                                  FlutterFlowTheme.of(context)
-                                                      .titleSmall
-                                                      .fontStyle,
-                                            ),
-                                            color: Colors.white,
-                                            fontSize: 12.0,
-                                            letterSpacing: 0.0,
-                                            fontWeight:
-                                                FlutterFlowTheme.of(context)
-                                                    .titleSmall
-                                                    .fontWeight,
-                                            fontStyle:
-                                                FlutterFlowTheme.of(context)
-                                                    .titleSmall
-                                                    .fontStyle,
-                                          ),
-                                      elevation: 3.0,
-                                      borderSide: BorderSide(
-                                        color: Colors.transparent,
-                                        width: 1.0,
                                       ),
-                                      borderRadius: BorderRadius.circular(8.0),
                                     ),
-                                  ),
-                                ),
+                                ],
+                              ),
                             ],
                           ),
                         ),

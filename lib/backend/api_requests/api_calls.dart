@@ -17,7 +17,8 @@ const _kPrivateApiFunctionName = 'ffPrivateApiCall';
 /// Start Quickart Group Code
 
 class QuickartGroup {
-  static String getBaseUrl() => 'https://zoneapi.quickart.ae/testnodejsapp/';
+  static String getBaseUrl() =>
+      'https://web-production-31cac.up.railway.app/testnodejsapp/';
   static Map<String, String> headers = {};
   static LoginCall loginCall = LoginCall();
   static VerifyOTPCall verifyOTPCall = VerifyOTPCall();
@@ -30,6 +31,8 @@ class QuickartGroup {
   static OrderDetailAPICall orderDetailAPICall = OrderDetailAPICall();
   static AddremwishlistCall addremwishlistCall = AddremwishlistCall();
   static TopsellingCall topsellingCall = TopsellingCall();
+  static FreedeliveryproductsCall freedeliveryproductsCall =
+      FreedeliveryproductsCall();
   static RecentsellingCall recentsellingCall = RecentsellingCall();
   static AdditionalCatSearchCall additionalCatSearchCall =
       AdditionalCatSearchCall();
@@ -53,7 +56,6 @@ class QuickartGroup {
   static MyorderssubscriptionCall myorderssubscriptionCall =
       MyorderssubscriptionCall();
   static EditaddressCall editaddressCall = EditaddressCall();
-  static ShowcartCall showcartCall = ShowcartCall();
   static MyOrdersSubCall myOrdersSubCall = MyOrdersSubCall();
   static SearchByBannerCall searchByBannerCall = SearchByBannerCall();
   static TotaldeliveriesCall totaldeliveriesCall = TotaldeliveriesCall();
@@ -802,6 +804,59 @@ class TopsellingCall {
       ) as List?;
 }
 
+class FreedeliveryproductsCall {
+  Future<ApiCallResponse> call({
+    String? userid = '',
+    String? storeid = '',
+    String? platform = '',
+    String? zoneid = '',
+  }) async {
+    final baseUrl = QuickartGroup.getBaseUrl();
+
+    final ffApiRequestBody = '''
+{
+  "store_id": ${storeid == null ? 'null' : '"${storeid}"'},
+  "user_id": ${userid == null ? 'null' : '"${userid}"'},
+  "zone_id": ${zoneid == null ? 'null' : '"${zoneid}"'},
+  "platform": ${platform == null ? 'null' : '"${platform}"'}
+}''';
+    return ApiManager.instance.makeApiCall(
+      callName: 'freedeliveryproducts',
+      apiUrl: '${baseUrl}api/free_delivery_products',
+      callType: ApiCallType.POST,
+      headers: {},
+      params: {},
+      body: ffApiRequestBody,
+      bodyType: BodyType.JSON,
+      returnBody: true,
+      encodeBodyUtf8: false,
+      decodeUtf8: false,
+      cache: false,
+      isStreamingApi: false,
+      alwaysAllowBody: false,
+    );
+  }
+
+  String? message(dynamic response) => castToType<String>(getJsonField(
+        response,
+        r'''$.message''',
+      ));
+  List? data(dynamic response) => getJsonField(
+        response,
+        r'''$.data''',
+        true,
+      ) as List?;
+  List? deliveryBaner(dynamic response) => getJsonField(
+        response,
+        r'''$.delivery_banner''',
+        true,
+      ) as List?;
+  String? status(dynamic response) => castToType<String>(getJsonField(
+        response,
+        r'''$.status''',
+      ));
+}
+
 class RecentsellingCall {
   Future<ApiCallResponse> call({
     String? userid = '',
@@ -1459,7 +1514,7 @@ class AddToCartCall {
 }''';
     return ApiManager.instance.makeApiCall(
       callName: 'Add to Cart',
-      apiUrl: '${baseUrl}api/add_to_cart',
+      apiUrl: '${baseUrl}api/add_to_cart_v1',
       callType: ApiCallType.POST,
       headers: {},
       params: {},
@@ -1823,65 +1878,6 @@ class EditaddressCall {
       ));
 }
 
-class ShowcartCall {
-  Future<ApiCallResponse> call({
-    String? userid = '',
-    String? deviceid = '',
-    String? platform = '',
-  }) async {
-    final baseUrl = QuickartGroup.getBaseUrl();
-
-    final ffApiRequestBody = '''
-{
-  "user_id": ${userid == null ? 'null' : '"${userid}"'},
-  "device_id": ${deviceid == null ? 'null' : '"${deviceid}"'},
-  "platform": ${platform == null ? 'null' : '"${platform}"'}
-}''';
-    return ApiManager.instance.makeApiCall(
-      callName: 'showcart',
-      apiUrl: '${baseUrl}api/show_cart',
-      callType: ApiCallType.POST,
-      headers: {},
-      params: {},
-      body: ffApiRequestBody,
-      bodyType: BodyType.JSON,
-      returnBody: true,
-      encodeBodyUtf8: false,
-      decodeUtf8: false,
-      cache: false,
-      isStreamingApi: false,
-      alwaysAllowBody: false,
-    );
-  }
-
-  String? message(dynamic response) => castToType<String>(getJsonField(
-        response,
-        r'''$.message''',
-      ));
-  dynamic data(dynamic response) => getJsonField(
-        response,
-        r'''$.data''',
-      );
-  List? cartData(dynamic response) => getJsonField(
-        response,
-        r'''$.data.data''',
-        true,
-      ) as List?;
-  List? lastAddress(dynamic response) => getJsonField(
-        response,
-        r'''$.data.lastadd''',
-        true,
-      ) as List?;
-  String? totalPrice(dynamic response) => castToType<String>(getJsonField(
-        response,
-        r'''$.data.total_price''',
-      ));
-  dynamic lastCardDetails(dynamic response) => getJsonField(
-        response,
-        r'''$.data.lastcarddetails''',
-      );
-}
-
 class MyOrdersSubCall {
   Future<ApiCallResponse> call({
     String? cartId = '',
@@ -2029,7 +2025,9 @@ class SearchByBannerCall {
 }
 
 class TotaldeliveriesCall {
-  Future<ApiCallResponse> call() async {
+  Future<ApiCallResponse> call({
+    int? varientId,
+  }) async {
     final baseUrl = QuickartGroup.getBaseUrl();
 
     return ApiManager.instance.makeApiCall(
@@ -2037,7 +2035,9 @@ class TotaldeliveriesCall {
       apiUrl: '${baseUrl}api/total_deliveries',
       callType: ApiCallType.GET,
       headers: {},
-      params: {},
+      params: {
+        'varient_id': varientId,
+      },
       returnBody: true,
       encodeBodyUtf8: false,
       decodeUtf8: false,
@@ -2056,6 +2056,10 @@ class TotaldeliveriesCall {
         r'''$.data''',
         true,
       ) as List?;
+  String? dateThreshold(dynamic response) => castToType<String>(getJsonField(
+        response,
+        r'''$.date_threshold''',
+      ));
 }
 
 class TimeslotCall {
@@ -4200,7 +4204,7 @@ class ShowspcatcartCall {
 }''';
     return ApiManager.instance.makeApiCall(
       callName: 'showspcatcart',
-      apiUrl: '${baseUrl}api/show_spcatcart',
+      apiUrl: '${baseUrl}api/show_spcatcart_v1',
       callType: ApiCallType.POST,
       headers: {},
       params: {},
@@ -5743,7 +5747,7 @@ class GustResentOTPCall {
 /// Start Quickart Zone Group Code
 
 class QuickartZoneGroup {
-  static String getBaseUrl() => 'https://ckxrmeapgvkllpxjgheg.supabase.co/';
+  static String getBaseUrl() => 'https://joxuekpahnwqfhpwpyky.supabase.co/';
   static Map<String, String> headers = {};
   static GetZoneIDCall getZoneIDCall = GetZoneIDCall();
 }

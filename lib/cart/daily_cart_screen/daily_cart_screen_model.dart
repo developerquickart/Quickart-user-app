@@ -76,6 +76,8 @@ class DailyCartScreenModel extends FlutterFlowModel<DailyCartScreenWidget> {
 
   bool isOTPVerified = false;
 
+  double previousCartTotal = 0.0;
+
   ///  State fields for stateful widgets in this page.
 
   final formKey = GlobalKey<FormState>();

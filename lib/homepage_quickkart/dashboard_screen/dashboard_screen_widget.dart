@@ -1305,6 +1305,264 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget> {
                                           ],
                                         ),
                                       ),
+                                      if (getJsonField(
+                                            dashboardScreenOneAPIResponse
+                                                .jsonBody,
+                                            r'''$.hero_img''',
+                                          ) !=
+                                          null)
+                                        Align(
+                                          alignment:
+                                              AlignmentDirectional(0.0, 1.0),
+                                          child: Padding(
+                                            padding:
+                                                EdgeInsetsDirectional.fromSTEB(
+                                                    10.0, 190.0, 10.0, 0.0),
+                                            child: Container(
+                                              width: MediaQuery.sizeOf(context)
+                                                  .width,
+                                              height: 80.0,
+                                              decoration: BoxDecoration(
+                                                color: Colors.transparent,
+                                                borderRadius:
+                                                    BorderRadius.circular(15.0),
+                                              ),
+                                              child: ClipRRect(
+                                                borderRadius:
+                                                    BorderRadius.circular(15.0),
+                                                child: Image.network(
+                                                  '${getJsonField(
+                                                    dashboardScreenOneAPIResponse
+                                                        .jsonBody,
+                                                    r'''$.hero_img''',
+                                                  ).toString()}?width=${(double.parse(MediaQuery.sizeOf(context).width.toString()) - 20).toString()}&height=80&quality=100',
+                                                  width:
+                                                      MediaQuery.sizeOf(context)
+                                                              .width *
+                                                          0.95,
+                                                  height: 80.0,
+                                                  fit: BoxFit.fitWidth,
+                                                  alignment:
+                                                      Alignment(0.0, 0.0),
+                                                  errorBuilder: (context, error,
+                                                          stackTrace) =>
+                                                      Image.asset(
+                                                    'assets/images/error_image.png',
+                                                    width: MediaQuery.sizeOf(
+                                                                context)
+                                                            .width *
+                                                        0.95,
+                                                    height: 80.0,
+                                                    fit: BoxFit.fitWidth,
+                                                    alignment:
+                                                        Alignment(0.0, 0.0),
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      if ((getJsonField(
+                                                dashboardScreenOneAPIResponse
+                                                    .jsonBody,
+                                                r'''$.delivery_banner''',
+                                              ) !=
+                                              null) &&
+                                          ((getJsonField(
+                                                dashboardScreenOneAPIResponse
+                                                    .jsonBody,
+                                                r'''$.delivery_banner''',
+                                              )
+                                                          .toList()
+                                                          .map<ProductCountStruct?>(
+                                                              ProductCountStruct
+                                                                  .maybeFromMap)
+                                                          .toList()
+                                                      as Iterable<
+                                                          ProductCountStruct?>)
+                                                  .withoutNulls
+                                                  .length >
+                                              0))
+                                        Align(
+                                          alignment:
+                                              AlignmentDirectional(0.0, 1.0),
+                                          child: Padding(
+                                            padding:
+                                                EdgeInsetsDirectional.fromSTEB(
+                                                    0.0,
+                                                    valueOrDefault<double>(
+                                                      getJsonField(
+                                                                dashboardScreenOneAPIResponse
+                                                                    .jsonBody,
+                                                                r'''$.hero_img''',
+                                                              ) !=
+                                                              null
+                                                          ? 290.0
+                                                          : 180.0,
+                                                      0.0,
+                                                    ),
+                                                    0.0,
+                                                    0.0),
+                                            child: Container(
+                                              width: MediaQuery.sizeOf(context)
+                                                  .width,
+                                              height: MediaQuery.sizeOf(context)
+                                                  .width,
+                                              decoration: BoxDecoration(
+                                                color: Colors.transparent,
+                                                borderRadius:
+                                                    BorderRadius.circular(0.0),
+                                              ),
+                                              child: Builder(
+                                                builder: (context) {
+                                                  final imageSlider =
+                                                      getJsonField(
+                                                    dashboardScreenOneAPIResponse
+                                                        .jsonBody,
+                                                    r'''$.delivery_banner''',
+                                                  ).toList();
+
+                                                  return Container(
+                                                    width: MediaQuery.sizeOf(
+                                                                context)
+                                                            .width *
+                                                        0.1,
+                                                    height: MediaQuery.sizeOf(
+                                                                context)
+                                                            .height *
+                                                        1.0,
+                                                    child:
+                                                        CarouselSlider.builder(
+                                                      itemCount:
+                                                          imageSlider.length,
+                                                      itemBuilder: (context,
+                                                          imageSliderIndex, _) {
+                                                        final imageSliderItem =
+                                                            imageSlider[
+                                                                imageSliderIndex];
+                                                        return InkWell(
+                                                          splashColor: Colors
+                                                              .transparent,
+                                                          focusColor: Colors
+                                                              .transparent,
+                                                          hoverColor: Colors
+                                                              .transparent,
+                                                          highlightColor: Colors
+                                                              .transparent,
+                                                          onTap: () async {
+                                                            logFirebaseEvent(
+                                                                'DASHBOARD_SCREEN_Image_8r66lk0c_ON_TAP');
+                                                            logFirebaseEvent(
+                                                                'Image_navigate_to');
+
+                                                            context.pushNamed(
+                                                                SubscriptionOfferScreenWidget
+                                                                    .routeName);
+                                                          },
+                                                          child: ClipRRect(
+                                                            borderRadius:
+                                                                BorderRadius
+                                                                    .circular(
+                                                                        30.0),
+                                                            child:
+                                                                CachedNetworkImage(
+                                                              fadeInDuration:
+                                                                  Duration(
+                                                                      milliseconds:
+                                                                          500),
+                                                              fadeOutDuration:
+                                                                  Duration(
+                                                                      milliseconds:
+                                                                          500),
+                                                              imageUrl:
+                                                                  getJsonField(
+                                                                imageSliderItem,
+                                                                r'''$.banner_image''',
+                                                              ).toString(),
+                                                              width: MediaQuery
+                                                                          .sizeOf(
+                                                                              context)
+                                                                      .width *
+                                                                  0.95,
+                                                              height: MediaQuery
+                                                                          .sizeOf(
+                                                                              context)
+                                                                      .height *
+                                                                  1.0,
+                                                              fit: BoxFit
+                                                                  .contain,
+                                                              alignment:
+                                                                  Alignment(
+                                                                      0.0, 0.0),
+                                                              errorWidget: (context,
+                                                                      error,
+                                                                      stackTrace) =>
+                                                                  Image.asset(
+                                                                'assets/images/error_image.png',
+                                                                width: MediaQuery.sizeOf(
+                                                                            context)
+                                                                        .width *
+                                                                    0.95,
+                                                                height: MediaQuery.sizeOf(
+                                                                            context)
+                                                                        .height *
+                                                                    1.0,
+                                                                fit: BoxFit
+                                                                    .contain,
+                                                                alignment:
+                                                                    Alignment(
+                                                                        0.0,
+                                                                        0.0),
+                                                              ),
+                                                            ),
+                                                          ),
+                                                        );
+                                                      },
+                                                      carouselController: _model
+                                                              .carouselController1 ??=
+                                                          CarouselSliderController(),
+                                                      options: CarouselOptions(
+                                                        initialPage: max(
+                                                            0,
+                                                            min(
+                                                                0,
+                                                                imageSlider
+                                                                        .length -
+                                                                    1)),
+                                                        viewportFraction: 1.0,
+                                                        disableCenter: true,
+                                                        enlargeCenterPage: true,
+                                                        enlargeFactor: 1.0,
+                                                        enableInfiniteScroll:
+                                                            true,
+                                                        scrollDirection:
+                                                            Axis.horizontal,
+                                                        autoPlay: true,
+                                                        autoPlayAnimationDuration:
+                                                            Duration(
+                                                                milliseconds:
+                                                                    9000),
+                                                        autoPlayInterval:
+                                                            Duration(
+                                                                milliseconds:
+                                                                    (9000 +
+                                                                        2000)),
+                                                        autoPlayCurve:
+                                                            Curves.linear,
+                                                        pauseAutoPlayInFiniteScroll:
+                                                            true,
+                                                        onPageChanged: (index,
+                                                                _) =>
+                                                            _model.carouselCurrentIndex1 =
+                                                                index,
+                                                      ),
+                                                    ),
+                                                  );
+                                                },
+                                              ),
+                                            ),
+                                          ),
+                                        ),
                                       if ((getJsonField(
                                                 dashboardScreenOneAPIResponse
                                                     .jsonBody,
@@ -1332,7 +1590,36 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget> {
                                           child: Padding(
                                             padding:
                                                 EdgeInsetsDirectional.fromSTEB(
-                                                    0.0, 280.0, 0.0, 0.0),
+                                                    0.0,
+                                                    valueOrDefault<double>(
+                                                      double.parse(
+                                                              ((getJsonField(
+                                                                        dashboardScreenOneAPIResponse
+                                                                            .jsonBody,
+                                                                        r'''$.delivery_banner''',
+                                                                      ).toList().map<ProductCountStruct?>(ProductCountStruct.maybeFromMap).toList() as Iterable<
+                                                                              ProductCountStruct?>)
+                                                                          .withoutNulls
+                                                                          .length >
+                                                                      0
+                                                                  ? (getJsonField(
+                                                                            dashboardScreenOneAPIResponse.jsonBody,
+                                                                            r'''$.hero_img''',
+                                                                          ) !=
+                                                                          null
+                                                                      ? (double.parse(MediaQuery.sizeOf(context).width.toString()) +
+                                                                              100)
+                                                                          .toString()
+                                                                      : MediaQuery.sizeOf(
+                                                                              context)
+                                                                          .width
+                                                                          .toString())
+                                                                  : '100')) +
+                                                          180,
+                                                      0.0,
+                                                    ),
+                                                    0.0,
+                                                    0.0),
                                             child: Container(
                                               width: MediaQuery.sizeOf(context)
                                                       .width *
@@ -1388,7 +1675,7 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget> {
                                                                     .transparent,
                                                             onTap: () async {
                                                               logFirebaseEvent(
-                                                                  'DASHBOARD_SCREEN_Image_5mojqg6p_ON_TAP');
+                                                                  'DASHBOARD_SCREEN_Image_ie0o2ccf_ON_TAP');
                                                               if (_model
                                                                       .bannerTypeRefer ==
                                                                   (getJsonField(
@@ -1634,7 +1921,7 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget> {
                                                         );
                                                       },
                                                       carouselController: _model
-                                                              .carouselController ??=
+                                                              .carouselController2 ??=
                                                           CarouselSliderController(),
                                                       options: CarouselOptions(
                                                         initialPage: max(
@@ -1669,7 +1956,7 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget> {
                                                             true,
                                                         onPageChanged: (index,
                                                                 _) =>
-                                                            _model.carouselCurrentIndex =
+                                                            _model.carouselCurrentIndex2 =
                                                                 index,
                                                       ),
                                                     ),

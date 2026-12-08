@@ -421,6 +421,7 @@ final parametersBuilderMap =
           'title': getParameter<String>(data, 'title'),
         },
       ),
+  'subscriptionOfferScreen': ParameterData.none(),
   'dailyCartScreenCopy': ParameterData.none(),
 };
 

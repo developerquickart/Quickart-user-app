@@ -70,15 +70,6 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
         '0',
         '0',
       );
-      logFirebaseEvent('repeatOrders_backend_call');
-      _model.apiResultsWeeksRepeatOrder =
-          await QuickartGroup.totaldeliveriesCall.call();
-
-      if ((_model.apiResultsWeeksRepeatOrder?.succeeded ?? true)) {
-        logFirebaseEvent('repeatOrders_update_app_state');
-        FFAppState().varientID = 0;
-        FFAppState().isSubCartVisible = false;
-      }
     });
 
     WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
@@ -550,7 +541,7 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                                   repeatListItem,
                                                                                   r'''$.varients''',
                                                                                 ).toList().map<ProductCountStruct?>(ProductCountStruct.maybeFromMap).toList() as Iterable<ProductCountStruct?>).withoutNulls.length.toString()} options'
-                                                                              : ' v',
+                                                                              : ' ',
                                                                           style:
                                                                               GoogleFonts.montserrat(
                                                                             color:
@@ -1017,7 +1008,34 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                                                                                 safeSetState(() {});
                                                                                                 logFirebaseEvent('Container_haptic_feedback');
                                                                                                 HapticFeedback.mediumImpact();
+                                                                                                logFirebaseEvent('Container_backend_call');
+                                                                                                _model.apiResultsWeeksRepeatOrder = await QuickartGroup.totaldeliveriesCall.call(
+                                                                                                  varientId: getJsonField(
+                                                                                                    repeatListItem,
+                                                                                                    r'''$.varient_id''',
+                                                                                                  ),
+                                                                                                );
+
+                                                                                                if (!(_model.apiResultsWeeksRepeatOrder?.succeeded ?? true)) {
+                                                                                                  logFirebaseEvent('Container_show_snack_bar');
+                                                                                                  ScaffoldMessenger.of(context).showSnackBar(
+                                                                                                    SnackBar(
+                                                                                                      content: Text(
+                                                                                                        QuickartGroup.totaldeliveriesCall.message(
+                                                                                                          (_model.apiResultsWeeksRepeatOrder?.jsonBody ?? ''),
+                                                                                                        )!,
+                                                                                                        style: TextStyle(
+                                                                                                          color: FlutterFlowTheme.of(context).primaryText,
+                                                                                                        ),
+                                                                                                      ),
+                                                                                                      duration: Duration(milliseconds: 4000),
+                                                                                                      backgroundColor: FlutterFlowTheme.of(context).secondary,
+                                                                                                    ),
+                                                                                                  );
+                                                                                                }
                                                                                               }
+
+                                                                                              safeSetState(() {});
                                                                                             },
                                                                                             child: Material(
                                                                                               color: Colors.transparent,
@@ -4054,12 +4072,23 @@ class _RepeatOrdersWidgetState extends State<RepeatOrdersWidget> {
                                           FFAppState().appInfo,
                                           r'''$.calendar_t_value''',
                                         )),
-                                        firstDate: functions
-                                            .tCalenderDate(getJsonField(
-                                          FFAppState().appInfo,
-                                          r'''$.calendar_t_value''',
-                                        )),
-                                        lastDate: DateTime(2050),
+                                        firstDate: DateTime(1900),
+                                        lastDate: (functions.tCalenderDate(
+                                                int.parse((getJsonField(
+                                                          (_model.apiResultsWeeksRepeatOrder
+                                                                  ?.jsonBody ??
+                                                              ''),
+                                                          r'''$.date_threshold''',
+                                                        ) !=
+                                                        null
+                                                    ? getJsonField(
+                                                        (_model.apiResultsWeeksRepeatOrder
+                                                                ?.jsonBody ??
+                                                            ''),
+                                                        r'''$.date_threshold''',
+                                                      ).toString()
+                                                    : '100'))) ??
+                                            DateTime(2050)),
                                         builder: (context, child) {
                                           return wrapInMaterialDatePickerTheme(
                                             context,

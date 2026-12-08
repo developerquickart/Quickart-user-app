@@ -2006,6 +2006,70 @@ class _ProductDetailsScreenWidgetState
                                     ),
                                   ),
                                 ),
+                                if (functions.getVariantDescription(
+                                            getJsonField(
+                                              QuickartGroup.productDetailCall
+                                                  .productDetailData(
+                                                productDetailsScreenProductDetailResponse
+                                                    .jsonBody,
+                                              ),
+                                              r'''$.varients''',
+                                            ),
+                                            (_model.selectedVarient == 0
+                                                    ? getJsonField(
+                                                        QuickartGroup
+                                                            .productDetailCall
+                                                            .productDetailData(
+                                                          productDetailsScreenProductDetailResponse
+                                                              .jsonBody,
+                                                        ),
+                                                        r'''$.varients[0].varient_id''',
+                                                      )
+                                                    : _model.selectedVarient!)
+                                                .toString(),
+                                            'delivery_banner') !=
+                                        '')
+                                  Padding(
+                                    padding: EdgeInsetsDirectional.fromSTEB(
+                                        20.0, 0.0, 20.0, 0.0),
+                                    child: Container(
+                                      width: MediaQuery.sizeOf(context).width *
+                                          1.0,
+                                      decoration: BoxDecoration(
+                                        color: FlutterFlowTheme.of(context)
+                                            .secondaryBackground,
+                                      ),
+                                      child: ClipRRect(
+                                        borderRadius:
+                                            BorderRadius.circular(8.0),
+                                        child: Image.network(
+                                          functions.getVariantDescription(
+                                              getJsonField(
+                                                QuickartGroup.productDetailCall
+                                                    .productDetailData(
+                                                  productDetailsScreenProductDetailResponse
+                                                      .jsonBody,
+                                                ),
+                                                r'''$.varients''',
+                                              ),
+                                              (_model.selectedVarient == 0
+                                                      ? getJsonField(
+                                                          QuickartGroup
+                                                              .productDetailCall
+                                                              .productDetailData(
+                                                            productDetailsScreenProductDetailResponse
+                                                                .jsonBody,
+                                                          ),
+                                                          r'''$.varients[0].varient_id''',
+                                                        )
+                                                      : _model.selectedVarient!)
+                                                  .toString(),
+                                              'delivery_banner'),
+                                          fit: BoxFit.contain,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
                                 Padding(
                                   padding: EdgeInsetsDirectional.fromSTEB(
                                       20.0, 0.0, 20.0, 0.0),
@@ -2353,7 +2417,25 @@ class _ProductDetailsScreenWidgetState
                                                                     _model.apiResultWeek1 =
                                                                         await QuickartGroup
                                                                             .totaldeliveriesCall
-                                                                            .call();
+                                                                            .call(
+                                                                      varientId: int.parse(functions.getVariantDescription(
+                                                                          getJsonField(
+                                                                            QuickartGroup.productDetailCall.productDetailData(
+                                                                              productDetailsScreenProductDetailResponse.jsonBody,
+                                                                            ),
+                                                                            r'''$.varients''',
+                                                                          ),
+                                                                          (_model.selectedVarient == 0
+                                                                                  ? getJsonField(
+                                                                                      QuickartGroup.productDetailCall.productDetailData(
+                                                                                        productDetailsScreenProductDetailResponse.jsonBody,
+                                                                                      ),
+                                                                                      r'''$.varients[0].varient_id''',
+                                                                                    )
+                                                                                  : _model.selectedVarient!)
+                                                                              .toString(),
+                                                                          'varient_id')),
+                                                                    );
 
                                                                     if ((_model
                                                                             .apiResultWeek1
@@ -3698,7 +3780,8 @@ class _ProductDetailsScreenWidgetState
                                                             )
                                                           : _model
                                                               .selectedVarient!)
-                                                      .toString())),
+                                                      .toString(),
+                                                  'description')),
                                           style: FlutterFlowTheme.of(context)
                                               .bodyMedium
                                               .override(
@@ -5410,12 +5493,23 @@ class _ProductDetailsScreenWidgetState
                                               FFAppState().appInfo,
                                               r'''$.calendar_t_value''',
                                             )),
-                                            firstDate: functions
-                                                .tCalenderDate(getJsonField(
-                                              FFAppState().appInfo,
-                                              r'''$.calendar_t_value''',
-                                            )),
-                                            lastDate: DateTime(2050),
+                                            firstDate: DateTime(1900),
+                                            lastDate: (functions.tCalenderDate(
+                                                    int.parse((getJsonField(
+                                                              (_model.apiResultWeek1
+                                                                      ?.jsonBody ??
+                                                                  ''),
+                                                              r'''$.date_threshold''',
+                                                            ) !=
+                                                            null
+                                                        ? getJsonField(
+                                                            (_model.apiResultWeek1
+                                                                    ?.jsonBody ??
+                                                                ''),
+                                                            r'''$.date_threshold''',
+                                                          ).toString()
+                                                        : '100'))) ??
+                                                DateTime(2050)),
                                             builder: (context, child) {
                                               return wrapInMaterialDatePickerTheme(
                                                 context,

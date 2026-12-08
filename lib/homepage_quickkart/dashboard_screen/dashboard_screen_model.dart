@@ -51,8 +51,12 @@ class DashboardScreenModel extends FlutterFlowModel<DashboardScreenWidget> {
   // Stores action output result for [Custom Action - generateReferralLink] action in DashboardScreen widget.
   String? refCodew;
   // State field(s) for Carousel widget.
-  CarouselSliderController? carouselController;
-  int carouselCurrentIndex = 0;
+  CarouselSliderController? carouselController1;
+  int carouselCurrentIndex1 = 0;
+
+  // State field(s) for Carousel widget.
+  CarouselSliderController? carouselController2;
+  int carouselCurrentIndex2 = 0;
 
   // Model for productsListView component.
   late ProductsListViewModel productsListViewModel2;

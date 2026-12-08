@@ -1027,6 +1027,11 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           ),
         ),
         FFRoute(
+          name: SubscriptionOfferScreenWidget.routeName,
+          path: SubscriptionOfferScreenWidget.routePath,
+          builder: (context, params) => SubscriptionOfferScreenWidget(),
+        ),
+        FFRoute(
           name: DailyCartScreenCopyWidget.routeName,
           path: DailyCartScreenCopyWidget.routePath,
           builder: (context, params) => DailyCartScreenCopyWidget(),
