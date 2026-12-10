@@ -1,7 +1,9 @@
 import '/backend/api_requests/api_calls.dart';
+import '/components/empty_data_two_line_component/empty_data_two_line_component_widget.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/index.dart';
 import 'dart:async';
+import 'package:carousel_slider/carousel_slider.dart';
 import 'subscription_offer_screen_widget.dart'
     show SubscriptionOfferScreenWidget;
 import 'package:flutter/material.dart';
@@ -14,25 +16,30 @@ class SubscriptionOfferScreenModel
 
   ///  State fields for stateful widgets in this page.
 
-  // State field(s) for PageView widget.
-  PageController? pageViewController;
+  // Stores action output result for [Backend Call - API (seosource)] action in subscriptionOfferScreen widget.
+  ApiCallResponse? apiResultSeoSource;
+  // State field(s) for Carousel widget.
+  CarouselSliderController? carouselController;
+  int carouselCurrentIndex = 1;
 
-  int get pageViewCurrentIndex => pageViewController != null &&
-          pageViewController!.hasClients &&
-          pageViewController!.page != null
-      ? pageViewController!.page!.round()
-      : 0;
   Completer<ApiCallResponse>? apiRequestCompleter;
   // Stores action output result for [Custom Action - checkInternetConnection] action in Container widget.
   bool? checkInternet;
   // Stores action output result for [Backend Call - API (addtosubcart)] action in Container widget.
   ApiCallResponse? apiResultAddSubc;
+  // Model for EmptyDataTwoLineComponent component.
+  late EmptyDataTwoLineComponentModel emptyDataTwoLineComponentModel;
 
   @override
-  void initState(BuildContext context) {}
+  void initState(BuildContext context) {
+    emptyDataTwoLineComponentModel =
+        createModel(context, () => EmptyDataTwoLineComponentModel());
+  }
 
   @override
-  void dispose() {}
+  void dispose() {
+    emptyDataTwoLineComponentModel.dispose();
+  }
 
   /// Additional helper methods.
   Future waitForApiRequestCompleted({

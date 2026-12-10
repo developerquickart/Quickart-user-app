@@ -1029,7 +1029,32 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
         FFRoute(
           name: SubscriptionOfferScreenWidget.routeName,
           path: SubscriptionOfferScreenWidget.routePath,
-          builder: (context, params) => SubscriptionOfferScreenWidget(),
+          builder: (context, params) => SubscriptionOfferScreenWidget(
+            utmSource: params.getParam(
+              'utmSource',
+              ParamType.String,
+            ),
+            utmCampaign: params.getParam(
+              'utmCampaign',
+              ParamType.String,
+            ),
+            utmNetwork: params.getParam(
+              'utmNetwork',
+              ParamType.String,
+            ),
+            utmMedium: params.getParam(
+              'utmMedium',
+              ParamType.String,
+            ),
+            utmKeyword: params.getParam(
+              'utmKeyword',
+              ParamType.String,
+            ),
+            utmPlacement: params.getParam(
+              'utmPlacement',
+              ParamType.String,
+            ),
+          ),
         ),
         FFRoute(
           name: DailyCartScreenCopyWidget.routeName,

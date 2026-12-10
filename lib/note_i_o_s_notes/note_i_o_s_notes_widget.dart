@@ -148,6 +148,48 @@ class _NoteIOSNotesWidgetState extends State<NoteIOSNotesWidget> {
                     ),
                     Padding(
                       padding:
+                          EdgeInsetsDirectional.fromSTEB(5.0, 10.0, 5.0, 0.0),
+                      child: Text(
+                        'Set conatiner height for subscategory screen set for two grid view \n height:\n                                                    _model.imagePath != \'null\'\n                                              ? (MediaQuery.sizeOf(context)\n                                                      .height -\n                                                  310)\n                                              : (MediaQuery.sizeOf(context)\n                                                      .height -\n                                                  150),',
+                        style: FlutterFlowTheme.of(context).bodyMedium.override(
+                              font: GoogleFonts.readexPro(
+                                fontWeight: FontWeight.w600,
+                                fontStyle: FlutterFlowTheme.of(context)
+                                    .bodyMedium
+                                    .fontStyle,
+                              ),
+                              color: FlutterFlowTheme.of(context).tertiary,
+                              letterSpacing: 0.0,
+                              fontWeight: FontWeight.w600,
+                              fontStyle: FlutterFlowTheme.of(context)
+                                  .bodyMedium
+                                  .fontStyle,
+                            ),
+                      ),
+                    ),
+                    Padding(
+                      padding:
+                          EdgeInsetsDirectional.fromSTEB(5.0, 10.0, 5.0, 0.0),
+                      child: Text(
+                        'check api call edage function\n// static String getBaseUrl() => \'https://ckxrmeapgvkllpxjgheg.supabase.co/\';\n//  static String getBaseUrl() => \'https://joxuekpahnwqfhpwpyky.supabase.co/\';',
+                        style: FlutterFlowTheme.of(context).bodyMedium.override(
+                              font: GoogleFonts.readexPro(
+                                fontWeight: FontWeight.w600,
+                                fontStyle: FlutterFlowTheme.of(context)
+                                    .bodyMedium
+                                    .fontStyle,
+                              ),
+                              color: FlutterFlowTheme.of(context).secondaryText,
+                              letterSpacing: 0.0,
+                              fontWeight: FontWeight.w600,
+                              fontStyle: FlutterFlowTheme.of(context)
+                                  .bodyMedium
+                                  .fontStyle,
+                            ),
+                      ),
+                    ),
+                    Padding(
+                      padding:
                           EdgeInsetsDirectional.fromSTEB(0.0, 10.0, 0.0, 0.0),
                       child: Text(
                         'add in main.dart file\n\n@pragma(\'vm:entry-point\')\nFuture<void> firebaseMessagingBackgroundHandler(\n    RemoteMessage message) async {\n        await Firebase.initializeApp();\n  print(\"🔔 Background notification received\");\n  print(\"Message ID: \${message.messageId}\");\n  print(\"Notification: \${message.notification?.title}\");\n  print(\"Data: \${message.data}\");\n}\n\nand above of runapp\n\n  await actions.initializePushNotification();\n    FirebaseMessaging.onBackgroundMessage(\n    firebaseMessagingBackgroundHandler,\n  );',

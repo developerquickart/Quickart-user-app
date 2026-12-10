@@ -5437,6 +5437,10 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                                                                   r'''$.product_name''',
                                                                                                                                 ).toString(),
                                                                                                                                 platform: isiOS ? 'ios' : 'android',
+                                                                                                                                zoneID: getJsonField(
+                                                                                                                                  FFAppState().zoneInfo,
+                                                                                                                                  r'''$.zone_id''',
+                                                                                                                                ).toString(),
                                                                                                                               );
 
                                                                                                                               if ((_model.addtoCartAPID?.succeeded ?? true)) {
@@ -5453,6 +5457,34 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                                                                   (_model.addtoCartAPID?.jsonBody ?? ''),
                                                                                                                                 )!;
                                                                                                                                 FFAppState().update(() {});
+                                                                                                                                logFirebaseEvent('Button_custom_action');
+                                                                                                                                await actions.facebookEventClass(
+                                                                                                                                  FFAppState().userID,
+                                                                                                                                  getJsonField(
+                                                                                                                                    offerItemItem,
+                                                                                                                                    r'''$.product_name''',
+                                                                                                                                  ).toString(),
+                                                                                                                                  'Daily odder product',
+                                                                                                                                  functions.getDoubleValue(getJsonField(
+                                                                                                                                    offerItemItem,
+                                                                                                                                    r'''$.offer_price''',
+                                                                                                                                  ).toString()),
+                                                                                                                                  1,
+                                                                                                                                  functions.getDoubleValue(getJsonField(
+                                                                                                                                    offerItemItem,
+                                                                                                                                    r'''$.mrp''',
+                                                                                                                                  ).toString()),
+                                                                                                                                  'daily1AEDOffer',
+                                                                                                                                  FFAppState().emptyJson,
+                                                                                                                                  ' 1 Aed Offer',
+                                                                                                                                  getJsonField(
+                                                                                                                                    offerItemItem,
+                                                                                                                                    r'''$.varient_id''',
+                                                                                                                                  ).toString(),
+                                                                                                                                  '0',
+                                                                                                                                  '0',
+                                                                                                                                  '0',
+                                                                                                                                );
                                                                                                                                 logFirebaseEvent('Button_refresh_database_request');
                                                                                                                                 safeSetState(() => _model.apiRequestCompleter = null);
                                                                                                                                 await _model.waitForApiRequestCompleted(maxWait: 5000);

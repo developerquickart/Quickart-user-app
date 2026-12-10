@@ -52,7 +52,7 @@ class DashboardScreenModel extends FlutterFlowModel<DashboardScreenWidget> {
   String? refCodew;
   // State field(s) for Carousel widget.
   CarouselSliderController? carouselController1;
-  int carouselCurrentIndex1 = 0;
+  int carouselCurrentIndex1 = 1;
 
   // State field(s) for Carousel widget.
   CarouselSliderController? carouselController2;

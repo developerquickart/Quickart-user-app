@@ -421,7 +421,16 @@ final parametersBuilderMap =
           'title': getParameter<String>(data, 'title'),
         },
       ),
-  'subscriptionOfferScreen': ParameterData.none(),
+  'subscriptionOfferScreen': (data) async => ParameterData(
+        allParams: {
+          'utmSource': getParameter<String>(data, 'utmSource'),
+          'utmCampaign': getParameter<String>(data, 'utmCampaign'),
+          'utmNetwork': getParameter<String>(data, 'utmNetwork'),
+          'utmMedium': getParameter<String>(data, 'utmMedium'),
+          'utmKeyword': getParameter<String>(data, 'utmKeyword'),
+          'utmPlacement': getParameter<String>(data, 'utmPlacement'),
+        },
+      ),
   'dailyCartScreenCopy': ParameterData.none(),
 };
 

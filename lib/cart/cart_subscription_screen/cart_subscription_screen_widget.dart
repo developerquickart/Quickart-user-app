@@ -789,7 +789,7 @@ class _CartSubscriptionScreenWidgetState
                                                                                         productSubModelItem,
                                                                                         r'''$.varient_id''',
                                                                                       );
-                                                                                      FFAppState().isSubCartVisible = true;
+                                                                                      FFAppState().isSubCartVisible = false;
                                                                                       FFAppState().isSunSelected = functions.getSelectedDay(
                                                                                           getJsonField(
                                                                                             productSubModelItem,
@@ -2761,7 +2761,15 @@ class _CartSubscriptionScreenWidgetState
                                                                                                                     fontWeight: FontWeight.w600,
                                                                                                                     fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
                                                                                                                   ),
-                                                                                                                  color: FFAppConstants.darkGreen,
+                                                                                                                  color: functions.stringContains(
+                                                                                                                              getJsonField(
+                                                                                                                                productSubModelItem,
+                                                                                                                                r'''$.delivery_message''',
+                                                                                                                              ).toString(),
+                                                                                                                              'Select 1 unit') ==
+                                                                                                                          true
+                                                                                                                      ? Color(0xFF9B7B4A)
+                                                                                                                      : FFAppConstants.darkGreen,
                                                                                                                   fontSize: 12.0,
                                                                                                                   letterSpacing: 0.0,
                                                                                                                   fontWeight: FontWeight.w600,
@@ -17899,7 +17907,7 @@ class _CartSubscriptionScreenWidgetState
                           child: Container(
                             width: double.infinity,
                             height: FFAppState().selectedDeliveryDate != ''
-                                ? 490.0
+                                ? 497.0
                                 : 400.0,
                             decoration: BoxDecoration(
                               color: Colors.white,

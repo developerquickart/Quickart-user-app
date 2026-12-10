@@ -174,7 +174,7 @@ class _TrendingProductsScreenWidgetState
               } else {
                 logFirebaseEvent('IconButton_navigate_to');
 
-                context.pushNamed(LoginOnBoardScreenWidget.routeName);
+                context.pushNamed(QuickartsplashScreenWidget.routeName);
               }
             },
           ),

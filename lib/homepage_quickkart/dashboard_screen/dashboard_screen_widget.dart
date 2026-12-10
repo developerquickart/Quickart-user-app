@@ -1327,27 +1327,32 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget> {
                                                 borderRadius:
                                                     BorderRadius.circular(15.0),
                                               ),
-                                              child: ClipRRect(
-                                                borderRadius:
-                                                    BorderRadius.circular(15.0),
-                                                child: Image.network(
-                                                  '${getJsonField(
-                                                    dashboardScreenOneAPIResponse
-                                                        .jsonBody,
-                                                    r'''$.hero_img''',
-                                                  ).toString()}?width=${(double.parse(MediaQuery.sizeOf(context).width.toString()) - 20).toString()}&height=80&quality=100',
-                                                  width:
-                                                      MediaQuery.sizeOf(context)
-                                                              .width *
-                                                          0.95,
-                                                  height: 80.0,
-                                                  fit: BoxFit.fitWidth,
-                                                  alignment:
-                                                      Alignment(0.0, 0.0),
-                                                  errorBuilder: (context, error,
-                                                          stackTrace) =>
-                                                      Image.asset(
-                                                    'assets/images/error_image.png',
+                                              child: InkWell(
+                                                splashColor: Colors.transparent,
+                                                focusColor: Colors.transparent,
+                                                hoverColor: Colors.transparent,
+                                                highlightColor:
+                                                    Colors.transparent,
+                                                onTap: () async {
+                                                  logFirebaseEvent(
+                                                      'DASHBOARD_SCREEN_Image_5mojqg6p_ON_TAP');
+                                                  logFirebaseEvent(
+                                                      'Image_navigate_to');
+
+                                                  context.pushNamed(
+                                                      SubscriptionOfferScreenWidget
+                                                          .routeName);
+                                                },
+                                                child: ClipRRect(
+                                                  borderRadius:
+                                                      BorderRadius.circular(
+                                                          15.0),
+                                                  child: Image.network(
+                                                    '${getJsonField(
+                                                      dashboardScreenOneAPIResponse
+                                                          .jsonBody,
+                                                      r'''$.hero_img''',
+                                                    ).toString()}?width=${(double.parse(MediaQuery.sizeOf(context).width.toString()) - 20).toString()}&height=80&quality=100',
                                                     width: MediaQuery.sizeOf(
                                                                 context)
                                                             .width *
@@ -1356,6 +1361,20 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget> {
                                                     fit: BoxFit.fitWidth,
                                                     alignment:
                                                         Alignment(0.0, 0.0),
+                                                    errorBuilder: (context,
+                                                            error,
+                                                            stackTrace) =>
+                                                        Image.asset(
+                                                      'assets/images/error_image.png',
+                                                      width: MediaQuery.sizeOf(
+                                                                  context)
+                                                              .width *
+                                                          0.95,
+                                                      height: 80.0,
+                                                      fit: BoxFit.fitWidth,
+                                                      alignment:
+                                                          Alignment(0.0, 0.0),
+                                                    ),
                                                   ),
                                                 ),
                                               ),
@@ -1397,7 +1416,7 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget> {
                                                                 r'''$.hero_img''',
                                                               ) !=
                                                               null
-                                                          ? 290.0
+                                                          ? 260.0
                                                           : 180.0,
                                                       0.0,
                                                     ),
@@ -1424,13 +1443,11 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget> {
 
                                                   return Container(
                                                     width: MediaQuery.sizeOf(
-                                                                context)
-                                                            .width *
-                                                        0.1,
+                                                            context)
+                                                        .width,
                                                     height: MediaQuery.sizeOf(
-                                                                context)
-                                                            .height *
-                                                        1.0,
+                                                            context)
+                                                        .width,
                                                     child:
                                                         CarouselSlider.builder(
                                                       itemCount:
@@ -1440,79 +1457,99 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget> {
                                                         final imageSliderItem =
                                                             imageSlider[
                                                                 imageSliderIndex];
-                                                        return InkWell(
-                                                          splashColor: Colors
-                                                              .transparent,
-                                                          focusColor: Colors
-                                                              .transparent,
-                                                          hoverColor: Colors
-                                                              .transparent,
-                                                          highlightColor: Colors
-                                                              .transparent,
-                                                          onTap: () async {
-                                                            logFirebaseEvent(
-                                                                'DASHBOARD_SCREEN_Image_8r66lk0c_ON_TAP');
-                                                            logFirebaseEvent(
-                                                                'Image_navigate_to');
+                                                        return Padding(
+                                                          padding:
+                                                              EdgeInsetsDirectional
+                                                                  .fromSTEB(
+                                                                      0.0,
+                                                                      0.0,
+                                                                      10.0,
+                                                                      0.0),
+                                                          child: InkWell(
+                                                            splashColor: Colors
+                                                                .transparent,
+                                                            focusColor: Colors
+                                                                .transparent,
+                                                            hoverColor: Colors
+                                                                .transparent,
+                                                            highlightColor:
+                                                                Colors
+                                                                    .transparent,
+                                                            onTap: () async {
+                                                              logFirebaseEvent(
+                                                                  'DASHBOARD_SCREEN_Image_zjefil4y_ON_TAP');
+                                                              logFirebaseEvent(
+                                                                  'Image_custom_action');
+                                                              await actions
+                                                                  .facebookEventClass(
+                                                                FFAppState()
+                                                                    .userID,
+                                                                'subscription offer',
+                                                                '0',
+                                                                0.0,
+                                                                0,
+                                                                0.0,
+                                                                'subscriptionBannerClick',
+                                                                FFAppState()
+                                                                    .emptyJson,
+                                                                '0',
+                                                                '0',
+                                                                '0',
+                                                                '0',
+                                                                '0',
+                                                              );
+                                                              logFirebaseEvent(
+                                                                  'Image_navigate_to');
 
-                                                            context.pushNamed(
-                                                                SubscriptionOfferScreenWidget
-                                                                    .routeName);
-                                                          },
-                                                          child: ClipRRect(
-                                                            borderRadius:
-                                                                BorderRadius
-                                                                    .circular(
-                                                                        30.0),
-                                                            child:
-                                                                CachedNetworkImage(
-                                                              fadeInDuration:
-                                                                  Duration(
-                                                                      milliseconds:
-                                                                          500),
-                                                              fadeOutDuration:
-                                                                  Duration(
-                                                                      milliseconds:
-                                                                          500),
-                                                              imageUrl:
-                                                                  getJsonField(
-                                                                imageSliderItem,
-                                                                r'''$.banner_image''',
-                                                              ).toString(),
-                                                              width: MediaQuery
-                                                                          .sizeOf(
-                                                                              context)
-                                                                      .width *
-                                                                  0.95,
-                                                              height: MediaQuery
-                                                                          .sizeOf(
-                                                                              context)
-                                                                      .height *
-                                                                  1.0,
-                                                              fit: BoxFit
-                                                                  .contain,
-                                                              alignment:
-                                                                  Alignment(
-                                                                      0.0, 0.0),
-                                                              errorWidget: (context,
-                                                                      error,
-                                                                      stackTrace) =>
-                                                                  Image.asset(
-                                                                'assets/images/error_image.png',
+                                                              context.pushNamed(
+                                                                  SubscriptionOfferScreenWidget
+                                                                      .routeName);
+                                                            },
+                                                            child: ClipRRect(
+                                                              borderRadius:
+                                                                  BorderRadius
+                                                                      .circular(
+                                                                          0.0),
+                                                              child:
+                                                                  Image.network(
+                                                                getJsonField(
+                                                                  imageSliderItem,
+                                                                  r'''$.banner_image''',
+                                                                ).toString(),
                                                                 width: MediaQuery.sizeOf(
                                                                             context)
                                                                         .width *
-                                                                    0.95,
+                                                                    1.0,
                                                                 height: MediaQuery.sizeOf(
                                                                             context)
                                                                         .height *
                                                                     1.0,
                                                                 fit: BoxFit
-                                                                    .contain,
+                                                                    .fitWidth,
                                                                 alignment:
                                                                     Alignment(
                                                                         0.0,
                                                                         0.0),
+                                                                errorBuilder: (context,
+                                                                        error,
+                                                                        stackTrace) =>
+                                                                    Image.asset(
+                                                                  'assets/images/error_image.png',
+                                                                  width: MediaQuery.sizeOf(
+                                                                              context)
+                                                                          .width *
+                                                                      1.0,
+                                                                  height: MediaQuery.sizeOf(
+                                                                              context)
+                                                                          .height *
+                                                                      1.0,
+                                                                  fit: BoxFit
+                                                                      .fitWidth,
+                                                                  alignment:
+                                                                      Alignment(
+                                                                          0.0,
+                                                                          0.0),
+                                                                ),
                                                               ),
                                                             ),
                                                           ),
@@ -1525,32 +1562,20 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget> {
                                                         initialPage: max(
                                                             0,
                                                             min(
-                                                                0,
+                                                                1,
                                                                 imageSlider
                                                                         .length -
                                                                     1)),
-                                                        viewportFraction: 1.0,
+                                                        viewportFraction: 0.8,
                                                         disableCenter: true,
-                                                        enlargeCenterPage: true,
-                                                        enlargeFactor: 1.0,
+                                                        enlargeCenterPage:
+                                                            false,
+                                                        enlargeFactor: 0.0,
                                                         enableInfiniteScroll:
                                                             true,
                                                         scrollDirection:
                                                             Axis.horizontal,
-                                                        autoPlay: true,
-                                                        autoPlayAnimationDuration:
-                                                            Duration(
-                                                                milliseconds:
-                                                                    9000),
-                                                        autoPlayInterval:
-                                                            Duration(
-                                                                milliseconds:
-                                                                    (9000 +
-                                                                        2000)),
-                                                        autoPlayCurve:
-                                                            Curves.linear,
-                                                        pauseAutoPlayInFiniteScroll:
-                                                            true,
+                                                        autoPlay: false,
                                                         onPageChanged: (index,
                                                                 _) =>
                                                             _model.carouselCurrentIndex1 =
@@ -1608,11 +1633,10 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget> {
                                                                           ) !=
                                                                           null
                                                                       ? (double.parse(MediaQuery.sizeOf(context).width.toString()) +
-                                                                              100)
+                                                                              50)
                                                                           .toString()
-                                                                      : MediaQuery.sizeOf(
-                                                                              context)
-                                                                          .width
+                                                                      : (double.parse(MediaQuery.sizeOf(context).width.toString()) -
+                                                                              20)
                                                                           .toString())
                                                                   : '100')) +
                                                           180,

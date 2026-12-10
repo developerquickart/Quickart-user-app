@@ -239,6 +239,8 @@ class AppsflyerService {
     } else if (deepLinkValue == "trialProductListing") {
       final String? productId = params["id"]?.toString();
       targetRoute = "/trialProductListing?id=$productId&$utm";
+    } else if (deepLinkValue == "subscriptionOfferScreen") {
+      targetRoute = "/subscriptionOfferScreen?$utm";
     } else {
       // if (FFAppState().isUserLogin == true) {
 

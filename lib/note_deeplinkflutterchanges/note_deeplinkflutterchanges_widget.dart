@@ -122,7 +122,7 @@ class _NoteDeeplinkflutterchangesWidgetState
                         ),
                   ),
                   Text(
-                    'searchResultScreen\nadditionalCatScreen\nbrandProductListScreen\nOccasionalCategory\nproductDetailsScreen\nsubCategoriesScreen\ntopDealsScreen\ntrendingproductsscreen\ndashboardScreen\nTrialProductListing\nTrialPackcategory\n',
+                    'searchResultScreen\nadditionalCatScreen\nbrandProductListScreen\nOccasionalCategory\nproductDetailsScreen\nsubCategoriesScreen\ntopDealsScreen\ntrendingproductsscreen\ndashboardScreen\nTrialProductListing\nTrialPackcategory\nsubscriptionofferscreen\n',
                     style: FlutterFlowTheme.of(context).bodyMedium.override(
                           font: GoogleFonts.readexPro(
                             fontWeight: FlutterFlowTheme.of(context)
