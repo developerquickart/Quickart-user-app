@@ -478,6 +478,10 @@ class _SearchProductScreenWidgetState extends State<SearchProductScreenWidget> {
                             maxDiscount: _model.selectedFilterSearch == 3
                                 ? '99.99'
                                 : FFAppState().maxDiscount,
+                            zoneId: getJsonField(
+                              FFAppState().zoneInfo,
+                              r'''$.zone_id''',
+                            ).toString(),
                           );
 
                           if ((_model

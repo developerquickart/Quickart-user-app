@@ -495,125 +495,151 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget> {
                                               padding: EdgeInsetsDirectional
                                                   .fromSTEB(
                                                       0.0, 30.0, 10.0, 0.0),
-                                              child: Row(
-                                                mainAxisSize: MainAxisSize.max,
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
-                                                children: [
-                                                  Padding(
-                                                    padding:
-                                                        EdgeInsetsDirectional
-                                                            .fromSTEB(
-                                                                12.0,
-                                                                10.0,
-                                                                20.0,
-                                                                0.0),
-                                                    child: Row(
-                                                      mainAxisSize:
-                                                          MainAxisSize.max,
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .start,
-                                                      children: [
-                                                        Padding(
-                                                          padding:
-                                                              EdgeInsetsDirectional
-                                                                  .fromSTEB(
-                                                                      0.0,
-                                                                      5.0,
-                                                                      5.0,
-                                                                      0.0),
-                                                          child: ClipRRect(
-                                                            borderRadius:
-                                                                BorderRadius
-                                                                    .circular(
-                                                                        8.0),
-                                                            child: Image.asset(
-                                                              'assets/images/Quickart_Icon.png',
-                                                              width: 25.0,
-                                                              height: 25.0,
-                                                              fit: BoxFit
-                                                                  .contain,
+                                              child: InkWell(
+                                                splashColor: Colors.transparent,
+                                                focusColor: Colors.transparent,
+                                                hoverColor: Colors.transparent,
+                                                highlightColor:
+                                                    Colors.transparent,
+                                                onTap: () async {
+                                                  logFirebaseEvent(
+                                                      'DASHBOARD_SCREEN_Row_jjbk1h1e_ON_TAP');
+                                                  logFirebaseEvent(
+                                                      'Row_update_app_state');
+                                                  FFAppState().isPopUpShow =
+                                                      true;
+                                                  safeSetState(() {});
+                                                },
+                                                child: Row(
+                                                  mainAxisSize:
+                                                      MainAxisSize.max,
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment
+                                                          .spaceBetween,
+                                                  children: [
+                                                    Padding(
+                                                      padding:
+                                                          EdgeInsetsDirectional
+                                                              .fromSTEB(
+                                                                  12.0,
+                                                                  10.0,
+                                                                  20.0,
+                                                                  0.0),
+                                                      child: Row(
+                                                        mainAxisSize:
+                                                            MainAxisSize.max,
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .start,
+                                                        children: [
+                                                          Padding(
+                                                            padding:
+                                                                EdgeInsetsDirectional
+                                                                    .fromSTEB(
+                                                                        0.0,
+                                                                        5.0,
+                                                                        5.0,
+                                                                        0.0),
+                                                            child: ClipRRect(
+                                                              borderRadius:
+                                                                  BorderRadius
+                                                                      .circular(
+                                                                          8.0),
+                                                              child:
+                                                                  Image.asset(
+                                                                'assets/images/Quickart_Icon.png',
+                                                                width: 25.0,
+                                                                height: 25.0,
+                                                                fit: BoxFit
+                                                                    .contain,
+                                                              ),
                                                             ),
                                                           ),
-                                                        ),
-                                                        RichText(
-                                                          textScaler:
-                                                              MediaQuery.of(
-                                                                      context)
-                                                                  .textScaler,
-                                                          text: TextSpan(
-                                                            children: [
-                                                              TextSpan(
-                                                                text: 'Hi, ',
-                                                                style: FlutterFlowTheme.of(
+                                                          RichText(
+                                                            textScaler:
+                                                                MediaQuery.of(
                                                                         context)
-                                                                    .bodyMedium
-                                                                    .override(
-                                                                      font: GoogleFonts
-                                                                          .montserrat(
+                                                                    .textScaler,
+                                                            text: TextSpan(
+                                                              children: [
+                                                                TextSpan(
+                                                                  text: 'Hi, ',
+                                                                  style: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .override(
+                                                                        font: GoogleFonts
+                                                                            .montserrat(
+                                                                          fontWeight:
+                                                                              FontWeight.w300,
+                                                                          fontStyle: FlutterFlowTheme.of(context)
+                                                                              .bodyMedium
+                                                                              .fontStyle,
+                                                                        ),
+                                                                        color:
+                                                                            colorFromCssString(
+                                                                          getJsonField(
+                                                                            dashboardScreenOneAPIResponse.jsonBody,
+                                                                            r'''$.oneapi_bg_first_image.bg_image_color''',
+                                                                          ).toString(),
+                                                                          defaultColor:
+                                                                              Colors.black,
+                                                                        ),
+                                                                        letterSpacing:
+                                                                            0.0,
                                                                         fontWeight:
                                                                             FontWeight.w300,
                                                                         fontStyle: FlutterFlowTheme.of(context)
                                                                             .bodyMedium
                                                                             .fontStyle,
                                                                       ),
-                                                                      color:
-                                                                          colorFromCssString(
-                                                                        getJsonField(
-                                                                          dashboardScreenOneAPIResponse
-                                                                              .jsonBody,
-                                                                          r'''$.oneapi_bg_first_image.bg_image_color''',
-                                                                        ).toString(),
-                                                                        defaultColor:
-                                                                            Colors.black,
-                                                                      ),
-                                                                      letterSpacing:
-                                                                          0.0,
+                                                                ),
+                                                                TextSpan(
+                                                                  text: FFAppState().userName !=
+                                                                              ''
+                                                                      ? functions
+                                                                          .extractFirstName(
+                                                                              FFAppState().userName)!
+                                                                      : ' ',
+                                                                  style: GoogleFonts
+                                                                      .montserrat(
+                                                                    color:
+                                                                        colorFromCssString(
+                                                                      getJsonField(
+                                                                        dashboardScreenOneAPIResponse
+                                                                            .jsonBody,
+                                                                        r'''$.oneapi_bg_first_image.bg_image_color''',
+                                                                      ).toString(),
+                                                                      defaultColor:
+                                                                          Colors
+                                                                              .black,
+                                                                    ),
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w800,
+                                                                    fontSize:
+                                                                        16.0,
+                                                                  ),
+                                                                )
+                                                              ],
+                                                              style: FlutterFlowTheme
+                                                                      .of(context)
+                                                                  .bodyMedium
+                                                                  .override(
+                                                                    font: GoogleFonts
+                                                                        .montserrat(
                                                                       fontWeight:
                                                                           FontWeight
-                                                                              .w300,
+                                                                              .w800,
                                                                       fontStyle: FlutterFlowTheme.of(
                                                                               context)
                                                                           .bodyMedium
                                                                           .fontStyle,
                                                                     ),
-                                                              ),
-                                                              TextSpan(
-                                                                text: FFAppState().userName !=
-                                                                            ''
-                                                                    ? functions.extractFirstName(
-                                                                        FFAppState()
-                                                                            .userName)!
-                                                                    : ' ',
-                                                                style: GoogleFonts
-                                                                    .montserrat(
-                                                                  color:
-                                                                      colorFromCssString(
-                                                                    getJsonField(
-                                                                      dashboardScreenOneAPIResponse
-                                                                          .jsonBody,
-                                                                      r'''$.oneapi_bg_first_image.bg_image_color''',
-                                                                    ).toString(),
-                                                                    defaultColor:
-                                                                        Colors
-                                                                            .black,
-                                                                  ),
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .w800,
-                                                                  fontSize:
-                                                                      16.0,
-                                                                ),
-                                                              )
-                                                            ],
-                                                            style: FlutterFlowTheme
-                                                                    .of(context)
-                                                                .bodyMedium
-                                                                .override(
-                                                                  font: GoogleFonts
-                                                                      .montserrat(
+                                                                    color: Colors
+                                                                        .white,
+                                                                    letterSpacing:
+                                                                        0.0,
                                                                     fontWeight:
                                                                         FontWeight
                                                                             .w800,
@@ -622,171 +648,194 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget> {
                                                                         .bodyMedium
                                                                         .fontStyle,
                                                                   ),
-                                                                  color: Colors
-                                                                      .white,
-                                                                  letterSpacing:
-                                                                      0.0,
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .w800,
-                                                                  fontStyle: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodyMedium
-                                                                      .fontStyle,
-                                                                ),
+                                                            ),
                                                           ),
-                                                        ),
-                                                      ],
+                                                        ],
+                                                      ),
                                                     ),
-                                                  ),
-                                                  Row(
-                                                    mainAxisSize:
-                                                        MainAxisSize.min,
-                                                    children: [
-                                                      if (getJsonField(
-                                                            FFAppState()
-                                                                .appInfo,
-                                                            r'''$.user_type''',
-                                                          ) ==
-                                                          null)
-                                                        Padding(
-                                                          padding:
-                                                              EdgeInsetsDirectional
-                                                                  .fromSTEB(
-                                                                      0.0,
-                                                                      5.0,
-                                                                      2.0,
-                                                                      0.0),
-                                                          child: InkWell(
-                                                            splashColor: Colors
-                                                                .transparent,
-                                                            focusColor: Colors
-                                                                .transparent,
-                                                            hoverColor: Colors
-                                                                .transparent,
-                                                            highlightColor:
-                                                                Colors
-                                                                    .transparent,
-                                                            onTap: () async {
-                                                              logFirebaseEvent(
-                                                                  'DASHBOARD_SCREEN_RichText_xs97n668_ON_TA');
-                                                              logFirebaseEvent(
-                                                                  'RichText_navigate_to');
+                                                    Row(
+                                                      mainAxisSize:
+                                                          MainAxisSize.min,
+                                                      children: [
+                                                        if (getJsonField(
+                                                              FFAppState()
+                                                                  .appInfo,
+                                                              r'''$.user_type''',
+                                                            ) ==
+                                                            null)
+                                                          Padding(
+                                                            padding:
+                                                                EdgeInsetsDirectional
+                                                                    .fromSTEB(
+                                                                        0.0,
+                                                                        5.0,
+                                                                        2.0,
+                                                                        0.0),
+                                                            child: InkWell(
+                                                              splashColor: Colors
+                                                                  .transparent,
+                                                              focusColor: Colors
+                                                                  .transparent,
+                                                              hoverColor: Colors
+                                                                  .transparent,
+                                                              highlightColor:
+                                                                  Colors
+                                                                      .transparent,
+                                                              onTap: () async {
+                                                                logFirebaseEvent(
+                                                                    'DASHBOARD_SCREEN_RichText_xs97n668_ON_TA');
+                                                                logFirebaseEvent(
+                                                                    'RichText_navigate_to');
 
-                                                              context.pushNamed(
-                                                                  WalletScreenWidget
-                                                                      .routeName);
-                                                            },
-                                                            child: RichText(
-                                                              textScaler:
-                                                                  MediaQuery.of(
-                                                                          context)
-                                                                      .textScaler,
-                                                              text: TextSpan(
-                                                                children: [
-                                                                  TextSpan(
-                                                                    text:
-                                                                        'AED ',
-                                                                    style: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .bodyMedium
-                                                                        .override(
-                                                                          font:
-                                                                              GoogleFonts.montserrat(
+                                                                context.pushNamed(
+                                                                    WalletScreenWidget
+                                                                        .routeName);
+                                                              },
+                                                              child: RichText(
+                                                                textScaler: MediaQuery.of(
+                                                                        context)
+                                                                    .textScaler,
+                                                                text: TextSpan(
+                                                                  children: [
+                                                                    TextSpan(
+                                                                      text:
+                                                                          'AED ',
+                                                                      style: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .bodyMedium
+                                                                          .override(
+                                                                            font:
+                                                                                GoogleFonts.montserrat(
+                                                                              fontWeight: FontWeight.w600,
+                                                                              fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                            ),
+                                                                            color:
+                                                                                colorFromCssString(
+                                                                              getJsonField(
+                                                                                dashboardScreenOneAPIResponse.jsonBody,
+                                                                                r'''$.oneapi_bg_first_image.bg_image_color''',
+                                                                              ).toString(),
+                                                                              defaultColor: Colors.black,
+                                                                            ),
+                                                                            fontSize:
+                                                                                12.0,
+                                                                            letterSpacing:
+                                                                                0.0,
                                                                             fontWeight:
                                                                                 FontWeight.w600,
                                                                             fontStyle:
                                                                                 FlutterFlowTheme.of(context).bodyMedium.fontStyle,
                                                                           ),
-                                                                          color:
-                                                                              colorFromCssString(
-                                                                            getJsonField(
-                                                                              dashboardScreenOneAPIResponse.jsonBody,
-                                                                              r'''$.oneapi_bg_first_image.bg_image_color''',
-                                                                            ).toString(),
-                                                                            defaultColor:
-                                                                                Colors.black,
-                                                                          ),
-                                                                          fontSize:
-                                                                              12.0,
-                                                                          letterSpacing:
-                                                                              0.0,
+                                                                    ),
+                                                                    TextSpan(
+                                                                      text: valueOrDefault<
+                                                                          String>(
+                                                                        functions
+                                                                            .setDecimalValue(FFAppState().userWalletstr),
+                                                                        '0.0',
+                                                                      ),
+                                                                      style: GoogleFonts
+                                                                          .montserrat(
+                                                                        color:
+                                                                            colorFromCssString(
+                                                                          getJsonField(
+                                                                            dashboardScreenOneAPIResponse.jsonBody,
+                                                                            r'''$.oneapi_bg_first_image.bg_image_color''',
+                                                                          ).toString(),
+                                                                          defaultColor:
+                                                                              Colors.black,
+                                                                        ),
+                                                                        fontWeight:
+                                                                            FontWeight.w600,
+                                                                        fontSize:
+                                                                            12.0,
+                                                                      ),
+                                                                    )
+                                                                  ],
+                                                                  style: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .override(
+                                                                        font: GoogleFonts
+                                                                            .montserrat(
                                                                           fontWeight:
                                                                               FontWeight.w600,
                                                                           fontStyle: FlutterFlowTheme.of(context)
                                                                               .bodyMedium
                                                                               .fontStyle,
                                                                         ),
-                                                                  ),
-                                                                  TextSpan(
-                                                                    text: valueOrDefault<
-                                                                        String>(
-                                                                      functions.setDecimalValue(
-                                                                          FFAppState()
-                                                                              .userWalletstr),
-                                                                      '0.0',
-                                                                    ),
-                                                                    style: GoogleFonts
-                                                                        .montserrat(
-                                                                      color:
-                                                                          colorFromCssString(
-                                                                        getJsonField(
-                                                                          dashboardScreenOneAPIResponse
-                                                                              .jsonBody,
-                                                                          r'''$.oneapi_bg_first_image.bg_image_color''',
-                                                                        ).toString(),
-                                                                        defaultColor:
-                                                                            Colors.black,
-                                                                      ),
-                                                                      fontWeight:
-                                                                          FontWeight
-                                                                              .w600,
-                                                                      fontSize:
-                                                                          12.0,
-                                                                    ),
-                                                                  )
-                                                                ],
-                                                                style: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyMedium
-                                                                    .override(
-                                                                      font: GoogleFonts
-                                                                          .montserrat(
+                                                                        fontSize:
+                                                                            12.0,
+                                                                        letterSpacing:
+                                                                            0.0,
                                                                         fontWeight:
                                                                             FontWeight.w600,
                                                                         fontStyle: FlutterFlowTheme.of(context)
                                                                             .bodyMedium
                                                                             .fontStyle,
                                                                       ),
-                                                                      fontSize:
-                                                                          12.0,
-                                                                      letterSpacing:
-                                                                          0.0,
-                                                                      fontWeight:
-                                                                          FontWeight
-                                                                              .w600,
-                                                                      fontStyle: FlutterFlowTheme.of(
-                                                                              context)
-                                                                          .bodyMedium
-                                                                          .fontStyle,
-                                                                    ),
+                                                                ),
                                                               ),
                                                             ),
                                                           ),
-                                                        ),
-                                                      if (getJsonField(
-                                                            FFAppState()
-                                                                .appInfo,
-                                                            r'''$.user_type''',
-                                                          ) ==
-                                                          null)
+                                                        if (getJsonField(
+                                                              FFAppState()
+                                                                  .appInfo,
+                                                              r'''$.user_type''',
+                                                            ) ==
+                                                            null)
+                                                          Padding(
+                                                            padding:
+                                                                EdgeInsetsDirectional
+                                                                    .fromSTEB(
+                                                                        3.0,
+                                                                        0.0,
+                                                                        8.0,
+                                                                        0.0),
+                                                            child: InkWell(
+                                                              splashColor: Colors
+                                                                  .transparent,
+                                                              focusColor: Colors
+                                                                  .transparent,
+                                                              hoverColor: Colors
+                                                                  .transparent,
+                                                              highlightColor:
+                                                                  Colors
+                                                                      .transparent,
+                                                              onTap: () async {
+                                                                logFirebaseEvent(
+                                                                    'DASHBOARD_SCREEN_Icon_w4gh8mui_ON_TAP');
+                                                                logFirebaseEvent(
+                                                                    'Icon_navigate_to');
+
+                                                                context.pushNamed(
+                                                                    WalletScreenWidget
+                                                                        .routeName);
+                                                              },
+                                                              child: Icon(
+                                                                FFIcons.kwallet,
+                                                                color:
+                                                                    colorFromCssString(
+                                                                  getJsonField(
+                                                                    dashboardScreenOneAPIResponse
+                                                                        .jsonBody,
+                                                                    r'''$.oneapi_bg_first_image.bg_icon_color''',
+                                                                  ).toString(),
+                                                                  defaultColor:
+                                                                      Colors
+                                                                          .black,
+                                                                ),
+                                                                size: 25.0,
+                                                              ),
+                                                            ),
+                                                          ),
                                                         Padding(
                                                           padding:
                                                               EdgeInsetsDirectional
                                                                   .fromSTEB(
+                                                                      5.0,
                                                                       3.0,
-                                                                      0.0,
-                                                                      8.0,
+                                                                      5.0,
                                                                       0.0),
                                                           child: InkWell(
                                                             splashColor: Colors
@@ -800,16 +849,22 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget> {
                                                                     .transparent,
                                                             onTap: () async {
                                                               logFirebaseEvent(
-                                                                  'DASHBOARD_SCREEN_Icon_w4gh8mui_ON_TAP');
+                                                                  'DASHBOARD_SCREEN_Icon_hnv7kjvz_ON_TAP');
                                                               logFirebaseEvent(
                                                                   'Icon_navigate_to');
 
                                                               context.pushNamed(
-                                                                  WalletScreenWidget
+                                                                  NotificationsWidget
                                                                       .routeName);
+
+                                                              logFirebaseEvent(
+                                                                  'Icon_google_analytics_event');
+                                                              logFirebaseEvent(
+                                                                  'NotificationAnalytics');
                                                             },
                                                             child: Icon(
-                                                              FFIcons.kwallet,
+                                                              Icons
+                                                                  .notifications_sharp,
                                                               color:
                                                                   colorFromCssString(
                                                                 getJsonField(
@@ -821,62 +876,14 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget> {
                                                                     Colors
                                                                         .black,
                                                               ),
-                                                              size: 25.0,
+                                                              size: 30.0,
                                                             ),
                                                           ),
                                                         ),
-                                                      Padding(
-                                                        padding:
-                                                            EdgeInsetsDirectional
-                                                                .fromSTEB(
-                                                                    5.0,
-                                                                    3.0,
-                                                                    5.0,
-                                                                    0.0),
-                                                        child: InkWell(
-                                                          splashColor: Colors
-                                                              .transparent,
-                                                          focusColor: Colors
-                                                              .transparent,
-                                                          hoverColor: Colors
-                                                              .transparent,
-                                                          highlightColor: Colors
-                                                              .transparent,
-                                                          onTap: () async {
-                                                            logFirebaseEvent(
-                                                                'DASHBOARD_SCREEN_Icon_hnv7kjvz_ON_TAP');
-                                                            logFirebaseEvent(
-                                                                'Icon_navigate_to');
-
-                                                            context.pushNamed(
-                                                                NotificationsWidget
-                                                                    .routeName);
-
-                                                            logFirebaseEvent(
-                                                                'Icon_google_analytics_event');
-                                                            logFirebaseEvent(
-                                                                'NotificationAnalytics');
-                                                          },
-                                                          child: Icon(
-                                                            Icons
-                                                                .notifications_sharp,
-                                                            color:
-                                                                colorFromCssString(
-                                                              getJsonField(
-                                                                dashboardScreenOneAPIResponse
-                                                                    .jsonBody,
-                                                                r'''$.oneapi_bg_first_image.bg_icon_color''',
-                                                              ).toString(),
-                                                              defaultColor:
-                                                                  Colors.black,
-                                                            ),
-                                                            size: 30.0,
-                                                          ),
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ],
+                                                      ],
+                                                    ),
+                                                  ],
+                                                ),
                                               ),
                                             ),
                                             Align(
@@ -5609,198 +5616,199 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget> {
                         ),
                         alignment: AlignmentDirectional(0.0, 1.0),
                         child: Align(
-                          alignment: AlignmentDirectional(0.0, 0.0),
+                          alignment: AlignmentDirectional(0.0, 1.0),
                           child: Container(
-                            width: 350.0,
-                            height: 350.0,
+                            width: MediaQuery.sizeOf(context).width * 1.0,
+                            height: 600.0,
                             decoration: BoxDecoration(
-                              color: FFAppConstants.productBgClr,
                               borderRadius: BorderRadius.circular(20.0),
-                              border: Border.all(
-                                color: FlutterFlowTheme.of(context).accent1,
-                                width: 1.0,
-                              ),
                             ),
-                            child: Container(
-                              width: MediaQuery.sizeOf(context).width - 20,
-                              height: 500.0,
-                              child: Stack(
-                                children: [
-                                  Align(
-                                    alignment: AlignmentDirectional(0.0, 0.0),
-                                    child: ClipRRect(
-                                      borderRadius: BorderRadius.circular(8.0),
-                                      child: Image.asset(
-                                        'assets/images/new_loader.gif',
-                                        width: 50.0,
-                                        height: 50.0,
-                                        fit: BoxFit.cover,
-                                      ),
+                            alignment: AlignmentDirectional(0.0, 1.0),
+                            child: Stack(
+                              children: [
+                                Align(
+                                  alignment: AlignmentDirectional(0.0, 0.0),
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(8.0),
+                                    child: Image.asset(
+                                      'assets/images/new_loader.gif',
+                                      width: 50.0,
+                                      height: 50.0,
+                                      fit: BoxFit.cover,
                                     ),
                                   ),
-                                  Align(
-                                    alignment: AlignmentDirectional(0.0, 0.0),
-                                    child: Builder(
-                                      builder: (context) => InkWell(
-                                        splashColor: Colors.transparent,
-                                        focusColor: Colors.transparent,
-                                        hoverColor: Colors.transparent,
-                                        highlightColor: Colors.transparent,
-                                        onTap: () async {
-                                          logFirebaseEvent(
-                                              'DASHBOARD_SCREEN_Image_vypich07_ON_TAP');
-                                          logFirebaseEvent(
-                                              'Image_custom_action');
-                                          await actions.facebookEventClass(
+                                ),
+                                Align(
+                                  alignment: AlignmentDirectional(0.0, 0.0),
+                                  child: Builder(
+                                    builder: (context) => InkWell(
+                                      splashColor: Colors.transparent,
+                                      focusColor: Colors.transparent,
+                                      hoverColor: Colors.transparent,
+                                      highlightColor: Colors.transparent,
+                                      onTap: () async {
+                                        logFirebaseEvent(
+                                            'DASHBOARD_SCREEN_Image_vypich07_ON_TAP');
+                                        logFirebaseEvent('Image_custom_action');
+                                        await actions.facebookEventClass(
+                                          getJsonField(
+                                            dashboardScreenOneAPIResponse
+                                                .jsonBody,
+                                            r'''$.popup_banner.type''',
+                                          ).toString(),
+                                          FFAppState().userID,
+                                          'store',
+                                          0.0,
+                                          0,
+                                          0.0,
+                                          'bannerClick',
+                                          FFAppState().emptyJson,
+                                          'Popup banner',
+                                          '0',
+                                          '0',
+                                          '0',
+                                          '0',
+                                        );
+                                        if (_model.searchType ==
                                             getJsonField(
                                               dashboardScreenOneAPIResponse
                                                   .jsonBody,
                                               r'''$.popup_banner.type''',
-                                            ).toString(),
-                                            FFAppState().userID,
-                                            'store',
-                                            0.0,
-                                            0,
-                                            0.0,
-                                            'bannerClick',
-                                            FFAppState().emptyJson,
-                                            'Popup banner',
-                                            '0',
-                                            '0',
-                                            '0',
-                                            '0',
-                                          );
-                                          if (_model.searchType ==
+                                            ).toString()) {
+                                          logFirebaseEvent('Image_navigate_to');
+
+                                          context.pushNamed(
+                                              SearchbyPopupBannerWidget
+                                                  .routeName);
+
+                                          logFirebaseEvent(
+                                              'Image_update_app_state');
+                                          FFAppState().isPopUpShow = false;
+                                          FFAppState().categoryName =
+                                              getJsonField(
+                                            dashboardScreenOneAPIResponse
+                                                .jsonBody,
+                                            r'''$.popup_banner.banner_name''',
+                                          ).toString();
+                                          FFAppState().catID = getJsonField(
+                                            dashboardScreenOneAPIResponse
+                                                .jsonBody,
+                                            r'''$.popup_banner.banner_id''',
+                                          ).toString();
+                                          safeSetState(() {});
+                                        } else {
+                                          if (_model.dashboardType ==
                                               getJsonField(
                                                 dashboardScreenOneAPIResponse
                                                     .jsonBody,
                                                 r'''$.popup_banner.type''',
                                               ).toString()) {
-                                            logFirebaseEvent(
-                                                'Image_navigate_to');
-
-                                            context.pushNamed(
-                                                SearchbyPopupBannerWidget
-                                                    .routeName);
-
-                                            logFirebaseEvent(
-                                                'Image_update_app_state');
-                                            FFAppState().isPopUpShow = false;
-                                            FFAppState().categoryName =
-                                                getJsonField(
-                                              dashboardScreenOneAPIResponse
-                                                  .jsonBody,
-                                              r'''$.popup_banner.banner_name''',
-                                            ).toString();
-                                            FFAppState().catID = getJsonField(
-                                              dashboardScreenOneAPIResponse
-                                                  .jsonBody,
-                                              r'''$.popup_banner.banner_id''',
-                                            ).toString();
-                                            safeSetState(() {});
+                                            if (_model.bannerTypeRefer ==
+                                                (getJsonField(
+                                                  dashboardScreenOneAPIResponse
+                                                      .jsonBody,
+                                                  r'''$.popup_banner.banner_name''',
+                                                ).toString().toLowerCase())) {
+                                              if (FFAppState().usserType !=
+                                                  'guest') {
+                                                logFirebaseEvent('Image_share');
+                                                await Share.share(
+                                                  '${getJsonField(
+                                                    FFAppState().appInfo,
+                                                    r'''$.referral_message''',
+                                                  ).toString()}  ${_model.refCodew}',
+                                                  sharePositionOrigin:
+                                                      getWidgetBoundingBox(
+                                                          context),
+                                                );
+                                                logFirebaseEvent(
+                                                    'Image_custom_action');
+                                                await actions
+                                                    .facebookEventClass(
+                                                  _model.refCodew!,
+                                                  FFAppState().userID,
+                                                  '0',
+                                                  0.0,
+                                                  0,
+                                                  0.0,
+                                                  'appShare',
+                                                  FFAppState().emptyJson,
+                                                  '0',
+                                                  '0',
+                                                  '0',
+                                                  '0',
+                                                  '0',
+                                                );
+                                                logFirebaseEvent(
+                                                    'Image_google_analytics_event');
+                                                logFirebaseEvent(
+                                                  'Share',
+                                                  parameters: {
+                                                    'Screen Name': 'Profile',
+                                                    'Share To':
+                                                        'Refer a Friend',
+                                                  },
+                                                );
+                                              } else {
+                                                logFirebaseEvent(
+                                                    'Image_alert_dialog');
+                                                await showDialog(
+                                                  context: context,
+                                                  builder: (dialogContext) {
+                                                    return Dialog(
+                                                      elevation: 0,
+                                                      insetPadding:
+                                                          EdgeInsets.zero,
+                                                      backgroundColor:
+                                                          Colors.transparent,
+                                                      alignment:
+                                                          AlignmentDirectional(
+                                                                  0.0, 0.0)
+                                                              .resolve(
+                                                                  Directionality.of(
+                                                                      context)),
+                                                      child: GestureDetector(
+                                                        onTap: () {
+                                                          FocusScope.of(
+                                                                  dialogContext)
+                                                              .unfocus();
+                                                          FocusManager.instance
+                                                              .primaryFocus
+                                                              ?.unfocus();
+                                                        },
+                                                        child:
+                                                            CustomAlertSignupDailogWidget(
+                                                          des: FFAppConstants
+                                                              .guestMsg,
+                                                          height: 230.0,
+                                                          title: ' ',
+                                                        ),
+                                                      ),
+                                                    );
+                                                  },
+                                                );
+                                              }
+                                            } else {
+                                              logFirebaseEvent(
+                                                  'Image_update_app_state');
+                                              FFAppState().isPopUpShow = false;
+                                              safeSetState(() {});
+                                            }
                                           } else {
-                                            if (_model.dashboardType ==
+                                            if (_model.trialType ==
                                                 getJsonField(
                                                   dashboardScreenOneAPIResponse
                                                       .jsonBody,
                                                   r'''$.popup_banner.type''',
                                                 ).toString()) {
-                                              if (_model.bannerTypeRefer ==
-                                                  (getJsonField(
-                                                    dashboardScreenOneAPIResponse
-                                                        .jsonBody,
-                                                    r'''$.popup_banner.banner_name''',
-                                                  ).toString().toLowerCase())) {
-                                                if (FFAppState().usserType !=
-                                                    'guest') {
-                                                  logFirebaseEvent(
-                                                      'Image_share');
-                                                  await Share.share(
-                                                    '${getJsonField(
-                                                      FFAppState().appInfo,
-                                                      r'''$.referral_message''',
-                                                    ).toString()}  ${_model.refCodew}',
-                                                    sharePositionOrigin:
-                                                        getWidgetBoundingBox(
-                                                            context),
-                                                  );
-                                                  logFirebaseEvent(
-                                                      'Image_custom_action');
-                                                  await actions
-                                                      .facebookEventClass(
-                                                    _model.refCodew!,
-                                                    FFAppState().userID,
-                                                    '0',
-                                                    0.0,
-                                                    0,
-                                                    0.0,
-                                                    'appShare',
-                                                    FFAppState().emptyJson,
-                                                    '0',
-                                                    '0',
-                                                    '0',
-                                                    '0',
-                                                    '0',
-                                                  );
-                                                  logFirebaseEvent(
-                                                      'Image_google_analytics_event');
-                                                  logFirebaseEvent(
-                                                    'Share',
-                                                    parameters: {
-                                                      'Screen Name': 'Profile',
-                                                      'Share To':
-                                                          'Refer a Friend',
-                                                    },
-                                                  );
-                                                } else {
-                                                  logFirebaseEvent(
-                                                      'Image_alert_dialog');
-                                                  await showDialog(
-                                                    context: context,
-                                                    builder: (dialogContext) {
-                                                      return Dialog(
-                                                        elevation: 0,
-                                                        insetPadding:
-                                                            EdgeInsets.zero,
-                                                        backgroundColor:
-                                                            Colors.transparent,
-                                                        alignment:
-                                                            AlignmentDirectional(
-                                                                    0.0, 0.0)
-                                                                .resolve(
-                                                                    Directionality.of(
-                                                                        context)),
-                                                        child: GestureDetector(
-                                                          onTap: () {
-                                                            FocusScope.of(
-                                                                    dialogContext)
-                                                                .unfocus();
-                                                            FocusManager
-                                                                .instance
-                                                                .primaryFocus
-                                                                ?.unfocus();
-                                                          },
-                                                          child:
-                                                              CustomAlertSignupDailogWidget(
-                                                            des: FFAppConstants
-                                                                .guestMsg,
-                                                            height: 230.0,
-                                                            title: ' ',
-                                                          ),
-                                                        ),
-                                                      );
-                                                    },
-                                                  );
-                                                }
-                                              } else {
-                                                logFirebaseEvent(
-                                                    'Image_update_app_state');
-                                                FFAppState().isPopUpShow =
-                                                    false;
-                                                safeSetState(() {});
-                                              }
+                                              logFirebaseEvent(
+                                                  'Image_navigate_to');
+
+                                              context.pushNamed(
+                                                  TrialPackcategoriesWidget
+                                                      .routeName);
                                             } else {
-                                              if (_model.trialType ==
+                                              if (_model.offersType ==
                                                   getJsonField(
                                                     dashboardScreenOneAPIResponse
                                                         .jsonBody,
@@ -5810,53 +5818,52 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget> {
                                                     'Image_navigate_to');
 
                                                 context.pushNamed(
-                                                    TrialPackcategoriesWidget
-                                                        .routeName);
-                                              } else {
-                                                if (_model.offersType ==
-                                                    getJsonField(
-                                                      dashboardScreenOneAPIResponse
-                                                          .jsonBody,
-                                                      r'''$.popup_banner.type''',
-                                                    ).toString()) {
-                                                  logFirebaseEvent(
-                                                      'Image_navigate_to');
-
-                                                  context.pushNamed(
-                                                    WebViewAppWidget.routeName,
-                                                    queryParameters: {
-                                                      'webURL': serializeParam(
-                                                        getJsonField(
-                                                          dashboardScreenOneAPIResponse
-                                                              .jsonBody,
-                                                          r'''$.popup_banner.offer_url''',
-                                                        ).toString(),
-                                                        ParamType.String,
-                                                      ),
-                                                      'title': serializeParam(
-                                                        getJsonField(
-                                                          dashboardScreenOneAPIResponse
-                                                              .jsonBody,
-                                                          r'''$.popup_banner.banner_name''',
-                                                        ).toString(),
-                                                        ParamType.String,
-                                                      ),
-                                                    }.withoutNulls,
-                                                  );
-                                                }
+                                                  WebViewAppWidget.routeName,
+                                                  queryParameters: {
+                                                    'webURL': serializeParam(
+                                                      getJsonField(
+                                                        dashboardScreenOneAPIResponse
+                                                            .jsonBody,
+                                                        r'''$.popup_banner.offer_url''',
+                                                      ).toString(),
+                                                      ParamType.String,
+                                                    ),
+                                                    'title': serializeParam(
+                                                      getJsonField(
+                                                        dashboardScreenOneAPIResponse
+                                                            .jsonBody,
+                                                        r'''$.popup_banner.banner_name''',
+                                                      ).toString(),
+                                                      ParamType.String,
+                                                    ),
+                                                  }.withoutNulls,
+                                                );
                                               }
                                             }
                                           }
-                                        },
-                                        child: ClipRRect(
-                                          borderRadius:
-                                              BorderRadius.circular(20.0),
-                                          child: Image.network(
-                                            getJsonField(
-                                              dashboardScreenOneAPIResponse
-                                                  .jsonBody,
-                                              r'''$.popup_banner.banner_image''',
-                                            ).toString(),
+                                        }
+                                      },
+                                      child: ClipRRect(
+                                        borderRadius:
+                                            BorderRadius.circular(20.0),
+                                        child: Image.network(
+                                          getJsonField(
+                                            dashboardScreenOneAPIResponse
+                                                .jsonBody,
+                                            r'''$.popup_banner.banner_image''',
+                                          ).toString(),
+                                          width:
+                                              MediaQuery.sizeOf(context).width *
+                                                  1.0,
+                                          height: MediaQuery.sizeOf(context)
+                                                  .height *
+                                              1.0,
+                                          fit: BoxFit.contain,
+                                          alignment: Alignment(0.0, 1.0),
+                                          errorBuilder:
+                                              (context, error, stackTrace) =>
+                                                  Image.asset(
+                                            'assets/images/error_image.png',
                                             width: MediaQuery.sizeOf(context)
                                                     .width *
                                                 1.0,
@@ -5864,75 +5871,63 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget> {
                                                     .height *
                                                 1.0,
                                             fit: BoxFit.contain,
-                                            errorBuilder:
-                                                (context, error, stackTrace) =>
-                                                    Image.asset(
-                                              'assets/images/error_image.png',
-                                              width: MediaQuery.sizeOf(context)
-                                                      .width *
-                                                  1.0,
-                                              height: MediaQuery.sizeOf(context)
-                                                      .height *
-                                                  1.0,
-                                              fit: BoxFit.contain,
-                                            ),
+                                            alignment: Alignment(0.0, 1.0),
                                           ),
                                         ),
                                       ),
                                     ),
                                   ),
-                                  Align(
-                                    alignment: AlignmentDirectional(1.0, -1.0),
-                                    child: Padding(
-                                      padding: EdgeInsetsDirectional.fromSTEB(
-                                          0.0, 5.0, 10.0, 0.0),
-                                      child: InkWell(
-                                        splashColor: Colors.transparent,
-                                        focusColor: Colors.transparent,
-                                        hoverColor: Colors.transparent,
-                                        highlightColor: Colors.transparent,
-                                        onTap: () async {
-                                          logFirebaseEvent(
-                                              'DASHBOARD_SCREEN_Container_n1unrex2_ON_T');
-                                          logFirebaseEvent(
-                                              'Container_update_app_state');
-                                          FFAppState().isPopUpShow = false;
-                                          safeSetState(() {});
-                                        },
-                                        child: Container(
-                                          decoration: BoxDecoration(
+                                ),
+                                Align(
+                                  alignment: AlignmentDirectional(1.0, -1.0),
+                                  child: Padding(
+                                    padding: EdgeInsetsDirectional.fromSTEB(
+                                        0.0, 5.0, 10.0, 0.0),
+                                    child: InkWell(
+                                      splashColor: Colors.transparent,
+                                      focusColor: Colors.transparent,
+                                      hoverColor: Colors.transparent,
+                                      highlightColor: Colors.transparent,
+                                      onTap: () async {
+                                        logFirebaseEvent(
+                                            'DASHBOARD_SCREEN_Container_n1unrex2_ON_T');
+                                        logFirebaseEvent(
+                                            'Container_update_app_state');
+                                        FFAppState().isPopUpShow = false;
+                                        safeSetState(() {});
+                                      },
+                                      child: Container(
+                                        decoration: BoxDecoration(
+                                          color: FlutterFlowTheme.of(context)
+                                              .primaryBackground,
+                                          borderRadius:
+                                              BorderRadius.circular(24.0),
+                                        ),
+                                        child: InkWell(
+                                          splashColor: Colors.transparent,
+                                          focusColor: Colors.transparent,
+                                          hoverColor: Colors.transparent,
+                                          highlightColor: Colors.transparent,
+                                          onTap: () async {
+                                            logFirebaseEvent(
+                                                'DASHBOARD_SCREEN_Icon_9q6j3npy_ON_TAP');
+                                            logFirebaseEvent(
+                                                'Icon_update_app_state');
+                                            FFAppState().isPopUpShow = false;
+                                            safeSetState(() {});
+                                          },
+                                          child: Icon(
+                                            Icons.close,
                                             color: FlutterFlowTheme.of(context)
-                                                .primaryBackground,
-                                            borderRadius:
-                                                BorderRadius.circular(24.0),
-                                          ),
-                                          child: InkWell(
-                                            splashColor: Colors.transparent,
-                                            focusColor: Colors.transparent,
-                                            hoverColor: Colors.transparent,
-                                            highlightColor: Colors.transparent,
-                                            onTap: () async {
-                                              logFirebaseEvent(
-                                                  'DASHBOARD_SCREEN_Icon_9q6j3npy_ON_TAP');
-                                              logFirebaseEvent(
-                                                  'Icon_update_app_state');
-                                              FFAppState().isPopUpShow = false;
-                                              safeSetState(() {});
-                                            },
-                                            child: Icon(
-                                              Icons.close,
-                                              color:
-                                                  FlutterFlowTheme.of(context)
-                                                      .primaryText,
-                                              size: 24.0,
-                                            ),
+                                                .primaryText,
+                                            size: 24.0,
                                           ),
                                         ),
                                       ),
                                     ),
                                   ),
-                                ],
-                              ),
+                                ),
+                              ],
                             ),
                           ),
                         ),
