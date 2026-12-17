@@ -270,6 +270,7 @@ final parametersBuilderMap =
   'OrderSuccessFailScreen': (data) async => ParameterData(
         allParams: {
           'groupID': getParameter<String>(data, 'groupID'),
+          'isLuckyDrawEnable': getParameter<bool>(data, 'isLuckyDrawEnable'),
         },
       ),
   'orderCancelScreen': ParameterData.none(),
@@ -281,6 +282,7 @@ final parametersBuilderMap =
           'mrp': getParameter<double>(data, 'mrp'),
           'orderType': getParameter<String>(data, 'orderType'),
           'groupID': getParameter<String>(data, 'groupID'),
+          'isLuckyDrawEnable': getParameter<bool>(data, 'isLuckyDrawEnable'),
         },
       ),
   'product_details_screen': (data) async => ParameterData(
@@ -431,7 +433,7 @@ final parametersBuilderMap =
           'utmPlacement': getParameter<String>(data, 'utmPlacement'),
         },
       ),
-  'dailyCartScreenCopy': ParameterData.none(),
+  'luckyDrawEntryScreen': ParameterData.none(),
 };
 
 Map<String, dynamic> getInitialParameterData(Map<String, dynamic> data) {

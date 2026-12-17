@@ -739,6 +739,500 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                               ),
                                                             ),
                                                           ),
+                                                          Container(
+                                                            decoration:
+                                                                BoxDecoration(),
+                                                            child: Column(
+                                                              mainAxisSize:
+                                                                  MainAxisSize
+                                                                      .max,
+                                                              children: [
+                                                                if ((getJsonField(
+                                                                          dailyCartScreenShowspcatcartResponse
+                                                                              .jsonBody,
+                                                                          r'''$.data.lucky_max_cart_threshold''',
+                                                                        ) !=
+                                                                        null) &&
+                                                                    (functions.getDoubleValue(
+                                                                            getJsonField(
+                                                                          dailyCartScreenShowspcatcartResponse
+                                                                              .jsonBody,
+                                                                          r'''$.data.total_price''',
+                                                                        ).toString()) >=
+                                                                        functions.getDoubleValue(getJsonField(
+                                                                          dailyCartScreenShowspcatcartResponse
+                                                                              .jsonBody,
+                                                                          r'''$.data.lucky_max_cart_threshold''',
+                                                                        ).toString())))
+                                                                  Padding(
+                                                                    padding: EdgeInsetsDirectional
+                                                                        .fromSTEB(
+                                                                            10.0,
+                                                                            10.0,
+                                                                            10.0,
+                                                                            10.0),
+                                                                    child:
+                                                                        Container(
+                                                                      width: MediaQuery.sizeOf(context)
+                                                                              .width *
+                                                                          1.0,
+                                                                      decoration:
+                                                                          BoxDecoration(
+                                                                        gradient:
+                                                                            LinearGradient(
+                                                                          colors: [
+                                                                            Color(0xFFF2FBE7),
+                                                                            Color(0xFFE0F2C7)
+                                                                          ],
+                                                                          stops: [
+                                                                            0.0,
+                                                                            1.0
+                                                                          ],
+                                                                          begin: AlignmentDirectional(
+                                                                              0.0,
+                                                                              -1.0),
+                                                                          end: AlignmentDirectional(
+                                                                              0,
+                                                                              1.0),
+                                                                        ),
+                                                                        borderRadius:
+                                                                            BorderRadius.circular(20.0),
+                                                                        border:
+                                                                            Border.all(
+                                                                          color:
+                                                                              Color(0xFFD5EBB8),
+                                                                        ),
+                                                                      ),
+                                                                      child:
+                                                                          Padding(
+                                                                        padding:
+                                                                            EdgeInsets.all(10.0),
+                                                                        child:
+                                                                            Row(
+                                                                          mainAxisSize:
+                                                                              MainAxisSize.max,
+                                                                          children: [
+                                                                            ClipRRect(
+                                                                              borderRadius: BorderRadius.circular(8.0),
+                                                                              child: Image.asset(
+                                                                                'assets/images/Gemini_Generated_Image.png',
+                                                                                width: 70.0,
+                                                                                height: 70.0,
+                                                                                fit: BoxFit.cover,
+                                                                              ),
+                                                                            ),
+                                                                            Container(
+                                                                              width: valueOrDefault<double>(
+                                                                                double.parse(MediaQuery.sizeOf(context).width.toString()) - 120,
+                                                                                270.0,
+                                                                              ),
+                                                                              decoration: BoxDecoration(),
+                                                                              child: Padding(
+                                                                                padding: EdgeInsetsDirectional.fromSTEB(10.0, 0.0, 0.0, 0.0),
+                                                                                child: Column(
+                                                                                  mainAxisSize: MainAxisSize.max,
+                                                                                  children: [
+                                                                                    Align(
+                                                                                      alignment: AlignmentDirectional(-1.0, 0.0),
+                                                                                      child: Text(
+                                                                                        getJsonField(
+                                                                                          dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                          r'''$.data.header_lucky_message''',
+                                                                                        ).toString(),
+                                                                                        textAlign: TextAlign.start,
+                                                                                        maxLines: 2,
+                                                                                        style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                              font: GoogleFonts.montserrat(
+                                                                                                fontWeight: FontWeight.w600,
+                                                                                                fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                              ),
+                                                                                              color: FFAppConstants.blackColor0A0A0A,
+                                                                                              fontSize: 15.0,
+                                                                                              letterSpacing: 0.0,
+                                                                                              fontWeight: FontWeight.w600,
+                                                                                              fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                            ),
+                                                                                      ),
+                                                                                    ),
+                                                                                    Align(
+                                                                                      alignment: AlignmentDirectional(-1.0, 0.0),
+                                                                                      child: Padding(
+                                                                                        padding: EdgeInsetsDirectional.fromSTEB(0.0, 9.0, 0.0, 0.0),
+                                                                                        child: Text(
+                                                                                          getJsonField(
+                                                                                            dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                            r'''$.data.lucky_offer_message''',
+                                                                                          ).toString(),
+                                                                                          textAlign: TextAlign.start,
+                                                                                          maxLines: 4,
+                                                                                          style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                                font: GoogleFonts.montserrat(
+                                                                                                  fontWeight: FontWeight.w500,
+                                                                                                  fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                                ),
+                                                                                                color: Color(0xFF2A2924),
+                                                                                                fontSize: 15.0,
+                                                                                                letterSpacing: 0.0,
+                                                                                                fontWeight: FontWeight.w500,
+                                                                                                fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                              ),
+                                                                                        ),
+                                                                                      ),
+                                                                                    ),
+                                                                                    Align(
+                                                                                      alignment: AlignmentDirectional(-1.0, 0.0),
+                                                                                      child: Padding(
+                                                                                        padding: EdgeInsetsDirectional.fromSTEB(0.0, 9.0, 0.0, 0.0),
+                                                                                        child: Text(
+                                                                                          '${FFAppConstants.currancyAED}${getJsonField(
+                                                                                            dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                            r'''$.data.lucky_price_amt''',
+                                                                                          ).toString()}',
+                                                                                          textAlign: TextAlign.start,
+                                                                                          maxLines: 2,
+                                                                                          style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                                font: GoogleFonts.montserrat(
+                                                                                                  fontWeight: FontWeight.w600,
+                                                                                                  fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                                ),
+                                                                                                color: FFAppConstants.blackColor0A0A0A,
+                                                                                                fontSize: 20.0,
+                                                                                                letterSpacing: 0.0,
+                                                                                                fontWeight: FontWeight.w600,
+                                                                                                fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                              ),
+                                                                                        ),
+                                                                                      ),
+                                                                                    ),
+                                                                                  ],
+                                                                                ),
+                                                                              ),
+                                                                            ),
+                                                                          ],
+                                                                        ),
+                                                                      ),
+                                                                    ),
+                                                                  ),
+                                                                if ((getJsonField(
+                                                                          dailyCartScreenShowspcatcartResponse
+                                                                              .jsonBody,
+                                                                          r'''$.data.lucky_max_cart_threshold''',
+                                                                        ) !=
+                                                                        null) &&
+                                                                    (functions.getDoubleValue(
+                                                                            getJsonField(
+                                                                          dailyCartScreenShowspcatcartResponse
+                                                                              .jsonBody,
+                                                                          r'''$.data.total_price''',
+                                                                        ).toString()) <
+                                                                        functions.getDoubleValue(getJsonField(
+                                                                          dailyCartScreenShowspcatcartResponse
+                                                                              .jsonBody,
+                                                                          r'''$.data.lucky_max_cart_threshold''',
+                                                                        ).toString())))
+                                                                  Padding(
+                                                                    padding: EdgeInsetsDirectional
+                                                                        .fromSTEB(
+                                                                            10.0,
+                                                                            10.0,
+                                                                            10.0,
+                                                                            10.0),
+                                                                    child:
+                                                                        Container(
+                                                                      width: MediaQuery.sizeOf(context)
+                                                                              .width *
+                                                                          1.0,
+                                                                      decoration:
+                                                                          BoxDecoration(
+                                                                        gradient:
+                                                                            LinearGradient(
+                                                                          colors: [
+                                                                            Color(0xFFFCF5D0),
+                                                                            Color(0xFFF5E59E)
+                                                                          ],
+                                                                          stops: [
+                                                                            0.0,
+                                                                            1.0
+                                                                          ],
+                                                                          begin: AlignmentDirectional(
+                                                                              0.0,
+                                                                              -1.0),
+                                                                          end: AlignmentDirectional(
+                                                                              0,
+                                                                              1.0),
+                                                                        ),
+                                                                        borderRadius:
+                                                                            BorderRadius.circular(20.0),
+                                                                        border:
+                                                                            Border.all(
+                                                                          color:
+                                                                              Color(0xFFEFE0A3),
+                                                                        ),
+                                                                      ),
+                                                                      child:
+                                                                          Padding(
+                                                                        padding:
+                                                                            EdgeInsets.all(10.0),
+                                                                        child:
+                                                                            Row(
+                                                                          mainAxisSize:
+                                                                              MainAxisSize.max,
+                                                                          children: [
+                                                                            ClipRRect(
+                                                                              borderRadius: BorderRadius.circular(8.0),
+                                                                              child: Image.asset(
+                                                                                'assets/images/watermarked_img_6820769310515006412.webp',
+                                                                                width: 70.0,
+                                                                                height: 70.0,
+                                                                                fit: BoxFit.cover,
+                                                                              ),
+                                                                            ),
+                                                                            Container(
+                                                                              width: valueOrDefault<double>(
+                                                                                double.parse(MediaQuery.sizeOf(context).width.toString()) - 120,
+                                                                                270.0,
+                                                                              ),
+                                                                              decoration: BoxDecoration(),
+                                                                              child: Padding(
+                                                                                padding: EdgeInsetsDirectional.fromSTEB(10.0, 0.0, 0.0, 0.0),
+                                                                                child: Column(
+                                                                                  mainAxisSize: MainAxisSize.max,
+                                                                                  children: [
+                                                                                    Align(
+                                                                                      alignment: AlignmentDirectional(-1.0, 0.0),
+                                                                                      child: Text(
+                                                                                        getJsonField(
+                                                                                          dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                          r'''$.data.header_lucky_message''',
+                                                                                        ).toString(),
+                                                                                        textAlign: TextAlign.start,
+                                                                                        maxLines: 2,
+                                                                                        style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                              font: GoogleFonts.montserrat(
+                                                                                                fontWeight: FontWeight.w600,
+                                                                                                fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                              ),
+                                                                                              color: FFAppConstants.blackColor0A0A0A,
+                                                                                              fontSize: 15.0,
+                                                                                              letterSpacing: 0.0,
+                                                                                              fontWeight: FontWeight.w600,
+                                                                                              fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                            ),
+                                                                                      ),
+                                                                                    ),
+                                                                                    Align(
+                                                                                      alignment: AlignmentDirectional(-1.0, 0.0),
+                                                                                      child: Padding(
+                                                                                        padding: EdgeInsetsDirectional.fromSTEB(0.0, 9.0, 0.0, 0.0),
+                                                                                        child: Text(
+                                                                                          getJsonField(
+                                                                                            dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                            r'''$.data.lucky_offer_message''',
+                                                                                          ).toString(),
+                                                                                          textAlign: TextAlign.start,
+                                                                                          maxLines: 4,
+                                                                                          style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                                font: GoogleFonts.montserrat(
+                                                                                                  fontWeight: FontWeight.w500,
+                                                                                                  fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                                ),
+                                                                                                color: Color(0xFF2A2924),
+                                                                                                fontSize: 15.0,
+                                                                                                letterSpacing: 0.0,
+                                                                                                fontWeight: FontWeight.w500,
+                                                                                                fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                              ),
+                                                                                        ),
+                                                                                      ),
+                                                                                    ),
+                                                                                    Align(
+                                                                                      alignment: AlignmentDirectional(-1.0, 0.0),
+                                                                                      child: Padding(
+                                                                                        padding: EdgeInsetsDirectional.fromSTEB(0.0, 9.0, 0.0, 0.0),
+                                                                                        child: Text(
+                                                                                          '${FFAppConstants.currancyAED}${getJsonField(
+                                                                                            dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                            r'''$.data.lucky_price_amt''',
+                                                                                          ).toString()}',
+                                                                                          textAlign: TextAlign.start,
+                                                                                          maxLines: 2,
+                                                                                          style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                                font: GoogleFonts.montserrat(
+                                                                                                  fontWeight: FontWeight.w600,
+                                                                                                  fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                                ),
+                                                                                                color: FFAppConstants.blackColor0A0A0A,
+                                                                                                fontSize: 20.0,
+                                                                                                letterSpacing: 0.0,
+                                                                                                fontWeight: FontWeight.w600,
+                                                                                                fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                              ),
+                                                                                        ),
+                                                                                      ),
+                                                                                    ),
+                                                                                  ],
+                                                                                ),
+                                                                              ),
+                                                                            ),
+                                                                          ],
+                                                                        ),
+                                                                      ),
+                                                                    ),
+                                                                  ),
+                                                                if ((getJsonField(
+                                                                          dailyCartScreenShowspcatcartResponse
+                                                                              .jsonBody,
+                                                                          r'''$.data.lucky_max_cart_threshold''',
+                                                                        ) !=
+                                                                        null) &&
+                                                                    (functions.getDoubleValue(
+                                                                            getJsonField(
+                                                                          dailyCartScreenShowspcatcartResponse
+                                                                              .jsonBody,
+                                                                          r'''$.data.total_price''',
+                                                                        ).toString()) <
+                                                                        functions.getDoubleValue(getJsonField(
+                                                                          dailyCartScreenShowspcatcartResponse
+                                                                              .jsonBody,
+                                                                          r'''$.data.lucky_max_cart_threshold''',
+                                                                        ).toString())))
+                                                                  Padding(
+                                                                    padding: EdgeInsetsDirectional
+                                                                        .fromSTEB(
+                                                                            10.0,
+                                                                            0.0,
+                                                                            10.0,
+                                                                            15.0),
+                                                                    child:
+                                                                        Container(
+                                                                      width: MediaQuery.sizeOf(context)
+                                                                              .width *
+                                                                          1.0,
+                                                                      decoration:
+                                                                          BoxDecoration(
+                                                                        color: Color(
+                                                                            0xFFF8F1CD),
+                                                                        borderRadius:
+                                                                            BorderRadius.circular(15.0),
+                                                                        border:
+                                                                            Border.all(
+                                                                          color:
+                                                                              Color(0xFFEFE0A3),
+                                                                        ),
+                                                                      ),
+                                                                      child:
+                                                                          Column(
+                                                                        mainAxisSize:
+                                                                            MainAxisSize.max,
+                                                                        mainAxisAlignment:
+                                                                            (FFMainAxisAlignment.center).flutterValue,
+                                                                        children: [
+                                                                          Padding(
+                                                                            padding: EdgeInsetsDirectional.fromSTEB(
+                                                                                10.0,
+                                                                                7.0,
+                                                                                10.0,
+                                                                                5.0),
+                                                                            child:
+                                                                                LinearPercentIndicator(
+                                                                              percent: functions.getCartOfferProgress(
+                                                                                  double.tryParse(getJsonField(
+                                                                                        dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                        r'''$.data.total_price''',
+                                                                                      ).toString()) ??
+                                                                                      0.0,
+                                                                                  FFAppState().emptyJson,
+                                                                                  true,
+                                                                                  functions.getDoubleValue(getJsonField(
+                                                                                    dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                    r'''$.data.lucky_max_cart_threshold''',
+                                                                                  ).toString())),
+                                                                              lineHeight: 12.0,
+                                                                              animation: true,
+                                                                              animateFromLastPercent: true,
+                                                                              progressColor: Color(0xFFF5A600),
+                                                                              backgroundColor: Color(0xFFE2E2E2),
+                                                                              barRadius: Radius.circular(6.0),
+                                                                              padding: EdgeInsets.zero,
+                                                                            ),
+                                                                          ),
+                                                                          Padding(
+                                                                            padding: EdgeInsetsDirectional.fromSTEB(
+                                                                                0.0,
+                                                                                0.0,
+                                                                                0.0,
+                                                                                5.0),
+                                                                            child:
+                                                                                Row(
+                                                                              mainAxisSize: MainAxisSize.max,
+                                                                              mainAxisAlignment: (FFMainAxisAlignment.spaceBetween).flutterValue,
+                                                                              children: [
+                                                                                Padding(
+                                                                                  padding: EdgeInsetsDirectional.fromSTEB(15.0, 0.0, 0.0, 0.0),
+                                                                                  child: InkWell(
+                                                                                    splashColor: Colors.transparent,
+                                                                                    focusColor: Colors.transparent,
+                                                                                    hoverColor: Colors.transparent,
+                                                                                    highlightColor: Colors.transparent,
+                                                                                    onTap: () async {
+                                                                                      logFirebaseEvent('DAILY_CART_SCREEN_Text_2ym5lcc5_ON_TAP');
+                                                                                      logFirebaseEvent('Text_navigate_to');
+
+                                                                                      context.pushNamed(CategoriesScreenWidget.routeName);
+                                                                                    },
+                                                                                    child: Text(
+                                                                                      'Add more products',
+                                                                                      textAlign: TextAlign.start,
+                                                                                      style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                            font: GoogleFonts.montserrat(
+                                                                                              fontWeight: FontWeight.w600,
+                                                                                              fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                            ),
+                                                                                            color: FFAppConstants.indigoColor,
+                                                                                            fontSize: 12.0,
+                                                                                            letterSpacing: 0.0,
+                                                                                            fontWeight: FontWeight.w600,
+                                                                                            fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                            decoration: TextDecoration.underline,
+                                                                                          ),
+                                                                                    ),
+                                                                                  ),
+                                                                                ),
+                                                                                Align(
+                                                                                  alignment: AlignmentDirectional(1.0, 0.0),
+                                                                                  child: Padding(
+                                                                                    padding: EdgeInsetsDirectional.fromSTEB(0.0, 5.0, 15.0, 7.0),
+                                                                                    child: Text(
+                                                                                      '${FFAppConstants.currancyAED}${getJsonField(
+                                                                                        dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                        r'''$.data.lucky_max_cart_threshold''',
+                                                                                      ).toString()}',
+                                                                                      textAlign: TextAlign.start,
+                                                                                      maxLines: 2,
+                                                                                      style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                            font: GoogleFonts.montserrat(
+                                                                                              fontWeight: FontWeight.w600,
+                                                                                              fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                            ),
+                                                                                            color: FFAppConstants.blackColor0A0A0A,
+                                                                                            fontSize: 10.0,
+                                                                                            letterSpacing: 0.0,
+                                                                                            fontWeight: FontWeight.w600,
+                                                                                            fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                          ),
+                                                                                    ),
+                                                                                  ),
+                                                                                ),
+                                                                              ],
+                                                                            ),
+                                                                          ),
+                                                                        ],
+                                                                      ),
+                                                                    ),
+                                                                  ),
+                                                              ],
+                                                            ),
+                                                          ),
                                                           Column(
                                                             mainAxisSize:
                                                                 MainAxisSize
@@ -4956,7 +5450,9 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                           getJsonField(
                                                                                             dailyCartScreenShowspcatcartResponse.jsonBody,
                                                                                             r'''$.data.offer_product.cart_unlock_offers''',
-                                                                                          )),
+                                                                                          ),
+                                                                                          false,
+                                                                                          0.0),
                                                                                       width: 320.0,
                                                                                       lineHeight: 8.0,
                                                                                       animation: true,
@@ -19650,6 +20146,14 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                                                       ).toString(),
                                                                                                                       ParamType.String,
                                                                                                                     ),
+                                                                                                                    'isLuckyDrawEnable': serializeParam(
+                                                                                                                      getJsonField(
+                                                                                                                            dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                                                            r'''$.data.lucky_max_cart_threshold''',
+                                                                                                                          ) !=
+                                                                                                                          null,
+                                                                                                                      ParamType.bool,
+                                                                                                                    ),
                                                                                                                   }.withoutNulls,
                                                                                                                 );
 
@@ -24523,6 +25027,14 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                                                     ).toString(),
                                                                                                                     ParamType.String,
                                                                                                                   ),
+                                                                                                                  'isLuckyDrawEnable': serializeParam(
+                                                                                                                    getJsonField(
+                                                                                                                          dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                                                          r'''$.data.lucky_max_cart_threshold''',
+                                                                                                                        ) !=
+                                                                                                                        null,
+                                                                                                                    ParamType.bool,
+                                                                                                                  ),
                                                                                                                 }.withoutNulls,
                                                                                                               );
 
@@ -28877,6 +29389,14 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                                                       r'''$.data.group_id''',
                                                                                                                     ).toString(),
                                                                                                                     ParamType.String,
+                                                                                                                  ),
+                                                                                                                  'isLuckyDrawEnable': serializeParam(
+                                                                                                                    getJsonField(
+                                                                                                                          dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                                                          r'''$.data.lucky_max_cart_threshold''',
+                                                                                                                        ) !=
+                                                                                                                        null,
+                                                                                                                    ParamType.bool,
                                                                                                                   ),
                                                                                                                 }.withoutNulls,
                                                                                                               );
@@ -33952,6 +34472,14 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                                                     ).toString(),
                                                                                                                     ParamType.String,
                                                                                                                   ),
+                                                                                                                  'isLuckyDrawEnable': serializeParam(
+                                                                                                                    getJsonField(
+                                                                                                                          dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                                                          r'''$.data.lucky_max_cart_threshold''',
+                                                                                                                        ) !=
+                                                                                                                        null,
+                                                                                                                    ParamType.bool,
+                                                                                                                  ),
                                                                                                                 }.withoutNulls,
                                                                                                               );
 
@@ -38824,6 +39352,14 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                                                     r'''$.data.group_id''',
                                                                                                                   ).toString(),
                                                                                                                   ParamType.String,
+                                                                                                                ),
+                                                                                                                'isLuckyDrawEnable': serializeParam(
+                                                                                                                  getJsonField(
+                                                                                                                        dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                                                        r'''$.data.lucky_max_cart_threshold''',
+                                                                                                                      ) !=
+                                                                                                                      null,
+                                                                                                                  ParamType.bool,
                                                                                                                 ),
                                                                                                               }.withoutNulls,
                                                                                                             );
@@ -44601,6 +45137,14 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                                               ).toString(),
                                                                                                               ParamType.String,
                                                                                                             ),
+                                                                                                            'isLuckyDrawEnable': serializeParam(
+                                                                                                              getJsonField(
+                                                                                                                    dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                                                    r'''$.data.lucky_max_cart_threshold''',
+                                                                                                                  ) !=
+                                                                                                                  null,
+                                                                                                              ParamType.bool,
+                                                                                                            ),
                                                                                                           }.withoutNulls,
                                                                                                         );
 
@@ -49451,6 +49995,14 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                                                   r'''$.data.group_id''',
                                                                                                                 ).toString(),
                                                                                                                 ParamType.String,
+                                                                                                              ),
+                                                                                                              'isLuckyDrawEnable': serializeParam(
+                                                                                                                getJsonField(
+                                                                                                                      dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                                                      r'''$.data.lucky_max_cart_threshold''',
+                                                                                                                    ) !=
+                                                                                                                    null,
+                                                                                                                ParamType.bool,
                                                                                                               ),
                                                                                                             }.withoutNulls,
                                                                                                           );
@@ -54362,6 +54914,14 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                                             ).toString(),
                                                                                                             ParamType.String,
                                                                                                           ),
+                                                                                                          'isLuckyDrawEnable': serializeParam(
+                                                                                                            getJsonField(
+                                                                                                                  dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                                                  r'''$.data.lucky_max_cart_threshold''',
+                                                                                                                ) !=
+                                                                                                                null,
+                                                                                                            ParamType.bool,
+                                                                                                          ),
                                                                                                         }.withoutNulls,
                                                                                                       );
 
@@ -59218,6 +59778,14 @@ class _DailyCartScreenWidgetState extends State<DailyCartScreenWidget>
                                                                                                                 r'''$.data.group_id''',
                                                                                                               ).toString(),
                                                                                                               ParamType.String,
+                                                                                                            ),
+                                                                                                            'isLuckyDrawEnable': serializeParam(
+                                                                                                              getJsonField(
+                                                                                                                    dailyCartScreenShowspcatcartResponse.jsonBody,
+                                                                                                                    r'''$.data.lucky_max_cart_threshold''',
+                                                                                                                  ) !=
+                                                                                                                  null,
+                                                                                                              ParamType.bool,
                                                                                                             ),
                                                                                                           }.withoutNulls,
                                                                                                         );

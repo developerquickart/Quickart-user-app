@@ -156,6 +156,8 @@ class QuickartGroup {
   static GuestverifyotpNameCall guestverifyotpNameCall =
       GuestverifyotpNameCall();
   static GustResentOTPCall gustResentOTPCall = GustResentOTPCall();
+  static GenerateluckyidCall generateluckyidCall = GenerateluckyidCall();
+  static ListluckyidsCall listluckyidsCall = ListluckyidsCall();
 }
 
 class LoginCall {
@@ -5740,6 +5742,98 @@ class GustResentOTPCall {
         response,
         r'''$.code''',
       ));
+}
+
+class GenerateluckyidCall {
+  Future<ApiCallResponse> call({
+    String? userID = '',
+    String? groupID = '',
+  }) async {
+    final baseUrl = QuickartGroup.getBaseUrl();
+
+    final ffApiRequestBody = '''
+{
+  "user_id": ${userID == null ? 'null' : '"${escapeStringForJson(userID)}"'},
+  "group_id": ${groupID == null ? 'null' : '"${escapeStringForJson(groupID)}"'}
+}''';
+    return ApiManager.instance.makeApiCall(
+      callName: 'generateluckyid',
+      apiUrl: '${baseUrl}api/generate_lucky_id',
+      callType: ApiCallType.POST,
+      headers: {},
+      params: {},
+      body: ffApiRequestBody,
+      bodyType: BodyType.JSON,
+      returnBody: true,
+      encodeBodyUtf8: false,
+      decodeUtf8: false,
+      cache: false,
+      isStreamingApi: false,
+      alwaysAllowBody: false,
+    );
+  }
+
+  String? status(dynamic response) => castToType<String>(getJsonField(
+        response,
+        r'''$.status''',
+      ));
+  String? message(dynamic response) => castToType<String>(getJsonField(
+        response,
+        r'''$.message''',
+      ));
+  dynamic data(dynamic response) => getJsonField(
+        response,
+        r'''$.data''',
+      );
+  String? luckyID(dynamic response) => castToType<String>(getJsonField(
+        response,
+        r'''$.data.lucky_id''',
+      ));
+  String? luckyMessage(dynamic response) => castToType<String>(getJsonField(
+        response,
+        r'''$.data.lucky_confirmation_message''',
+      ));
+}
+
+class ListluckyidsCall {
+  Future<ApiCallResponse> call({
+    String? userID = '',
+  }) async {
+    final baseUrl = QuickartGroup.getBaseUrl();
+
+    final ffApiRequestBody = '''
+{
+  "user_id": ${userID == null ? 'null' : '"${escapeStringForJson(userID)}"'}
+}''';
+    return ApiManager.instance.makeApiCall(
+      callName: 'listluckyids',
+      apiUrl: '${baseUrl}api/list_lucky_ids',
+      callType: ApiCallType.POST,
+      headers: {},
+      params: {},
+      body: ffApiRequestBody,
+      bodyType: BodyType.JSON,
+      returnBody: true,
+      encodeBodyUtf8: false,
+      decodeUtf8: false,
+      cache: false,
+      isStreamingApi: false,
+      alwaysAllowBody: false,
+    );
+  }
+
+  String? status(dynamic response) => castToType<String>(getJsonField(
+        response,
+        r'''$.status''',
+      ));
+  String? message(dynamic response) => castToType<String>(getJsonField(
+        response,
+        r'''$.message''',
+      ));
+  dynamic data(dynamic response) => getJsonField(
+        response,
+        r'''$.data''',
+      );
 }
 
 /// End Quickart Group Code

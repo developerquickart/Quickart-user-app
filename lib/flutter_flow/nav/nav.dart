@@ -567,6 +567,10 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
               'groupID',
               ParamType.String,
             ),
+            isLuckyDrawEnable: params.getParam(
+              'isLuckyDrawEnable',
+              ParamType.bool,
+            ),
           ),
         ),
         FFRoute(
@@ -602,6 +606,10 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
             groupID: params.getParam(
               'groupID',
               ParamType.String,
+            ),
+            isLuckyDrawEnable: params.getParam(
+              'isLuckyDrawEnable',
+              ParamType.bool,
             ),
           ),
         ),
@@ -1057,9 +1065,9 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           ),
         ),
         FFRoute(
-          name: DailyCartScreenCopyWidget.routeName,
-          path: DailyCartScreenCopyWidget.routePath,
-          builder: (context, params) => DailyCartScreenCopyWidget(),
+          name: LuckyDrawEntryScreenWidget.routeName,
+          path: LuckyDrawEntryScreenWidget.routePath,
+          builder: (context, params) => LuckyDrawEntryScreenWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );

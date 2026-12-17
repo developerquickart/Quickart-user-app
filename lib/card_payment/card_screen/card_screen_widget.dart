@@ -230,6 +230,10 @@ class _CardScreenWidgetState extends State<CardScreenWidget> {
                                   '0',
                                   ParamType.String,
                                 ),
+                                'isLuckyDrawEnable': serializeParam(
+                                  false,
+                                  ParamType.bool,
+                                ),
                               }.withoutNulls,
                             );
 

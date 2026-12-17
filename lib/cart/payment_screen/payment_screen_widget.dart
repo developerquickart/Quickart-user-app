@@ -21,6 +21,7 @@ class PaymentScreenWidget extends StatefulWidget {
     required this.mrp,
     required this.orderType,
     required this.groupID,
+    required this.isLuckyDrawEnable,
   });
 
   final String? redirectURl;
@@ -28,6 +29,7 @@ class PaymentScreenWidget extends StatefulWidget {
   final double? mrp;
   final String? orderType;
   final String? groupID;
+  final bool? isLuckyDrawEnable;
 
   static String routeName = 'PaymentScreen';
   static String routePath = '/paymentScreen';
@@ -369,6 +371,10 @@ class _PaymentScreenWidgetState extends State<PaymentScreenWidget> {
                                     'groupID': serializeParam(
                                       FFAppState().groupID,
                                       ParamType.String,
+                                    ),
+                                    'isLuckyDrawEnable': serializeParam(
+                                      widget.isLuckyDrawEnable,
+                                      ParamType.bool,
                                     ),
                                   }.withoutNulls,
                                 );

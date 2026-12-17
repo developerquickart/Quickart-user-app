@@ -2056,23 +2056,67 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget> {
                                                 padding: EdgeInsetsDirectional
                                                     .fromSTEB(
                                                         0.0, 5.0, 0.0, 0.0),
-                                                child: Text(
-                                                  functions.getArrayCount(
-                                                              getJsonField(
-                                                            dashboardScreenOneAPIResponse
-                                                                .jsonBody,
-                                                            r'''$.activesub_ordlist''',
-                                                          )) ==
-                                                          '1'
-                                                      ? 'YOUR ACTIVE SUBSCRIPTION'
-                                                      : 'YOUR ACTIVE SUBSCRIPTION\'S',
-                                                  maxLines: 2,
-                                                  style: FlutterFlowTheme.of(
-                                                          context)
-                                                      .bodyMedium
-                                                      .override(
-                                                        font: GoogleFonts
-                                                            .montserrat(
+                                                child: InkWell(
+                                                  splashColor:
+                                                      Colors.transparent,
+                                                  focusColor:
+                                                      Colors.transparent,
+                                                  hoverColor:
+                                                      Colors.transparent,
+                                                  highlightColor:
+                                                      Colors.transparent,
+                                                  onTap: () async {
+                                                    logFirebaseEvent(
+                                                        'DASHBOARD_SCREEN_Text_p8lvroor_ON_TAP');
+                                                    logFirebaseEvent(
+                                                        'Text_navigate_to');
+
+                                                    context.pushNamed(
+                                                      OrderSuccessFailScreenWidget
+                                                          .routeName,
+                                                      queryParameters: {
+                                                        'groupID':
+                                                            serializeParam(
+                                                          'AZVWRF802f',
+                                                          ParamType.String,
+                                                        ),
+                                                        'isLuckyDrawEnable':
+                                                            serializeParam(
+                                                          true,
+                                                          ParamType.bool,
+                                                        ),
+                                                      }.withoutNulls,
+                                                    );
+                                                  },
+                                                  child: Text(
+                                                    functions.getArrayCount(
+                                                                getJsonField(
+                                                              dashboardScreenOneAPIResponse
+                                                                  .jsonBody,
+                                                              r'''$.activesub_ordlist''',
+                                                            )) ==
+                                                            '1'
+                                                        ? 'YOUR ACTIVE SUBSCRIPTION'
+                                                        : 'YOUR ACTIVE SUBSCRIPTION\'S',
+                                                    maxLines: 2,
+                                                    style: FlutterFlowTheme.of(
+                                                            context)
+                                                        .bodyMedium
+                                                        .override(
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FontWeight.bold,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
+                                                          color: FFAppConstants
+                                                              .blackColor0A0A0A,
+                                                          fontSize: 17.0,
+                                                          letterSpacing: 0.0,
                                                           fontWeight:
                                                               FontWeight.bold,
                                                           fontStyle:
@@ -2081,18 +2125,7 @@ class _DashboardScreenWidgetState extends State<DashboardScreenWidget> {
                                                                   .bodyMedium
                                                                   .fontStyle,
                                                         ),
-                                                        color: FFAppConstants
-                                                            .blackColor0A0A0A,
-                                                        fontSize: 17.0,
-                                                        letterSpacing: 0.0,
-                                                        fontWeight:
-                                                            FontWeight.bold,
-                                                        fontStyle:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .bodyMedium
-                                                                .fontStyle,
-                                                      ),
+                                                  ),
                                                 ),
                                               ),
                                             ),

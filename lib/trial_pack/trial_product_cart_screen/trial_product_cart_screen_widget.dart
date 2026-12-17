@@ -4281,6 +4281,10 @@ class _TrialProductCartScreenWidgetState
                                                                                 ).toString(),
                                                                                 ParamType.String,
                                                                               ),
+                                                                              'isLuckyDrawEnable': serializeParam(
+                                                                                false,
+                                                                                ParamType.bool,
+                                                                              ),
                                                                             }.withoutNulls,
                                                                           );
 
@@ -5530,6 +5534,11 @@ class _TrialProductCartScreenWidgetState
                                                                               r'''$.data.group_id''',
                                                                             ).toString(),
                                                                             ParamType.String,
+                                                                          ),
+                                                                          'isLuckyDrawEnable':
+                                                                              serializeParam(
+                                                                            false,
+                                                                            ParamType.bool,
                                                                           ),
                                                                         }.withoutNulls,
                                                                       );
@@ -6839,6 +6848,11 @@ class _TrialProductCartScreenWidgetState
                                                                             '0',
                                                                             ParamType.String,
                                                                           ),
+                                                                          'isLuckyDrawEnable':
+                                                                              serializeParam(
+                                                                            FFAppConstants.isLuckyDrawEnable,
+                                                                            ParamType.bool,
+                                                                          ),
                                                                         }.withoutNulls,
                                                                       );
 
@@ -7033,6 +7047,11 @@ class _TrialProductCartScreenWidgetState
                                                                                 serializeParam(
                                                                               '0',
                                                                               ParamType.String,
+                                                                            ),
+                                                                            'isLuckyDrawEnable':
+                                                                                serializeParam(
+                                                                              FFAppConstants.isLuckyDrawEnable,
+                                                                              ParamType.bool,
                                                                             ),
                                                                           }.withoutNulls,
                                                                         );
